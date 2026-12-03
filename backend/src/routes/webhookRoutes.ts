@@ -218,7 +218,7 @@ webhookRouter.get("/zalo", (_req, res) => {
   res.status(200).json({ status: "ok", service: "nesphar-zalo-webhook" });
 });
 
-webhookRouter.post("/zalo", webhookLimiter, (req, res) => {
+export function handleZaloConsentWebhook(req: Request, res: import("express").Response): void {
   const body = (req.body || {}) as Record<string, unknown>;
   const eventName = String(body.event_name || body.event || "").toLowerCase();
   const senderObj = (body.sender || body.user || {}) as Record<string, unknown>;
@@ -275,4 +275,6 @@ webhookRouter.post("/zalo", webhookLimiter, (req, res) => {
   }
 
   res.status(200).json({ message: "ok" });
-});
+}
+
+webhookRouter.post("/zalo", webhookLimiter, handleZaloConsentWebhook);

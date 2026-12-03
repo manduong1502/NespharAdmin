@@ -10,7 +10,7 @@ import {
 } from "./middleware/securityShield";
 import { adminRouter } from "./routes/adminRoutes";
 import { miniappRouter } from "./routes/miniappRoutes";
-import { webhookRouter } from "./routes/webhookRoutes";
+import { handleZaloConsentWebhook, webhookRouter } from "./routes/webhookRoutes";
 
 initSchema();
 seedInitialData();
@@ -115,7 +115,8 @@ app.use("/api/v1/miniapp", miniappRouter);
 app.use("/api/v1/admin", adminRouter);
 app.use("/api/v1/webhooks", webhookRouter);
 
-// Public HTML Terms of Use & Privacy Policy page for Zalo Mini App Review
+// Public HTML Terms of Use & Privacy Policy page (+ POST Zalo Webhook compatibility)
+app.post(["/dieu-khoan-su-dung", "/chinh-sach-bao-mat"], handleZaloConsentWebhook);
 app.get(["/dieu-khoan-su-dung", "/chinh-sach-bao-mat"], (_req, res) => {
   res.setHeader("Content-Type", "text/html; charset=utf-8");
   res.send(`<!DOCTYPE html>
