@@ -15,7 +15,7 @@ const VouchersPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-[#F3F5FB] pb-20">
-      <header className="sticky top-0 z-30 bg-[#3E4095] text-white zmp-safe-top">
+      <header className="sticky top-0 z-30 bg-[#0201FD] text-white zmp-safe-top">
         <div className="flex h-[52px] items-center justify-between px-3">
           <div className="flex items-center gap-2">
             <button
@@ -26,7 +26,7 @@ const VouchersPage: React.FC = () => {
             >
               <ChevronLeft size={22} />
             </button>
-            <h1 className="text-[17px] font-bold">Kho ưu đãi NESPHAR</h1>
+            <h1 className="text-[18px] font-extrabold">Kho ưu đãi NESPHAR</h1>
           </div>
           <ZaloPreviewCapsule tone="on-dark" />
         </div>
@@ -34,7 +34,7 @@ const VouchersPage: React.FC = () => {
 
       <main className="space-y-3 p-3.5">
         {vouchers.length === 0 && (
-          <div className="rounded-xl border border-[#DCE1F0] bg-white p-6 text-center text-[13px] text-[#5A658A]">
+          <div className="rounded-xl border border-[#DCE1F0] bg-white p-6 text-center text-[14px] font-medium text-[#4B5678]">
             Hiện chưa có mã giảm giá nào đang mở. Vui lòng quay lại sau nhé!
           </div>
         )}
@@ -46,22 +46,22 @@ const VouchersPage: React.FC = () => {
               className="flex items-center justify-between gap-3 rounded-xl border border-[#DCE1F0] bg-white p-3.5"
             >
               <div className="flex items-start gap-3">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#E6E9FC] text-[#3E4095]">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#E3EAFF] text-[#0201FD]">
                   <TicketPercent size={24} />
                 </span>
                 <div>
                   <div className="flex flex-wrap items-center gap-1.5">
-                    <span className="rounded bg-[#3E4095] px-2 py-0.5 text-[11px] font-bold text-white">
+                    <span className="rounded bg-[#0201FD] px-2 py-0.5 text-[12px] font-bold text-white">
                       {voucher.code}
                     </span>
-                    <h2 className="text-[14px] font-bold text-[#121833]">
+                    <h2 className="text-[15px] font-bold text-[#121833]">
                       {voucher.title}
                     </h2>
                   </div>
-                  <p className="mt-1 text-[12px] leading-relaxed text-[#3E486B]">
+                  <p className="mt-1 text-[13px] font-medium leading-relaxed text-[#323C5E]">
                     {voucher.description}
                   </p>
-                  <p className="mt-1 text-[11px] text-[#5A658A]">
+                  <p className="mt-1 text-[12px] font-medium text-[#4B5678]">
                     Đơn tối thiểu {formatVnd(voucher.minOrderValue)} • HSD:{" "}
                     {voucher.expiryDate}
                   </p>
@@ -75,10 +75,10 @@ const VouchersPage: React.FC = () => {
                   showToast(`Đã lưu mã ${voucher.code} cho giỏ hàng`);
                   navigate("/cart");
                 }}
-                className={`shrink-0 rounded-lg px-3 py-2 text-[12px] font-semibold ${
+                className={`shrink-0 rounded-lg px-3 py-2 text-[13px] font-bold ${
                   isSelected
-                    ? "border border-[#3E4095] bg-[#EEF0FD] text-[#3E4095]"
-                    : "bg-[#3E4095] text-white hover:bg-[#31337A]"
+                    ? "border border-[#0201FD] bg-[#EDF2FF] text-[#0201FD]"
+                    : "bg-[#0201FD] text-white hover:bg-[#0200CC]"
                 }`}
               >
                 {isSelected ? "Đang chọn" : "Dùng ngay"}

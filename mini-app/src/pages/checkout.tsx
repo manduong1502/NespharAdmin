@@ -6,11 +6,9 @@ import {
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
-  CreditCard,
   LogIn,
   MapPin,
   PhoneCall,
-  QrCode,
   ShieldCheck,
   Wallet,
 } from "lucide-react";
@@ -22,7 +20,6 @@ import {
   loyaltyHistoryAtom,
   notificationsAtom,
   ordersAtom,
-  paymentConfigAtom,
   selectedAddressIdAtom,
   useLoyaltyPointsAtom,
   userProfileAtom,
@@ -42,7 +39,6 @@ const CheckoutPage: React.FC = () => {
   const navigate = useNavigate();
   const [customerId, setCustomerId] = useAtom(customerIdAtom);
   const zaloId = useAtomValue(zaloIdAtom);
-  const paymentConfig = useAtomValue(paymentConfigAtom);
   const [user, setUser] = useAtom(userProfileAtom);
   const [loyaltyHistory, setLoyaltyHistory] = useAtom(loyaltyHistoryAtom);
   const [usePoints, setUsePoints] = useAtom(useLoyaltyPointsAtom);
@@ -54,7 +50,7 @@ const CheckoutPage: React.FC = () => {
   const [notifications, setNotifications] = useAtom(notificationsAtom);
   const { showToast, loginWithZalo, linkZaloPhone } = useAppActions();
 
-  const [paymentMethod, setPaymentMethod] = useState<"cod" | "vietqr" | "zalopay">("cod");
+  const paymentMethod = "cod" as const;
   const [note, setNote] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
@@ -259,7 +255,7 @@ const CheckoutPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#F3F5FB] pb-32">
       {/* Header */}
-      <header className="sticky top-0 z-30 bg-[#3E4095] text-white zmp-safe-top">
+      <header className="sticky top-0 z-30 bg-[#0201FD] text-white zmp-safe-top">
         <div className="flex h-[52px] items-center justify-between px-3">
           <div className="flex items-center gap-2">
             <button
@@ -270,7 +266,7 @@ const CheckoutPage: React.FC = () => {
             >
               <ChevronLeft size={22} />
             </button>
-            <h1 className="text-[17px] font-bold">Xác nhận đặt hàng</h1>
+            <h1 className="text-[18px] font-extrabold">Xác nhận đặt hàng</h1>
           </div>
           <ZaloPreviewCapsule tone="on-dark" />
         </div>
@@ -281,27 +277,27 @@ const CheckoutPage: React.FC = () => {
         <section className="rounded-xl border border-[#DCE1F0] bg-white p-3.5">
           <div className="flex items-start justify-between gap-2">
             <div className="flex items-start gap-2.5">
-              <MapPin size={19} className="mt-0.5 shrink-0 text-[#3E4095]" />
+              <MapPin size={19} className="mt-0.5 shrink-0 text-[#0201FD]" />
               {activeAddress ? (
                 <div>
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-[14px] font-bold text-[#121833]">
+                    <span className="text-[15px] font-bold text-[#121833]">
                       {activeAddress.recipientName}
                     </span>
-                    <span className="tabular-nums text-[13px] text-[#3E486B]">
+                    <span className="tabular-nums text-[14px] font-medium text-[#323C5E]">
                       {activeAddress.phone}
                     </span>
-                    <span className="rounded bg-[#EEF0FD] px-2 py-0.5 text-[10.5px] font-semibold text-[#3E4095]">
+                    <span className="rounded bg-[#EDF2FF] px-2 py-0.5 text-[11.5px] font-bold text-[#0201FD]">
                       {activeAddress.tag}
                     </span>
                   </div>
-                  <p className="mt-1 text-[12.5px] leading-relaxed text-[#3E486B]">
+                  <p className="mt-1 text-[13.5px] font-medium leading-relaxed text-[#323C5E]">
                     {activeAddress.street}, {activeAddress.ward},{" "}
                     {activeAddress.district}, {activeAddress.province}
                   </p>
                 </div>
               ) : (
-                <p className="text-[13.5px] text-[#3E486B]">
+                <p className="text-[14px] font-medium text-[#323C5E]">
                   Chưa có địa chỉ nhận hàng. Nhấn để thêm địa chỉ mới.
                 </p>
               )}
@@ -310,7 +306,7 @@ const CheckoutPage: React.FC = () => {
             <button
               type="button"
               onClick={() => navigate("/addresses?from=checkout")}
-              className="flex shrink-0 items-center text-[12.5px] font-semibold text-[#3E4095]"
+              className="flex shrink-0 items-center text-[13.5px] font-bold text-[#0201FD]"
             >
               <span>Thay đổi</span>
               <ChevronRight size={16} />
@@ -318,16 +314,16 @@ const CheckoutPage: React.FC = () => {
           </div>
 
           {/* User Intent Phone Confirmation (Contract Clause 4.1 Zalo Compliance) */}
-          <div className="mt-3 flex items-center justify-between gap-2 rounded-xl bg-[#EEF0FD] px-3 py-2.5">
-            <div className="flex items-center gap-2 text-[12px] text-[#282A6E]">
+          <div className="mt-3 flex items-center justify-between gap-2 rounded-xl bg-[#EDF2FF] px-3 py-2.5">
+            <div className="flex items-center gap-2 text-[13px] font-medium text-[#0201FD]">
               {user.phoneLinked ? (
                 <>
-                  <CheckCircle2 size={16} className="shrink-0 text-[#3E4095]" />
+                  <CheckCircle2 size={16} className="shrink-0 text-[#0201FD]" />
                   <span>Đã liên kết SĐT Zalo nhận thông báo hành trình đơn</span>
                 </>
               ) : (
                 <>
-                  <PhoneCall size={15} className="shrink-0 text-[#3E4095]" />
+                  <PhoneCall size={15} className="shrink-0 text-[#0201FD]" />
                   <span>Liên kết SĐT Zalo để tích điểm & nhận tin giao hàng</span>
                 </>
               )}
@@ -337,7 +333,7 @@ const CheckoutPage: React.FC = () => {
               <button
                 type="button"
                 onClick={handleLinkZaloPhone}
-                className="shrink-0 rounded-lg bg-[#3E4095] px-2.5 py-1 text-[11.5px] font-semibold text-white"
+                className="shrink-0 rounded-lg bg-[#0201FD] px-2.5 py-1 text-[12.5px] font-bold text-white"
               >
                 Đồng bộ SĐT
               </button>
@@ -347,7 +343,7 @@ const CheckoutPage: React.FC = () => {
 
         {/* Order Items Summary */}
         <section className="rounded-xl border border-[#DCE1F0] bg-white p-3.5">
-          <h2 className="text-[14.5px] font-bold text-[#121833]">
+          <h2 className="text-[15.5px] font-extrabold text-[#121833]">
             Sản phẩm đặt mua ({summary.checkedItems.length})
           </h2>
 
@@ -363,13 +359,13 @@ const CheckoutPage: React.FC = () => {
                   className="h-14 w-14 shrink-0 rounded-lg border border-[#EDF0F8] object-cover"
                 />
                 <div className="min-w-0 flex-1">
-                  <p className="line-clamp-1 text-[13px] font-semibold text-[#121833]">
+                  <p className="line-clamp-1 text-[14px] font-bold text-[#121833]">
                     {item.product.sku} - {item.product.name}
                   </p>
-                  <p className="mt-0.5 text-[11.5px] text-[#5A658A]">
+                  <p className="mt-0.5 text-[12.5px] font-medium text-[#4B5678]">
                     {item.unitOpt.specificationLabel} × {item.quantity}
                   </p>
-                  <p className="tabular-nums mt-0.5 text-[13.5px] font-bold text-[#3E4095]">
+                  <p className="tabular-nums mt-0.5 text-[14.5px] font-extrabold text-[#0201FD]">
                     {formatVnd(item.lineTotal)}
                   </p>
                 </div>
@@ -380,7 +376,7 @@ const CheckoutPage: React.FC = () => {
           <div className="mt-3 border-t border-[#EDF0F8] pt-3">
             <label
               htmlFor="order-note"
-              className="block text-[12.5px] font-semibold text-[#121833]"
+              className="block text-[13.5px] font-bold text-[#121833]"
             >
               Ghi chú cho Dược sĩ / Giao hàng
             </label>
@@ -390,90 +386,31 @@ const CheckoutPage: React.FC = () => {
               value={note}
               onChange={(e) => setNote(e.target.value)}
               placeholder="VD: Giao giờ hành chính, cần tư vấn liều dùng hoặc xuất HĐ nhà thuốc..."
-              className="mt-1.5 w-full rounded-xl border border-[#DCE1F0] bg-[#FAFBFF] px-3 py-2 text-[13px] text-[#121833] placeholder:text-[#5A658A]"
+              className="mt-1.5 w-full rounded-xl border border-[#DCE1F0] bg-[#FAFBFF] px-3 py-2 text-[14px] font-medium text-[#121833] placeholder:text-[#4B5678]"
             />
           </div>
         </section>
 
-        {/* Payment Method Selection */}
+        {/* Payment Method (COD Only) */}
         <section className="rounded-xl border border-[#DCE1F0] bg-white p-3.5">
-          <h2 className="text-[14.5px] font-bold text-[#121833]">
+          <h2 className="text-[15.5px] font-extrabold text-[#121833]">
             Phương thức thanh toán
           </h2>
 
-          <div className="mt-2.5 space-y-2">
-            {[
-              {
-                id: "cod" as const,
-                title: "Thanh toán khi nhận hàng (COD)",
-                desc: "Đồng kiểm tem niêm phong & hạn dùng trước khi thanh toán",
-                Icon: Wallet,
-              },
-              {
-                id: "vietqr" as const,
-                title: "Chuyển khoản Ngân hàng (VietQR)",
-                desc: "Quét mã QR chuyển khoản tới Công ty TNHH Dược phẩm NESPHAR",
-                Icon: QrCode,
-              },
-              {
-                id: "zalopay" as const,
-                title: "Ví điện tử ZaloPay",
-                desc: "Thanh toán nhanh chóng ngay trên ứng dụng Zalo",
-                Icon: CreditCard,
-              },
-            ].map(({ id, title, desc, Icon }) => {
-              const active = paymentMethod === id;
-              return (
-                <label
-                  key={id}
-                  className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3 transition-colors ${
-                    active
-                      ? "border-[#3E4095] bg-[#EEF0FD]"
-                      : "border-[#DCE1F0] bg-[#FAFBFF]"
-                  }`}
-                >
-                  <input
-                    type="radio"
-                    name="payment-method"
-                    checked={active}
-                    onChange={() => setPaymentMethod(id)}
-                    className="mt-1 h-4 w-4 accent-[#3E4095]"
-                  />
-                  <Icon size={19} className="mt-0.5 shrink-0 text-[#3E4095]" />
-                  <div className="min-w-0">
-                    <p className="text-[13.5px] font-semibold text-[#121833]">
-                      {title}
-                    </p>
-                    <p className="mt-0.5 text-[11.5px] text-[#3E486B]">{desc}</p>
-                  </div>
-                </label>
-              );
-            })}
-          </div>
-
-          {paymentMethod === "vietqr" && (
-            <div className="mt-3 rounded-xl border border-[#C5CAFA] bg-[#F6F8FF] p-3 text-[12px] text-[#121833]">
-              <p className="font-bold text-[#282A6E]">
-                Tài khoản nhận chuyển khoản VietQR tự động:
-              </p>
-              <p className="mt-1 text-[#3E486B]">
-                • Ngân hàng:{" "}
-                <strong className="text-[#121833]">
-                  {paymentConfig.bankShortName} — STK{" "}
-                  <span className="tabular-nums">{paymentConfig.accountNo}</span>
-                </strong>
-              </p>
-              <p className="mt-0.5 text-[#3E486B]">
-                • Chủ tài khoản:{" "}
-                <strong className="text-[#121833]">
-                  {paymentConfig.accountName}
-                </strong>
-              </p>
-              <p className="mt-1 text-[11.5px] text-[#5A658A]">
-                Ngay sau khi bấm Đặt hàng, màn hình Đơn hàng sẽ hiển thị mã QR quét tự điền sẵn số tiền {formatVnd(summary.total)} và mã đơn của bạn.
+          <div className="mt-2.5 flex items-start gap-3 rounded-xl border border-[#0201FD] bg-[#EDF2FF] p-3">
+            <Wallet size={20} className="mt-0.5 shrink-0 text-[#0201FD]" />
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center justify-between gap-2">
+                <p className="text-[14.5px] font-bold text-[#121833]">
+                  Thanh toán khi nhận hàng (COD)
+                </p>
+                <CheckCircle2 size={17} className="shrink-0 text-[#0201FD]" />
+              </div>
+              <p className="mt-0.5 text-[12.5px] font-medium text-[#323C5E]">
+                Đồng kiểm tem niêm phong, Số lô &amp; Hạn dùng trước khi thanh toán trực tiếp cho nhân viên giao nhận.
               </p>
             </div>
-          )}
+          </div>
         </section>
 
         {/* Loyalty Points Redemption Section */}
@@ -481,7 +418,7 @@ const CheckoutPage: React.FC = () => {
           {user.zaloLoggedIn ? (
             <div className="flex items-center justify-between gap-3">
               <div className="flex items-center gap-2.5">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EEF0FD] text-[#3E4095]">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EDF2FF] text-[#0201FD]">
                   <Award size={18} />
                 </span>
                 <div>
@@ -498,12 +435,12 @@ const CheckoutPage: React.FC = () => {
                 </div>
               </div>
               {summary.maxRedeemablePoints > 0 && (
-                <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[#EEF0FD] px-2.5 py-1.5 text-[12px] font-bold text-[#3E4095]">
+                <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[#EDF2FF] px-2.5 py-1.5 text-[12px] font-bold text-[#0201FD]">
                   <input
                     type="checkbox"
                     checked={usePoints}
                     onChange={(e) => setUsePoints(e.target.checked)}
-                    className="h-4 w-4 accent-[#3E4095]"
+                    className="h-4 w-4 accent-[#0201FD]"
                   />
                   <span>Dùng điểm</span>
                 </label>
@@ -512,7 +449,7 @@ const CheckoutPage: React.FC = () => {
           ) : (
             <div className="flex items-center justify-between gap-2.5">
               <div className="flex min-w-0 items-center gap-2.5">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EEF0FD] text-[#3E4095]">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EDF2FF] text-[#0201FD]">
                   <Award size={18} />
                 </span>
                 <div className="min-w-0">
@@ -527,7 +464,7 @@ const CheckoutPage: React.FC = () => {
               <button
                 type="button"
                 onClick={() => void loginWithZalo()}
-                className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-[#3E4095] px-3 py-1.5 text-[12px] font-bold text-white"
+                className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-[#0201FD] px-3 py-1.5 text-[12px] font-bold text-white"
               >
                 <LogIn size={13} />
                 <span>Đăng nhập</span>
@@ -546,14 +483,14 @@ const CheckoutPage: React.FC = () => {
           </div>
           <div className="flex justify-between text-[#3E486B]">
             <span>Chiết khấu Voucher</span>
-            <span className="tabular-nums font-medium text-[#3E4095]">
+            <span className="tabular-nums font-medium text-[#0201FD]">
               -{formatVnd(summary.voucherDiscount)}
             </span>
           </div>
           {summary.pointsDiscount > 0 && (
             <div className="flex justify-between text-[#3E486B]">
               <span>Đổi {summary.redeemedPoints} điểm tích lũy</span>
-              <span className="tabular-nums font-semibold text-[#3E4095]">
+              <span className="tabular-nums font-semibold text-[#0201FD]">
                 -{formatVnd(summary.pointsDiscount)}
               </span>
             </div>
@@ -568,12 +505,12 @@ const CheckoutPage: React.FC = () => {
           </div>
           <div className="flex justify-between border-t border-[#EDF0F8] pt-2.5 text-[15px] font-bold text-[#121833]">
             <span>Tổng thanh toán</span>
-            <span className="tabular-nums text-[17.5px] text-[#3E4095]">
+            <span className="tabular-nums text-[17.5px] text-[#0201FD]">
               {formatVnd(summary.total)}
             </span>
           </div>
           {summary.estimatedEarnedPoints > 0 && (
-            <div className="flex justify-between text-[12px] font-medium text-[#3E4095]">
+            <div className="flex justify-between text-[12px] font-medium text-[#0201FD]">
               <span>Điểm thưởng cộng sau đơn này</span>
               <span className="tabular-nums font-bold">
                 +{summary.estimatedEarnedPoints} điểm
@@ -582,7 +519,7 @@ const CheckoutPage: React.FC = () => {
           )}
 
           <p className="flex items-center gap-1.5 pt-1 text-[11.5px] text-[#3E486B]">
-            <ShieldCheck size={14} className="shrink-0 text-[#3E4095]" />
+            <ShieldCheck size={14} className="shrink-0 text-[#0201FD]" />
             <span>
               Bằng việc Đặt hàng, bạn đồng ý với Điều khoản & Chính sách bảo mật của NESPHAR.
             </span>
@@ -595,7 +532,7 @@ const CheckoutPage: React.FC = () => {
         <div className="flex items-center justify-between gap-3">
           <div>
             <p className="text-[11.5px] text-[#3E486B]">Cần thanh toán:</p>
-            <p className="tabular-nums text-[18px] font-extrabold text-[#3E4095]">
+            <p className="tabular-nums text-[18px] font-extrabold text-[#0201FD]">
               {formatVnd(summary.total)}
             </p>
           </div>
@@ -603,7 +540,7 @@ const CheckoutPage: React.FC = () => {
             type="button"
             disabled={submitting || summary.checkedItems.length === 0}
             onClick={handlePlaceOrder}
-            className="rounded-xl bg-[#3E4095] px-6 py-3 text-[14.5px] font-bold text-white hover:bg-[#31337A] disabled:opacity-50"
+            className="rounded-xl bg-[#0201FD] px-6 py-3 text-[14.5px] font-bold text-white hover:bg-[#0200CC] disabled:opacity-50"
           >
             {submitting ? "Đang xử lý..." : "Đặt hàng ngay"}
           </button>

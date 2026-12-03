@@ -24,7 +24,8 @@ Thiết kế đồng bộ nhận diện thương hiệu chính thức cho hệ s
 
 ## Typography & Numerals
 
-- **Font chính:** `Be Vietnam Pro` (hỗ trợ tối ưu dấu tiếng Việt trên màn hình di động mật độ điểm ảnh cao), fallback hệ thống `-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif`.
+- **Font chính:** `Be Vietnam Pro` tự đóng gói WOFF2 trực tiếp vào gói tài sản của Zalo Mini App (`@fontsource/be-vietnam-pro`, dải trọng lượng cứng cáp `500` Medium làm nền, `600` SemiBold cho nhãn điều hướng/danh mục, `700` Bold cho tiêu đề thẻ/nút bấm, `800` ExtraBold cho giá bán & tiêu đề chính) kèm ghi đè `.zaui-app` để không bao giờ bị hạ về font mảnh mặc định của WebView, fallback hệ thống `-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, sans-serif`.
+- **Thang cỡ chữ di động (+1 bước rõ nét):** Điều hướng & huy hiệu `11.5px–12px`, nhãn lối tắt & pill lọc `12.5px–13.5px`, tên sản phẩm & nội dung `14px–15px`, giá thẻ sản phẩm `15.5px`, tiêu đề phân khu `16.5px–17.5px`, tiêu đề trang `18px–19px`, giá chi tiết sản phẩm `22px`.
 - **Tabular Numerals (`font-variant-numeric: tabular-nums`):** Bắt buộc áp dụng cho toàn bộ giá tiền, phần trăm giảm giá, số lượng tồn kho, điểm tích lũy, mã SKU, Số đăng ký công bố và mã đơn hàng.
 
 ## Zalo Mini App Layout & Safe-Area Rules

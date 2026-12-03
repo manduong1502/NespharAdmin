@@ -1,7 +1,7 @@
 {
   "app": {
     "title": "Dược Phẩm NESPHAR",
-    "headerColor": "#3E4095",
+    "headerColor": "#0201FD",
     "textColor": "white",
     "statusBar": "transparent",
     "actionBarHidden": true,

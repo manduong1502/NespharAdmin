@@ -13,10 +13,10 @@ import {
 } from "lucide-react";
 import { categoriesAtom, productsAtom, productTagsAtom } from "@/state/store";
 import { BrandLogo } from "@/components/BrandLogo";
-import { CategoryIcon } from "@/components/CategoryIcon";
+import { CategoryIcon, resolveCompanyBrandLogo } from "@/components/CategoryIcon";
 import { ProductCard } from "@/components/ProductCard";
 import { ZaloPreviewCapsule } from "@/components/ZaloPreviewCapsule";
-import { calcDiscountPercent } from "@/utils/format";
+import { calcDiscountPercent, matchesProductTag } from "@/utils/format";
 import { useAppActions } from "@/hooks/useAppActions";
 
 type SortKey =
@@ -105,9 +105,7 @@ const CategoriesPage: React.FC = () => {
     }
 
     if (selectedTag !== "all") {
-      list = list.filter(
-        (p) => Array.isArray(p.tags) && p.tags.indexOf(selectedTag) !== -1
-      );
+      list = list.filter((p) => matchesProductTag(p, selectedTag));
     }
 
     if (query.trim()) {
@@ -178,13 +176,13 @@ const CategoriesPage: React.FC = () => {
   const selectedCategoryObj = categories.find((c) => c.id === selectedCat);
   const selectedCategoryTitle =
     selectedCat === "all"
-      ? "Tìm tên thuốc, hoạt chất, mã SKU..."
+      ? "Tìm thuốc, hoạt chất, SKU..."
       : `Tìm trong ${selectedCategoryObj?.shortName || "danh mục"}...`;
 
   return (
     <div className="min-h-screen bg-[#F3F5FB] pb-24">
       {/* Top Royal Pharma Blue Search Header */}
-      <header className="sticky top-0 z-30 bg-[#3E4095] zmp-safe-top">
+      <header className="sticky top-0 z-30 bg-[#0201FD] zmp-safe-top">
         <div className="flex h-[52px] items-center gap-2 px-3">
           <button
             type="button"
@@ -207,14 +205,14 @@ const CategoriesPage: React.FC = () => {
               onChange={(e) => setQuery(e.target.value)}
               placeholder={selectedCategoryTitle}
               aria-label="Tìm kiếm dược phẩm, thiết bị y tế"
-              className="h-9 w-full rounded-full bg-white pl-9 pr-8 text-[13px] text-[#121833] placeholder:text-[#5A658A] focus:outline-none"
+              className="h-9 w-full rounded-full bg-white pl-9 pr-8 text-[14px] font-medium text-[#121833] placeholder:text-[#4B5678] focus:outline-none"
             />
             {query && (
               <button
                 type="button"
                 aria-label="Xóa từ khóa"
                 onClick={() => setQuery("")}
-                className="absolute right-2.5 text-[#5A658A] hover:text-[#121833]"
+                className="absolute right-2.5 text-[#4B5678] hover:text-[#121833]"
               >
                 <X size={15} />
               </button>
@@ -229,23 +227,21 @@ const CategoriesPage: React.FC = () => {
           <button
             type="button"
             onClick={() => handleSelectCat("all")}
-            className="flex w-[70px] shrink-0 flex-col items-center text-center"
+            className="flex w-[72px] shrink-0 flex-col items-center text-center"
           >
             <div
-              className={`flex h-10 w-10 items-center justify-center rounded-xl transition-colors ${
-                selectedCat === "all"
-                  ? "bg-[#E6E9FC] ring-1 ring-[#3E4095]"
-                  : "bg-[#F3F5FB]"
-              }`}
+              className={`flex h-10 w-10 items-center justify-center rounded-xl transition-colors ${selectedCat === "all"
+                ? "bg-[#E3EAFF] ring-1 ring-[#0201FD]"
+                : "bg-[#F3F5FB]"
+                }`}
             >
               <BrandLogo size={30} variant="light-box" className="border-0 bg-transparent" />
             </div>
             <span
-              className={`mt-1 text-[11px] leading-tight ${
-                selectedCat === "all"
-                  ? "font-bold text-[#3E4095]"
-                  : "font-medium text-[#3E486B]"
-              }`}
+              className={`mt-1 text-[12px] leading-tight tracking-[-0.01em] ${selectedCat === "all"
+                ? "font-bold text-[#0201FD]"
+                : "font-semibold text-[#323C5E]"
+                }`}
             >
               Tất cả
             </span>
@@ -253,28 +249,37 @@ const CategoriesPage: React.FC = () => {
 
           {categories.map((cat) => {
             const active = selectedCat === cat.id;
+            const brandLogoSrc = resolveCompanyBrandLogo(cat.id, cat.shortName || cat.name);
             return (
               <button
                 key={cat.id}
                 type="button"
                 onClick={() => handleSelectCat(cat.id)}
-                className="flex w-[76px] shrink-0 flex-col items-center text-center"
+                className="flex w-[80px] shrink-0 flex-col items-center text-center"
               >
                 <div
-                  className={`flex h-10 w-10 items-center justify-center rounded-xl transition-colors ${
+                  className={`flex h-10 w-[68px] items-center justify-center overflow-hidden rounded-xl border px-1.5 py-0.5 transition-colors ${
                     active
-                      ? "bg-[#E6E9FC] ring-1 ring-[#3E4095]"
-                      : "bg-[#F3F5FB]"
+                      ? "border-[#0201FD] bg-[#EDF2FF] ring-1 ring-[#0201FD]"
+                      : "border-[#E2E6F3] bg-white"
                   }`}
                 >
-                  <CategoryIcon iconKey={cat.iconKey} active={active} size={21} />
+                  {brandLogoSrc ? (
+                    <img
+                      src={brandLogoSrc}
+                      alt={cat.name}
+                      loading="lazy"
+                      className="h-full w-full object-contain select-none"
+                    />
+                  ) : (
+                    <CategoryIcon iconKey={cat.iconKey} active={active} size={20} />
+                  )}
                 </div>
                 <span
-                  className={`mt-1 line-clamp-1 text-[11px] leading-tight ${
-                    active
-                      ? "font-bold text-[#3E4095]"
-                      : "font-medium text-[#3E486B]"
-                  }`}
+                  className={`mt-1 line-clamp-1 text-[12px] leading-tight tracking-[-0.01em] ${active
+                    ? "font-bold text-[#0201FD]"
+                    : "font-semibold text-[#323C5E]"
+                    }`}
                 >
                   {cat.shortName}
                 </span>
@@ -285,15 +290,14 @@ const CategoriesPage: React.FC = () => {
 
         {/* Row 2: Cross-Category 5 Multi-Tag Filter Pills */}
         <div className="no-scrollbar flex items-center gap-1.5 overflow-x-auto border-b border-[#DCE1F0] bg-[#FAFBFF] px-3 py-2">
-          <Tag size={13} className="shrink-0 text-[#3E4095]" />
+          <Tag size={14} className="shrink-0 text-[#0201FD]" />
           <button
             type="button"
             onClick={() => handleSelectTag("all")}
-            className={`shrink-0 rounded-full px-2.5 py-1 text-[11.5px] font-semibold transition-colors ${
-              selectedTag === "all"
-                ? "bg-[#3E4095] text-white"
-                : "border border-[#DCE1F0] bg-white text-[#3E486B]"
-            }`}
+            className={`shrink-0 rounded-full px-3 py-1 text-[12.5px] font-bold transition-colors ${selectedTag === "all"
+              ? "bg-[#0201FD] text-white"
+              : "border border-[#DCE1F0] bg-white text-[#323C5E]"
+              }`}
           >
             Mọi nhóm
           </button>
@@ -305,15 +309,14 @@ const CategoriesPage: React.FC = () => {
                 key={tg.id}
                 type="button"
                 onClick={() => handleSelectTag(active ? "all" : tg.id)}
-                className={`shrink-0 rounded-full px-2.5 py-1 text-[11.5px] font-semibold transition-colors ${
-                  active
-                    ? isRxTag
-                      ? "bg-[#DC2626] text-white"
-                      : "bg-[#3E4095] text-white"
-                    : isRxTag
+                className={`shrink-0 rounded-full px-3 py-1 text-[12.5px] font-bold transition-colors ${active
+                  ? isRxTag
+                    ? "bg-[#DC2626] text-white"
+                    : "bg-[#0201FD] text-white"
+                  : isRxTag
                     ? "border border-[#FCA5A5] bg-[#FFF5F5] text-[#991B1B]"
-                    : "border border-[#DCE1F0] bg-white text-[#3E486B]"
-                }`}
+                    : "border border-[#DCE1F0] bg-white text-[#323C5E]"
+                  }`}
               >
                 {tg.shortName}
               </button>
@@ -322,18 +325,18 @@ const CategoriesPage: React.FC = () => {
         </div>
 
         {/* Sort & Filter Bar */}
-        <div className="relative flex h-9 items-center justify-between border-b border-[#DCE1F0] bg-white px-3.5 text-[12.5px]">
+        <div className="relative flex h-9 items-center justify-between border-b border-[#DCE1F0] bg-white px-3.5 text-[13.5px]">
           <button
             type="button"
             onClick={() => setSortMenuOpen((o) => !o)}
-            className="flex items-center gap-1.5 font-medium text-[#121833]"
+            className="flex items-center gap-1.5 font-semibold text-[#121833]"
           >
             <span>{SORT_LABELS[sortBy]}</span>
-            <ChevronDown size={14} className="text-[#3E486B]" />
+            <ChevronDown size={15} className="text-[#323C5E]" />
           </button>
 
           <div className="flex items-center gap-3">
-            <span className="tabular-nums text-[12px] font-semibold text-[#3E4095]">
+            <span className="tabular-nums text-[13px] font-bold text-[#0201FD]">
               {filteredProducts.length} SP
             </span>
             <span className="h-4 w-px bg-[#DCE1F0]" />
@@ -343,9 +346,8 @@ const CategoriesPage: React.FC = () => {
                 setSortMenuOpen(false);
                 setFilterDrawerOpen(true);
               }}
-              className={`flex items-center gap-1.5 font-medium ${
-                activeFilterCount > 0 ? "text-[#3E4095]" : "text-[#3E486B]"
-              }`}
+              className={`flex items-center gap-1.5 font-semibold ${activeFilterCount > 0 ? "text-[#0201FD]" : "text-[#323C5E]"
+                }`}
             >
               <Filter size={14} />
               <span>
@@ -374,11 +376,10 @@ const CategoriesPage: React.FC = () => {
                       else next.set("sort", key);
                       setSearchParams(next, { replace: true });
                     }}
-                    className={`flex w-full items-center justify-between px-3.5 py-2 text-left text-[13px] ${
-                      sortBy === key
-                        ? "bg-[#EEF0FD] font-semibold text-[#3E4095]"
-                        : "text-[#121833] hover:bg-[#F3F5FB]"
-                    }`}
+                    className={`flex w-full items-center justify-between px-3.5 py-2 text-left text-[13px] ${sortBy === key
+                      ? "bg-[#EDF2FF] font-semibold text-[#0201FD]"
+                      : "text-[#121833] hover:bg-[#F3F5FB]"
+                      }`}
                   >
                     <span>{SORT_LABELS[key]}</span>
                   </button>
@@ -414,7 +415,7 @@ const CategoriesPage: React.FC = () => {
                   setOnlyInStock(false);
                   setPriceRange("all");
                 }}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[#3E4095] px-4 py-2 text-[12.5px] font-semibold text-white"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[#0201FD] px-4 py-2 text-[12.5px] font-semibold text-white"
               >
                 <RotateCcw size={13} />
                 <span>Xem toàn bộ {products.length} SP</span>
@@ -426,7 +427,7 @@ const CategoriesPage: React.FC = () => {
                     `Xin báo giá danh mục ${selectedCategoryObj?.name || "sản phẩm"} tại NESPHAR`
                   )
                 }
-                className="inline-flex items-center gap-1.5 rounded-full border border-[#3E4095] bg-white px-4 py-2 text-[12.5px] font-semibold text-[#3E4095]"
+                className="inline-flex items-center gap-1.5 rounded-full border border-[#0201FD] bg-white px-4 py-2 text-[12.5px] font-semibold text-[#0201FD]"
               >
                 <MessageCircle size={13} />
                 <span>Nhận báo giá qua Zalo</span>
@@ -446,7 +447,7 @@ const CategoriesPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setVisibleLimit((prev) => prev + PAGE_CHUNK)}
-                  className="w-full rounded-xl border border-[#C5CAFA] bg-white py-2.5 text-[13px] font-semibold text-[#3E4095] transition-colors hover:bg-[#EEF0FD]"
+                  className="w-full rounded-xl border border-[#BACBFF] bg-white py-2.5 text-[13px] font-semibold text-[#0201FD] transition-colors hover:bg-[#EDF2FF]"
                 >
                   Xem thêm sản phẩm (còn {filteredProducts.length - visibleLimit} SP)
                 </button>
@@ -492,11 +493,10 @@ const CategoriesPage: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => handleSelectTag("all")}
-                    className={`rounded-xl border px-3 py-1.5 text-[12px] font-medium ${
-                      selectedTag === "all"
-                        ? "border-[#3E4095] bg-[#E6E9FC] text-[#282A6E]"
-                        : "border-[#DCE1F0] bg-[#FAFBFF] text-[#3E486B]"
-                    }`}
+                    className={`rounded-xl border px-3 py-1.5 text-[12px] font-medium ${selectedTag === "all"
+                      ? "border-[#0201FD] bg-[#E3EAFF] text-[#0201FD]"
+                      : "border-[#DCE1F0] bg-[#FAFBFF] text-[#3E486B]"
+                      }`}
                   >
                     Tất cả nhóm
                   </button>
@@ -505,11 +505,10 @@ const CategoriesPage: React.FC = () => {
                       key={tg.id}
                       type="button"
                       onClick={() => handleSelectTag(tg.id)}
-                      className={`rounded-xl border px-3 py-1.5 text-[12px] font-medium ${
-                        selectedTag === tg.id
-                          ? "border-[#3E4095] bg-[#E6E9FC] text-[#282A6E]"
-                          : "border-[#DCE1F0] bg-[#FAFBFF] text-[#3E486B]"
-                      }`}
+                      className={`rounded-xl border px-3 py-1.5 text-[12px] font-medium ${selectedTag === tg.id
+                        ? "border-[#0201FD] bg-[#E3EAFF] text-[#0201FD]"
+                        : "border-[#DCE1F0] bg-[#FAFBFF] text-[#3E486B]"
+                        }`}
                     >
                       {tg.name}
                     </button>
@@ -532,11 +531,10 @@ const CategoriesPage: React.FC = () => {
                       key={opt.id}
                       type="button"
                       onClick={() => setPriceRange(opt.id as typeof priceRange)}
-                      className={`rounded-xl border px-3 py-2 text-[12.5px] font-medium ${
-                        priceRange === opt.id
-                          ? "border-[#3E4095] bg-[#E6E9FC] text-[#282A6E]"
-                          : "border-[#DCE1F0] bg-[#FAFBFF] text-[#3E486B]"
-                      }`}
+                      className={`rounded-xl border px-3 py-2 text-[12.5px] font-medium ${priceRange === opt.id
+                        ? "border-[#0201FD] bg-[#E3EAFF] text-[#0201FD]"
+                        : "border-[#DCE1F0] bg-[#FAFBFF] text-[#3E486B]"
+                        }`}
                     >
                       {opt.label}
                     </button>
@@ -552,7 +550,7 @@ const CategoriesPage: React.FC = () => {
                   type="checkbox"
                   checked={onlyInStock}
                   onChange={(e) => setOnlyInStock(e.target.checked)}
-                  className="h-4 w-4 accent-[#3E4095]"
+                  className="h-4 w-4 accent-[#0201FD]"
                 />
               </label>
 
@@ -571,7 +569,7 @@ const CategoriesPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setFilterDrawerOpen(false)}
-                  className="rounded-xl bg-[#3E4095] py-2.5 text-[13.5px] font-semibold text-white"
+                  className="rounded-xl bg-[#0201FD] py-2.5 text-[13.5px] font-semibold text-white"
                 >
                   Áp dụng ({filteredProducts.length})
                 </button>

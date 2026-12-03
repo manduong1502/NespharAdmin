@@ -4,28 +4,151 @@ export const OFFICIAL_TAG_META: Record<
   string,
   { label: string; shortLabel: string; isRx?: boolean }
 > = {
-  "nhom-nhi-khoa": {
-    label: "Nhóm Nhi khoa",
-    shortLabel: "Nhi khoa",
+  "nhom-thiet-bi-vtyt": {
+    label: "Nhóm Thiết bị & Vật tư y tế",
+    shortLabel: "Thiết bị VTYT",
+  },
+  "nhom-my-pham": {
+    label: "Nhóm Dược mỹ phẩm & Chăm sóc da",
+    shortLabel: "Mỹ phẩm",
   },
   "nhom-thuoc-nhap-khau": {
-    label: "Nhóm thuốc Nhập Khẩu",
-    shortLabel: "Thuốc Nhập khẩu",
+    label: "Nhóm Nhập khẩu chính ngạch",
+    shortLabel: "Nhập khẩu",
   },
   "nhom-tpbvsk-nhap-khau": {
-    label: "Nhóm Thực phẩm BVSK Nhập khẩu",
-    shortLabel: "TPBVSK Nhập khẩu",
+    label: "Nhóm Thực phẩm bảo vệ sức khỏe",
+    shortLabel: "Thực phẩm BVSK",
   },
   "nhom-thuoc-ke-don": {
-    label: "Nhóm thuốc kê đơn",
-    shortLabel: "Thuốc kê đơn (Rx)",
+    label: "Nhóm Thuốc kê đơn",
+    shortLabel: "Thuốc kê đơn",
     isRx: true,
   },
   "nhom-thuoc-khong-ke-don": {
-    label: "Nhóm thuốc không kê đơn",
+    label: "Nhóm Thuốc không kê đơn",
     shortLabel: "Không kê đơn",
   },
+  "nhom-nhi-khoa": {
+    label: "Nhóm Mẹ Và Bé",
+    shortLabel: "Mẹ Và Bé",
+  },
 };
+
+const MOM_BABY_KEYWORDS = [
+  "pregnancy",
+  "breastfeeding",
+  "mẹ bầu",
+  "bà bầu",
+  "mang thai",
+  "cho con bú",
+  "phụ nữ có thai",
+  "trẻ em",
+  "trẻ nhỏ",
+  "sơ sinh",
+  "nhi khoa",
+  "kids",
+  "baby",
+  "junior",
+  "5-mthf",
+];
+
+const COSMETIC_KEYWORDS = [
+  "vitamin e",
+  "glutathione",
+  "vcare white",
+  "cysderm",
+  "young care",
+  "collagen",
+  "ketoconazole",
+  "mometasone",
+  "panthenol",
+  "atimupicin",
+  "derminate",
+  "trisula",
+  "dưỡng da",
+  "trắng da",
+  "sáng da",
+  "tóc",
+  "móng",
+  "mụn",
+  "bôi ngoài da",
+  "viêm da",
+  "nấm da",
+  "tinh dầu",
+  "glycerin",
+];
+
+const VTYT_KEYWORDS = [
+  "vật tư",
+  "thiết bị",
+  "băng ",
+  "băng cá nhân",
+  "băng cuộn",
+  "gạc",
+  "bông ",
+  "khẩu trang",
+  "nhiệt kế",
+  "huyết áp",
+  "máy đo",
+  "bơm tiêm",
+  "kim tiêm",
+  "ống nghe",
+  "bao cao su",
+  "que thử",
+  "tăm bông",
+  "nước muối",
+  "cồn ",
+  "oxy già",
+  "povidon",
+  "sát khuẩn",
+  "rửa tay",
+  "túi chườm",
+  "miếng dán",
+  "dụng cụ",
+  "hút mũi",
+  "xịt mũi",
+];
+
+export function matchesProductTag(product: Product, tagId: string): boolean {
+  if (!tagId || tagId === "all") return true;
+  const tags = Array.isArray(product.tags) ? product.tags : [];
+  if (tags.includes(tagId)) return true;
+
+  if (tagId === "nhom-thiet-bi-vtyt") {
+    const blob = `${product.name} ${product.shortSummary || ""} ${(
+      product.benefits || []
+    ).join(" ")}`.toLowerCase();
+    return VTYT_KEYWORDS.some((kw) => blob.includes(kw));
+  }
+
+  if (tagId === "nhom-my-pham") {
+    const blob = `${product.name} ${product.shortSummary || ""} ${(
+      product.benefits || []
+    ).join(" ")}`.toLowerCase();
+    return COSMETIC_KEYWORDS.some((kw) => blob.includes(kw));
+  }
+
+  if (tagId === "nhom-thuoc-nhap-khau") {
+    if (tags.includes("nhom-tpbvsk-nhap-khau")) return true;
+    const origin = (product.origin || "").toLowerCase();
+    return Boolean(
+      origin &&
+        !origin.includes("việt nam") &&
+        !origin.includes("viet nam") &&
+        !origin.includes("trong nước")
+    );
+  }
+
+  if (tagId === "nhom-nhi-khoa") {
+    const blob = `${product.name} ${product.shortSummary || ""} ${(
+      product.benefits || []
+    ).join(" ")}`.toLowerCase();
+    return MOM_BABY_KEYWORDS.some((kw) => blob.includes(kw));
+  }
+
+  return false;
+}
 
 export function isPrescriptionProduct(product: Product): boolean {
   return Boolean(
@@ -138,9 +261,9 @@ export const ORDER_STATUS_META: Record<
   },
   shipping: {
     label: "Đang giao",
-    dotColor: "#3E4095",
-    chipBg: "#DDE1FA",
-    chipText: "#282A6E",
+    dotColor: "#0201FD",
+    chipBg: "#D6E2FF",
+    chipText: "#0201FD",
   },
   completed: {
     label: "Hoàn thành",

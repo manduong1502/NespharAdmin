@@ -41,11 +41,13 @@ interface CategoryOption {
 }
 
 const OFFICIAL_TAGS: Array<{ id: string; label: string; short: string; rx?: boolean }> = [
-  { id: "nhom-nhi-khoa", label: "Nhóm Nhi khoa", short: "Nhi khoa" },
-  { id: "nhom-thuoc-nhap-khau", label: "Nhóm thuốc Nhập Khẩu", short: "Thuốc NK" },
-  { id: "nhom-tpbvsk-nhap-khau", label: "Nhóm Thực phẩm BVSK Nhập khẩu", short: "TPBVSK NK" },
-  { id: "nhom-thuoc-ke-don", label: "Nhóm thuốc kê đơn (Rx)", short: "Rx Kê đơn", rx: true },
-  { id: "nhom-thuoc-khong-ke-don", label: "Nhóm thuốc không kê đơn", short: "Không kê đơn" },
+  { id: "nhom-thiet-bi-vtyt", label: "Nhóm Thiết bị & Vật tư y tế", short: "Thiết bị VTYT" },
+  { id: "nhom-my-pham", label: "Nhóm Dược mỹ phẩm", short: "Mỹ phẩm" },
+  { id: "nhom-thuoc-nhap-khau", label: "Nhóm Nhập khẩu", short: "Nhập khẩu" },
+  { id: "nhom-tpbvsk-nhap-khau", label: "Nhóm Thực phẩm BVSK", short: "Thực phẩm BVSK" },
+  { id: "nhom-thuoc-ke-don", label: "Nhóm Thuốc kê đơn (Rx)", short: "Rx Kê đơn", rx: true },
+  { id: "nhom-thuoc-khong-ke-don", label: "Nhóm Không kê đơn (OTC)", short: "Không kê đơn" },
+  { id: "nhom-nhi-khoa", label: "Nhóm Mẹ Và Bé", short: "Mẹ Và Bé" },
 ];
 
 const ALL_TIERS: CustomerTier[] = ["retail", "clinic", "pharmacy", "distributor"];

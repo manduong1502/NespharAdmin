@@ -115,7 +115,6 @@ export const CmsContentPage: React.FC = () => {
   const { hasPermission, showToast } = useAuth();
   const [tab, setTab] = useState<CmsTab>("banners");
   const [loading, setLoading] = useState(true);
-  const [qrBroken, setQrBroken] = useState(false);
 
   const [banners, setBanners] = useState<BannerItem[]>([]);
   const [categories, setCategories] = useState<CategoryItem[]>([]);
@@ -131,22 +130,6 @@ export const CmsContentPage: React.FC = () => {
     pharmacy: 12,
     distributor: 18,
   });
-  const [paymentConfig, setPaymentConfig] = useState({
-    bankBin: "970436",
-    bankShortName: "Vietcombank",
-    accountNo: "0201000686868",
-    accountName: "CONG TY TNHH DUOC PHAM NESPHAR",
-    transferPrefix: "NESPHAR",
-    webhookSecret: "",
-    autoConfirmOnPaid: true,
-  });
-  const [alertConfig, setAlertConfig] = useState({
-    telegramEnabled: false,
-    telegramBotToken: "",
-    telegramChatId: "",
-    outboundWebhookUrl: "",
-  });
-  const [testingTelegram, setTestingTelegram] = useState(false);
 
   // Editors
   const [bannerModal, setBannerModal] = useState<BannerItem | null>(null);
@@ -188,18 +171,6 @@ export const CmsContentPage: React.FC = () => {
       if (res.settings.tier_discounts) {
         setTierDiscounts(res.settings.tier_discounts as Record<string, number>);
       }
-      if (res.settings.payment_config) {
-        setPaymentConfig((prev) => ({
-          ...prev,
-          ...(res.settings.payment_config as Partial<typeof prev>),
-        }));
-      }
-      if (res.settings.alert_config) {
-        setAlertConfig((prev) => ({
-          ...prev,
-          ...(res.settings.alert_config as Partial<typeof prev>),
-        }));
-      }
     } catch (err) {
       showToast(err instanceof Error ? err.message : "Không thể tải dữ liệu CMS", "negative");
     } finally {
@@ -210,10 +181,6 @@ export const CmsContentPage: React.FC = () => {
   useEffect(() => {
     loadCms();
   }, []);
-
-  useEffect(() => {
-    setQrBroken(false);
-  }, [paymentConfig.bankBin, paymentConfig.accountNo]);
 
   const handleSaveBanner = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -409,8 +376,6 @@ export const CmsContentPage: React.FC = () => {
           companyInfo,
           nearExpiryDays,
           tierDiscounts,
-          paymentConfig,
-          alertConfig,
         }),
       });
       showToast("Đã lưu cấu hình hệ thống");
@@ -419,21 +384,6 @@ export const CmsContentPage: React.FC = () => {
       showToast(err instanceof Error ? err.message : "Lưu cấu hình thất bại", "negative");
     } finally {
       setSaving(false);
-    }
-  };
-
-  const handleTestTelegram = async () => {
-    setTestingTelegram(true);
-    try {
-      await apiRequest("/settings/test-telegram", {
-        method: "POST",
-        body: JSON.stringify(alertConfig),
-      });
-      showToast("Đã gửi tin nhắn kiểm thử vào nhóm Telegram!");
-    } catch (err) {
-      showToast(err instanceof Error ? err.message : "Kiểm thử Telegram thất bại", "negative");
-    } finally {
-      setTestingTelegram(false);
     }
   };
 
@@ -1020,7 +970,7 @@ export const CmsContentPage: React.FC = () => {
                     onSubmit={handleSaveSettings}
                     className="admin-subtle-panel space-y-4 p-5 lg:col-span-7"
                   >
-                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                       <div>
                         <label className="block text-[13px] font-medium text-ink-secondary">
                           Hotline hiển thị
@@ -1035,6 +985,23 @@ export const CmsContentPage: React.FC = () => {
                               hotline: e.target.value.replace(/\D/g, ""),
                             })
                           }
+                          className="mt-1 h-10 w-full px-3"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[13px] font-medium text-ink-secondary">
+                          Số ĐKKDD / Giấy phép Dược
+                        </label>
+                        <input
+                          type="text"
+                          value={String(companyInfo.gppNumber || "3825/ĐKKDD-HT")}
+                          onChange={(e) =>
+                            setCompanyInfo({
+                              ...companyInfo,
+                              gppNumber: e.target.value.trim(),
+                            })
+                          }
+                          placeholder="3825/ĐKKDD-HT"
                           className="mt-1 h-10 w-full px-3"
                         />
                       </div>
@@ -1129,287 +1096,6 @@ export const CmsContentPage: React.FC = () => {
                           className="btn-press h-10 rounded-xl bg-pharma-600 px-5 text-[13.5px] font-semibold text-white hover:bg-pharma-700"
                         >
                           Lưu thông số
-                        </button>
-                      </div>
-                    )}
-                  </form>
-                </div>
-
-                <div className="border-t border-[#ECEFF6]" />
-
-                {/* Row 3: Dynamic VietQR Banking */}
-                <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-                  <div className="lg:col-span-5">
-                    <h2 className="text-[16px] font-semibold text-ink-primary">
-                      Tài khoản nhận tiền VietQR
-                    </h2>
-                    <p className="mt-1 text-[13px] text-ink-muted">
-                      Tự sinh mã QR chuyển khoản đúng số tiền đơn hàng và nhận báo có tự động.
-                    </p>
-                    {paymentConfig.bankBin && paymentConfig.accountNo && !qrBroken && (
-                      <div className="admin-card mt-4 inline-flex flex-col items-center p-3">
-                        <img
-                          src={`https://img.vietqr.io/image/${encodeURIComponent(
-                            paymentConfig.bankBin
-                          )}-${encodeURIComponent(
-                            paymentConfig.accountNo
-                          )}-compact2.png?amount=245000&addInfo=${encodeURIComponent(
-                            `${paymentConfig.transferPrefix || "NESPHAR"} 00001462201`
-                          )}&accountName=${encodeURIComponent(paymentConfig.accountName)}`}
-                          alt="Mã VietQR mẫu"
-                          onError={() => setQrBroken(true)}
-                          className="h-40 w-40 rounded-lg border border-[#ECEFF6] object-contain"
-                        />
-                        <span className="mt-1.5 text-[12px] text-ink-muted">
-                          Mã VietQR hiển thị cho khách
-                        </span>
-                      </div>
-                    )}
-                  </div>
-
-                  <form
-                    onSubmit={handleSaveSettings}
-                    className="admin-subtle-panel space-y-4 p-5 lg:col-span-7"
-                  >
-                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                      <div>
-                        <label className="block text-[13px] font-medium text-ink-secondary">
-                          Ngân hàng thụ hưởng
-                        </label>
-                        <select
-                          value={`${paymentConfig.bankBin}|${paymentConfig.bankShortName}`}
-                          onChange={(e) => {
-                            const [bin, short] = e.target.value.split("|");
-                            setPaymentConfig({
-                              ...paymentConfig,
-                              bankBin: bin,
-                              bankShortName: short,
-                            });
-                          }}
-                          className="mt-1 h-10 w-full pl-3"
-                        >
-                          {[
-                            ["970436", "Vietcombank"],
-                            ["970418", "BIDV"],
-                            ["970415", "VietinBank"],
-                            ["970405", "Agribank"],
-                            ["970422", "MBBank"],
-                            ["970407", "Techcombank"],
-                            ["970416", "ACB"],
-                            ["970432", "VPBank"],
-                            ["970423", "TPBank"],
-                            ["970403", "Sacombank"],
-                            ["970437", "HDBank"],
-                            ["970443", "SHB"],
-                          ].map(([bin, name]) => (
-                            <option key={bin} value={`${bin}|${name}`}>
-                              {name} ({bin})
-                            </option>
-                          ))}
-                        </select>
-                      </div>
-
-                      <div>
-                        <label className="block text-[13px] font-medium text-ink-secondary">
-                          Số tài khoản *
-                        </label>
-                        <input
-                          type="text"
-                          required
-                          value={paymentConfig.accountNo}
-                          onChange={(e) =>
-                            setPaymentConfig({
-                              ...paymentConfig,
-                              accountNo: e.target.value.trim(),
-                            })
-                          }
-                          className="mt-1 h-10 w-full px-3 tabular-nums"
-                        />
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-                      <div className="sm:col-span-2">
-                        <label className="block text-[13px] font-medium text-ink-secondary">
-                          Chủ tài khoản (Không dấu, in hoa)
-                        </label>
-                        <input
-                          type="text"
-                          required
-                          value={paymentConfig.accountName}
-                          onChange={(e) =>
-                            setPaymentConfig({
-                              ...paymentConfig,
-                              accountName: e.target.value.toUpperCase(),
-                            })
-                          }
-                          className="mt-1 h-10 w-full px-3"
-                        />
-                      </div>
-
-                      <div>
-                        <label className="block text-[13px] font-medium text-ink-secondary">
-                          Tiền tố nội dung CK
-                        </label>
-                        <input
-                          type="text"
-                          value={paymentConfig.transferPrefix}
-                          onChange={(e) =>
-                            setPaymentConfig({
-                              ...paymentConfig,
-                              transferPrefix: e.target.value.toUpperCase(),
-                            })
-                          }
-                          className="mt-1 h-10 w-full px-3"
-                        />
-                      </div>
-                    </div>
-
-                    <div>
-                      <label className="block text-[13px] font-medium text-ink-secondary">
-                        Khóa bảo mật Webhook (SePay / Casso)
-                      </label>
-                      <input
-                        type="text"
-                        value={paymentConfig.webhookSecret}
-                        onChange={(e) =>
-                          setPaymentConfig({
-                            ...paymentConfig,
-                            webhookSecret: e.target.value.trim(),
-                          })
-                        }
-                        className="mt-1 h-10 w-full px-3 text-[13px]"
-                      />
-                    </div>
-
-                    <label className="flex cursor-pointer items-center gap-2 text-[13px] font-medium text-ink-primary">
-                      <input
-                        type="checkbox"
-                        checked={paymentConfig.autoConfirmOnPaid}
-                        onChange={(e) =>
-                          setPaymentConfig({
-                            ...paymentConfig,
-                            autoConfirmOnPaid: e.target.checked,
-                          })
-                        }
-                      />
-                      <span>Tự động xác nhận đơn ngay khi nhận đủ chuyển khoản</span>
-                    </label>
-
-                    {canManage && (
-                      <div className="pt-1">
-                        <button
-                          type="submit"
-                          disabled={saving}
-                          className="btn-press h-10 rounded-xl bg-pharma-600 px-5 text-[13.5px] font-semibold text-white hover:bg-pharma-700"
-                        >
-                          Lưu tài khoản VietQR
-                        </button>
-                      </div>
-                    )}
-                  </form>
-                </div>
-
-                <div className="border-t border-[#ECEFF6]" />
-
-                {/* Row 4: Real-time Pharmacist Alerts */}
-                <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-                  <div className="lg:col-span-5">
-                    <h2 className="text-[16px] font-semibold text-ink-primary">
-                      Báo đơn mới qua Telegram
-                    </h2>
-                    <p className="mt-1 text-[13px] text-ink-muted">
-                      Nhận thông báo tức thì vào nhóm Telegram Dược sĩ khi có đơn hàng hoặc câu hỏi mới.
-                    </p>
-                  </div>
-
-                  <form
-                    onSubmit={handleSaveSettings}
-                    className="admin-subtle-panel space-y-4 p-5 lg:col-span-7"
-                  >
-                    <label className="flex cursor-pointer items-center gap-2 text-[13.5px] font-semibold text-ink-primary">
-                      <input
-                        type="checkbox"
-                        checked={alertConfig.telegramEnabled}
-                        onChange={(e) =>
-                          setAlertConfig({ ...alertConfig, telegramEnabled: e.target.checked })
-                        }
-                      />
-                      <span>Bật báo đơn qua Telegram Bot</span>
-                    </label>
-
-                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                      <div>
-                        <label className="block text-[13px] font-medium text-ink-secondary">
-                          Telegram Bot Token
-                        </label>
-                        <input
-                          type="password"
-                          value={alertConfig.telegramBotToken}
-                          onChange={(e) =>
-                            setAlertConfig({
-                              ...alertConfig,
-                              telegramBotToken: e.target.value.trim(),
-                            })
-                          }
-                          placeholder="123456789:AAH..."
-                          className="mt-1 h-10 w-full px-3"
-                        />
-                      </div>
-
-                      <div>
-                        <label className="block text-[13px] font-medium text-ink-secondary">
-                          Telegram Chat ID
-                        </label>
-                        <input
-                          type="text"
-                          value={alertConfig.telegramChatId}
-                          onChange={(e) =>
-                            setAlertConfig({
-                              ...alertConfig,
-                              telegramChatId: e.target.value.trim(),
-                            })
-                          }
-                          placeholder="-100192837465"
-                          className="mt-1 h-10 w-full px-3 tabular-nums"
-                        />
-                      </div>
-                    </div>
-
-                    <div>
-                      <label className="block text-[13px] font-medium text-ink-secondary">
-                        Webhook URL mở rộng (n8n / Zalo ZNS)
-                      </label>
-                      <input
-                        type="text"
-                        value={alertConfig.outboundWebhookUrl}
-                        onChange={(e) =>
-                          setAlertConfig({
-                            ...alertConfig,
-                            outboundWebhookUrl: e.target.value.trim(),
-                          })
-                        }
-                        placeholder="https://hooks.example.com/nesphar"
-                        className="mt-1 h-10 w-full px-3"
-                      />
-                    </div>
-
-                    {canManage && (
-                      <div className="flex flex-wrap items-center gap-2.5 pt-1">
-                        <button
-                          type="submit"
-                          disabled={saving}
-                          className="btn-press h-10 rounded-xl bg-pharma-600 px-5 text-[13.5px] font-semibold text-white hover:bg-pharma-700"
-                        >
-                          Lưu cảnh báo
-                        </button>
-                        <button
-                          type="button"
-                          disabled={testingTelegram}
-                          onClick={handleTestTelegram}
-                          className="btn-press h-10 rounded-xl border border-borderline bg-white px-4 text-[13.5px] font-medium text-ink-secondary hover:bg-frame"
-                        >
-                          {testingTelegram ? "Đang gửi..." : "Gửi tin thử"}
                         </button>
                       </div>
                     )}

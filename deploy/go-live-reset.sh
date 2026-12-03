@@ -18,7 +18,7 @@ if docker ps --format '{{.Names}}' 2>/dev/null | grep -q '^nesphar-pharma-core$'
   docker exec nesphar-pharma-core node --no-warnings -e '
     const { DatabaseSync } = require("node:sqlite");
     const db = new DatabaseSync("/app/backend/data/nesphar.sqlite");
-    db.exec("BEGIN; DELETE FROM order_items; DELETE FROM orders; DELETE FROM support_tickets; DELETE FROM customer_addresses; DELETE FROM customers; DELETE FROM notifications; DELETE FROM inventory_movements; DELETE FROM audit_logs; UPDATE products SET sold_count = 0; UPDATE vouchers SET used_count = 0; COMMIT; PRAGMA wal_checkpoint(TRUNCATE);");
+    db.exec("BEGIN; DELETE FROM order_items; DELETE FROM orders; DELETE FROM loyalty_transactions; DELETE FROM support_tickets; DELETE FROM customer_addresses; DELETE FROM customers; DELETE FROM notification_reads; DELETE FROM notifications; DELETE FROM inventory_movements; DELETE FROM audit_logs; UPDATE products SET sold_count = 0; UPDATE vouchers SET used_count = 0; COMMIT; PRAGMA wal_checkpoint(TRUNCATE);");
     db.close();
     console.log("[OK] Đã làm sạch dữ liệu mẫu trong Docker container nesphar-pharma-core!");
   '

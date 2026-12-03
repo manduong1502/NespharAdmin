@@ -17,7 +17,7 @@ export const BrandLogo: React.FC<BrandLogoProps> = ({
       ? "bg-transparent"
       : variant === "light-box"
       ? "bg-[#FFFFFF] border border-[#DCE1F0]/80"
-      : "bg-[#EEF0FD] border border-[#C5CAFA]";
+      : "bg-[#EDF2FF] border border-[#BACBFF]";
 
   const imgSize = variant === "inline" ? size : Math.round(size * 0.84);
 

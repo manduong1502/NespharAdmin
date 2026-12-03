@@ -126,13 +126,13 @@ const ProductDetailPage: React.FC = () => {
       <header
         className={`fixed left-1/2 top-0 z-30 w-full max-w-[440px] -translate-x-1/2 transition-colors duration-200 zmp-safe-top ${scrolled
           ? "border-b border-[#DCE1F0] bg-white text-[#121833]"
-          : "bg-[#121536]/85 text-white"
+          : "bg-[#0201FD] text-white"
           }`}
       >
         <div className="flex h-[50px] items-center justify-between gap-2 px-3">
           <div
             className={`inline-flex h-8 shrink-0 items-center rounded-full border px-2 ${scrolled
-              ? "border-[#DCE1F0] bg-[#FAFBFF] text-[#3E4095]"
+              ? "border-[#DCE1F0] bg-[#FAFBFF] text-[#0201FD]"
               : "border-white/35 bg-white/10 text-white"
               }`}
           >
@@ -171,7 +171,7 @@ const ProductDetailPage: React.FC = () => {
               type="button"
               aria-label="Giỏ hàng"
               onClick={() => navigate("/cart")}
-              className={`relative flex h-8 w-8 items-center justify-center rounded-full ${scrolled ? "text-[#3E4095] hover:bg-[#EEF0FD]" : "text-white hover:bg-white/15"
+              className={`relative flex h-8 w-8 items-center justify-center rounded-full ${scrolled ? "text-[#0201FD] hover:bg-[#EDF2FF]" : "text-white hover:bg-white/15"
                 }`}
             >
               <ShoppingCart size={18} />
@@ -188,7 +188,7 @@ const ProductDetailPage: React.FC = () => {
               onClick={() =>
                 chatZaloOA(`Tôi cần tư vấn sản phẩm ${product.sku} - ${product.name}`)
               }
-              className={`flex h-8 w-8 items-center justify-center rounded-full ${scrolled ? "text-[#3E4095] hover:bg-[#EEF0FD]" : "text-white hover:bg-white/15"
+              className={`flex h-8 w-8 items-center justify-center rounded-full ${scrolled ? "text-[#0201FD] hover:bg-[#EDF2FF]" : "text-white hover:bg-white/15"
                 }`}
             >
               <MessageCircle size={18} />
@@ -198,7 +198,7 @@ const ProductDetailPage: React.FC = () => {
               type="button"
               aria-label="Chia sẻ sản phẩm"
               onClick={() => shareContent(product.name)}
-              className={`flex h-8 w-8 items-center justify-center rounded-full ${scrolled ? "text-[#3E4095] hover:bg-[#EEF0FD]" : "text-white hover:bg-white/15"
+              className={`flex h-8 w-8 items-center justify-center rounded-full ${scrolled ? "text-[#0201FD] hover:bg-[#EDF2FF]" : "text-white hover:bg-white/15"
                 }`}
             >
               <Share2 size={18} />
@@ -210,7 +210,7 @@ const ProductDetailPage: React.FC = () => {
       </header>
 
       {/* Product Studio Image Gallery */}
-      <div className="bg-[#161942] pt-[82px]">
+      <div className="bg-[#0201FD] pt-[82px]">
         <div className="relative aspect-square w-full overflow-hidden border-b border-[#EDF0F8] bg-white">
           <img
             src={product.images[imgIndex]}
@@ -248,19 +248,19 @@ const ProductDetailPage: React.FC = () => {
           <button
             type="button"
             onClick={() => navigate(`/categories?cat=${product.categoryId}`)}
-            className="inline-flex items-center gap-1 rounded-full bg-[#EEF0FD] px-2.5 py-0.5 text-[11.5px] font-semibold text-[#3E4095]"
+            className="inline-flex items-center gap-1 rounded-full bg-[#EDF2FF] px-2.5 py-0.5 text-[12.5px] font-bold text-[#0201FD]"
           >
-            <ShieldCheck size={13} />
+            <ShieldCheck size={14} />
             <span>{categoryObj?.name || product.brand}</span>
           </button>
 
           <span
-            className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11.5px] font-semibold ${product.inStock
-              ? "bg-[#E6E9FC] text-[#282A6E]"
+            className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[12.5px] font-bold ${product.inStock
+              ? "bg-[#E3EAFF] text-[#0201FD]"
               : "bg-[#FEE2E2] text-[#991B1B]"
               }`}
           >
-            <CheckCircle2 size={12} />
+            <CheckCircle2 size={13} />
             <span>
               {product.inStock
                 ? `Còn hàng (${product.stockCount})`
@@ -280,9 +280,9 @@ const ProductDetailPage: React.FC = () => {
                   key={tg}
                   type="button"
                   onClick={() => navigate(`/categories?tag=${tg}`)}
-                  className={`rounded-md px-2 py-0.5 text-[11px] font-semibold ${rxChip
+                  className={`rounded-md px-2 py-0.5 text-[12px] font-bold ${rxChip
                     ? "bg-[#FFEDEA] text-[#991B1B]"
-                    : "bg-[#F3F5FB] text-[#3E486B]"
+                    : "bg-[#F3F5FB] text-[#323C5E]"
                     }`}
                 >
                   #{meta?.shortLabel || tg}
@@ -292,7 +292,7 @@ const ProductDetailPage: React.FC = () => {
           </div>
         )}
 
-        <h1 className="mt-2 text-[17.5px] font-bold leading-snug text-[#121833]">
+        <h1 className="mt-2 text-[18.5px] font-extrabold leading-snug text-[#121833]">
           {product.sku} - {product.name}
         </h1>
 
@@ -300,19 +300,19 @@ const ProductDetailPage: React.FC = () => {
         <div className="mt-3 flex items-end justify-between gap-2">
           <div>
             {originalPrice > price && (
-              <div className="tabular-nums text-[13.5px] text-[#5A658A] line-through">
+              <div className="tabular-nums text-[14px] font-medium text-[#4B5678] line-through">
                 {formatVnd(originalPrice)}
               </div>
             )}
             <div className="flex flex-wrap items-baseline gap-1.5">
-              <span className="tabular-nums text-[21px] font-extrabold text-[#3E4095]">
+              <span className="tabular-nums text-[22px] font-extrabold text-[#0201FD]">
                 {formatVnd(price)}
               </span>
-              <span className="text-[13.5px] text-[#3E486B]">
+              <span className="text-[14px] font-medium text-[#323C5E]">
                 /1 {currentUnit.unitName}
               </span>
               {(user.customerTier !== "retail" || effectivePct > 0) && (
-                <span className="tabular-nums rounded-md bg-[#FEF3C7] px-2 py-0.5 text-[11px] font-semibold text-[#92400E]">
+                <span className="tabular-nums rounded-md bg-[#FEF3C7] px-2 py-0.5 text-[12px] font-bold text-[#92400E]">
                   {typeof user.customDiscountPercent === "number"
                     ? `Giá HĐ (-${effectivePct}%)`
                     : `Giá ${tierInfo.label} (-${effectivePct}%)`}
@@ -324,7 +324,7 @@ const ProductDetailPage: React.FC = () => {
           <button
             type="button"
             onClick={() => shareContent(product.name)}
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[#9AA0E6] bg-[#FAFBFF] px-3 py-1.5 text-[12.5px] font-medium text-[#3E4095] hover:bg-[#EEF0FD]"
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[#7D9BFF] bg-[#FAFBFF] px-3 py-1.5 text-[13px] font-semibold text-[#0201FD] hover:bg-[#EDF2FF]"
           >
             <Share2 size={14} />
             <span>Chia sẻ</span>
@@ -333,8 +333,8 @@ const ProductDetailPage: React.FC = () => {
 
         {/* Promo Callout Banner (Mua X tặng Y / CTKM Dapharco) */}
         {product.promoBadge && (
-          <div className="mt-3 flex items-start gap-2 rounded-xl border border-[#FDE68A] bg-[#FFFBEB] p-2.5 text-[12.5px] text-[#92400E]">
-            <Gift size={15} className="mt-0.5 shrink-0 text-[#D97706]" />
+          <div className="mt-3 flex items-start gap-2 rounded-xl border border-[#FDE68A] bg-[#FFFBEB] p-2.5 text-[13.5px] font-medium text-[#92400E]">
+            <Gift size={16} className="mt-0.5 shrink-0 text-[#D97706]" />
             <div>
               <span className="font-bold">Ưu đãi CTKM: </span>
               <span>{product.promoBadge}</span>
@@ -344,12 +344,12 @@ const ProductDetailPage: React.FC = () => {
 
         {/* Interactive Volume Wholesale Price Table (BioCare / Dapharco) */}
         {Array.isArray(product.volumeTiers) && product.volumeTiers.length > 1 && (
-          <div className="mt-3 rounded-xl border border-[#C5CAFA] bg-[#FAFBFF] p-3">
+          <div className="mt-3 rounded-xl border border-[#BACBFF] bg-[#FAFBFF] p-3">
             <div className="flex items-center justify-between">
-              <span className="text-[12.5px] font-bold text-[#1E2059]">
+              <span className="text-[13.5px] font-bold text-[#0201FD]">
                 Bảng giá sỉ theo số lượng
               </span>
-              <span className="text-[11px] text-[#5A658A]">Chạm chọn mốc</span>
+              <span className="text-[12px] font-medium text-[#4B5678]">Chạm chọn mốc</span>
             </div>
             <div className="mt-2 grid grid-cols-3 gap-2">
               {product.volumeTiers.map((vt, idx) => {
@@ -367,14 +367,14 @@ const ProductDetailPage: React.FC = () => {
                       setOrderQty(vt.minQty);
                     }}
                     className={`rounded-lg border p-2 text-center transition-colors ${isActiveBracket
-                      ? "border-[#3E4095] bg-[#E6E9FC]"
+                      ? "border-[#0201FD] bg-[#E3EAFF]"
                       : "border-[#DCE1F0] bg-white"
                       }`}
                   >
-                    <div className="text-[11px] font-medium text-[#3E486B]">
+                    <div className="text-[12px] font-semibold text-[#323C5E]">
                       {vt.label}
                     </div>
-                    <div className="tabular-nums mt-0.5 text-[13.5px] font-extrabold text-[#3E4095]">
+                    <div className="tabular-nums mt-0.5 text-[14.5px] font-extrabold text-[#0201FD]">
                       {formatVnd(vt.unitPrice)}
                     </div>
                   </button>
@@ -387,7 +387,7 @@ const ProductDetailPage: React.FC = () => {
         {/* Unit / Specification Selector */}
         <div className="mt-3.5 flex flex-wrap items-end justify-between gap-3">
           <div className="flex-1">
-            <p className="text-[12.5px] font-semibold text-[#3E486B]">
+            <p className="text-[13.5px] font-bold text-[#323C5E]">
               Chọn quy cách đóng gói:
             </p>
             <div className="mt-1.5 flex flex-wrap gap-2">
@@ -398,14 +398,14 @@ const ProductDetailPage: React.FC = () => {
                     key={opt.id}
                     type="button"
                     onClick={() => setSelectedUnitId(opt.id)}
-                    className={`rounded-xl border px-3 py-1.5 text-left text-[12.5px] transition-colors ${active
-                      ? "border-[#3E4095] bg-[#E6E9FC] font-semibold text-[#282A6E]"
-                      : "border-[#DCE1F0] bg-[#FAFBFF] font-medium text-[#3E486B]"
+                    className={`rounded-xl border px-3 py-1.5 text-left text-[13.5px] transition-colors ${active
+                      ? "border-[#0201FD] bg-[#E3EAFF] font-bold text-[#0201FD]"
+                      : "border-[#DCE1F0] bg-[#FAFBFF] font-semibold text-[#323C5E]"
                       }`}
                   >
                     <span>{opt.specificationLabel}</span>
                     {opt.extraSavePercent && (
-                      <span className="ml-1.5 rounded bg-[#3E4095] px-1.5 py-0.5 text-[10px] font-bold text-white">
+                      <span className="ml-1.5 rounded bg-[#0201FD] px-1.5 py-0.5 text-[11px] font-bold text-white">
                         -{opt.extraSavePercent}%
                       </span>
                     )}
@@ -417,24 +417,24 @@ const ProductDetailPage: React.FC = () => {
 
           {!rxConsultOnly && (
             <div>
-              <p className="text-[12px] font-semibold text-[#3E486B]">Số lượng:</p>
+              <p className="text-[13px] font-bold text-[#323C5E]">Số lượng:</p>
               <div className="mt-1.5 inline-flex items-center rounded-xl border border-[#DCE1F0] bg-[#FAFBFF]">
                 <button
                   type="button"
                   aria-label="Giảm số lượng"
                   onClick={() => setOrderQty((q) => Math.max(1, q - 1))}
-                  className="flex h-8 w-8 items-center justify-center text-[#3E486B]"
+                  className="flex h-8 w-8 items-center justify-center text-[#323C5E]"
                 >
                   <Minus size={14} />
                 </button>
-                <span className="tabular-nums min-w-[34px] text-center text-[13.5px] font-bold text-[#121833]">
+                <span className="tabular-nums min-w-[34px] text-center text-[14.5px] font-bold text-[#121833]">
                   {orderQty}
                 </span>
                 <button
                   type="button"
                   aria-label="Tăng số lượng"
                   onClick={() => setOrderQty((q) => Math.min(200, q + 1))}
-                  className="flex h-8 w-8 items-center justify-center text-[#3E4095]"
+                  className="flex h-8 w-8 items-center justify-center text-[#0201FD]"
                 >
                   <Plus size={14} />
                 </button>
@@ -445,7 +445,7 @@ const ProductDetailPage: React.FC = () => {
 
         {/* Rx Legal Guard Notice for Retail Viewers */}
         {rxConsultOnly && (
-          <div className="mt-3.5 flex items-start gap-2 rounded-xl border border-[#FCA5A5] bg-[#FFF5F5] p-3 text-[12px] leading-relaxed text-[#991B1B]">
+          <div className="mt-3.5 flex items-start gap-2 rounded-xl border border-[#FCA5A5] bg-[#FFF5F5] p-3 text-[13px] leading-relaxed text-[#991B1B]">
             <AlertCircle size={16} className="mt-0.5 shrink-0 text-[#DC2626]" />
             <div>
               <strong>Thuốc kê đơn (Rx):</strong> Theo quy định Bộ Y Tế, khách hàng cá nhân vui lòng bấm <strong>Tư vấn Dược sĩ</strong> để gửi toa thuốc. Nếu bạn là <strong>Nhà thuốc / Phòng khám GPP</strong>, chuyển sang tài khoản Đối tác ở mục Cá nhân để đặt sỉ trực tiếp.
@@ -459,14 +459,14 @@ const ProductDetailPage: React.FC = () => {
             <button
               type="button"
               onClick={() => navigate("/profile")}
-              className="col-span-5 flex flex-col items-center justify-center rounded-xl border border-[#9AA0E6] bg-[#EEF0FD] py-2.5 text-[12px] font-semibold text-[#3E4095]"
+              className="col-span-5 flex flex-col items-center justify-center rounded-xl border border-[#7D9BFF] bg-[#EDF2FF] py-2.5 text-[13px] font-bold text-[#0201FD]"
             >
               Tài khoản Sỉ GPP
             </button>
             <button
               type="button"
               onClick={handleBuyNow}
-              className="col-span-7 flex items-center justify-center gap-1.5 rounded-xl bg-[#3E4095] py-3 text-[14.5px] font-bold text-white hover:bg-[#31337A]"
+              className="col-span-7 flex items-center justify-center gap-1.5 rounded-xl bg-[#0201FD] py-3 text-[15px] font-bold text-white hover:bg-[#0200CC]"
             >
               <MessageCircle size={17} />
               <span>Tư vấn Dược sĩ / Gửi đơn</span>
@@ -478,10 +478,10 @@ const ProductDetailPage: React.FC = () => {
               type="button"
               disabled={!product.inStock}
               onClick={() => addToCart(product, currentUnit.id, orderQty)}
-              className="col-span-5 flex flex-col items-center justify-center rounded-xl border border-[#9AA0E6] bg-[#E6E9FC] py-2 text-[#3E4095] transition-colors hover:bg-[#DDE1FA] active:scale-[0.99] disabled:opacity-45"
+              className="col-span-5 flex flex-col items-center justify-center rounded-xl border border-[#7D9BFF] bg-[#E3EAFF] py-2 text-[#0201FD] transition-colors hover:bg-[#D6E2FF] active:scale-[0.99] disabled:opacity-45"
             >
               <ShoppingCart size={18} strokeWidth={2} />
-              <span className="mt-0.5 text-[12px] font-semibold">
+              <span className="mt-0.5 text-[13px] font-bold">
                 Thêm vào giỏ
               </span>
             </button>
@@ -490,7 +490,7 @@ const ProductDetailPage: React.FC = () => {
               type="button"
               disabled={!product.inStock}
               onClick={handleBuyNow}
-              className="col-span-7 flex items-center justify-center rounded-xl bg-[#3E4095] py-3 text-[15px] font-bold text-white transition-colors hover:bg-[#31337A] active:scale-[0.99] disabled:opacity-45"
+              className="col-span-7 flex items-center justify-center rounded-xl bg-[#0201FD] py-3 text-[15.5px] font-bold text-white transition-colors hover:bg-[#0200CC] active:scale-[0.99] disabled:opacity-45"
             >
               {product.inStock
                 ? `Mua ngay (${formatVnd(price * orderQty)})`
@@ -502,17 +502,17 @@ const ProductDetailPage: React.FC = () => {
 
       {/* SKU & Pharmaceutical Legal Specs Row */}
       <section className="border-b border-[#DCE1F0] bg-white">
-        <div className="divide-y divide-[#EDF0F8] px-3.5 text-[13.5px]">
+        <div className="divide-y divide-[#EDF0F8] px-3.5 text-[14px]">
           <div className="flex items-center py-2.5">
-            <span className="w-28 shrink-0 text-[#5A658A]">Mã sản phẩm</span>
-            <span className="tabular-nums font-semibold text-[#121833]">
+            <span className="w-28 shrink-0 font-medium text-[#4B5678]">Mã sản phẩm</span>
+            <span className="tabular-nums font-bold text-[#121833]">
               {product.sku}
             </span>
           </div>
           <div className="flex items-center justify-between gap-2 py-2.5">
             <div className="flex items-center">
-              <span className="w-28 shrink-0 text-[#5A658A]">Số ĐK công bố</span>
-              <span className="tabular-nums font-medium text-[#121833]">
+              <span className="w-28 shrink-0 font-medium text-[#4B5678]">Số ĐK công bố</span>
+              <span className="tabular-nums font-semibold text-[#121833]">
                 {product.registrationNo}
               </span>
             </div>
@@ -521,7 +521,7 @@ const ProductDetailPage: React.FC = () => {
                 href={product.declarationDocUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-[#EEF0FD] px-2.5 py-1 text-[11.5px] font-semibold text-[#3E4095]"
+                className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-[#EDF2FF] px-2.5 py-1 text-[12px] font-bold text-[#0201FD]"
               >
                 <FileText size={13} />
                 <span>Hồ sơ BYT</span>
@@ -530,23 +530,23 @@ const ProductDetailPage: React.FC = () => {
           </div>
           {product.nearestExpDate && (
             <div className="flex items-center py-2.5">
-              <span className="w-28 shrink-0 text-[#5A658A]">HSD lô xuất</span>
-              <span className="tabular-nums font-medium text-[#282A6E]">
+              <span className="w-28 shrink-0 font-medium text-[#4B5678]">HSD lô xuất</span>
+              <span className="tabular-nums font-semibold text-[#0201FD]">
                 {product.nearestExpDate} (Chuẩn GSP/FEFO)
               </span>
             </div>
           )}
           <div className="flex items-center py-2.5">
-            <span className="w-28 shrink-0 text-[#5A658A]">Quy cách</span>
-            <span className="text-[#121833]">{product.specification}</span>
+            <span className="w-28 shrink-0 font-medium text-[#4B5678]">Quy cách</span>
+            <span className="font-medium text-[#121833]">{product.specification}</span>
           </div>
           <div className="flex items-center py-2.5">
-            <span className="w-28 shrink-0 text-[#5A658A]">Xuất xứ</span>
-            <span className="text-[#121833]">{product.origin}</span>
+            <span className="w-28 shrink-0 font-medium text-[#4B5678]">Xuất xứ</span>
+            <span className="font-medium text-[#121833]">{product.origin}</span>
           </div>
         </div>
 
-        <div className="bg-[#EDF0F8] px-3.5 py-3 text-[13.5px] leading-relaxed text-[#121833]">
+        <div className="bg-[#EDF0F8] px-3.5 py-3 text-[14px] font-medium leading-relaxed text-[#121833]">
           {product.shortSummary}
         </div>
       </section>
@@ -554,22 +554,22 @@ const ProductDetailPage: React.FC = () => {
       {/* Expandable Detailed Pharmaceutical Description */}
       <section className="mt-2.5 border-y border-[#DCE1F0] bg-white">
         <div className="relative px-3.5 pb-2 pt-4">
-          <h2 className="text-[15.5px] font-bold text-[#121833]">
+          <h2 className="text-[16.5px] font-extrabold text-[#121833]">
             Thành phần & Hướng dẫn sử dụng
           </h2>
 
           <div
-            className={`mt-3 space-y-3 text-[13.5px] leading-relaxed text-[#121833] ${expandedDesc ? "" : "max-h-[210px] overflow-hidden"
+            className={`mt-3 space-y-3 text-[14.5px] leading-relaxed text-[#121833] ${expandedDesc ? "" : "max-h-[210px] overflow-hidden"
               }`}
           >
             <div>
-              <p className="font-semibold text-[#282A6E]">Thành phần / Hoạt chất:</p>
-              <p className="mt-0.5 text-[#3E486B]">{product.ingredients}</p>
+              <p className="font-bold text-[#0201FD]">Thành phần / Hoạt chất:</p>
+              <p className="mt-0.5 text-[#323C5E]">{product.ingredients}</p>
             </div>
 
             <div>
-              <p className="font-semibold text-[#282A6E]">Công dụng / Chỉ định:</p>
-              <ul className="mt-1 list-disc space-y-1 pl-5 text-[#3E486B]">
+              <p className="font-bold text-[#0201FD]">Công dụng / Chỉ định:</p>
+              <ul className="mt-1 list-disc space-y-1 pl-5 text-[#323C5E]">
                 {product.benefits.map((b, idx) => (
                   <li key={idx}>{b}</li>
                 ))}
@@ -577,19 +577,19 @@ const ProductDetailPage: React.FC = () => {
             </div>
 
             <div>
-              <p className="font-semibold text-[#282A6E]">Đối tượng sử dụng:</p>
-              <p className="mt-0.5 text-[#3E486B]">{product.targetUsers}</p>
+              <p className="font-bold text-[#0201FD]">Đối tượng sử dụng:</p>
+              <p className="mt-0.5 text-[#323C5E]">{product.targetUsers}</p>
             </div>
 
             <div>
-              <p className="font-semibold text-[#282A6E]">Liều dùng & Cách dùng:</p>
-              <p className="mt-0.5 text-[#3E486B]">{product.dosage}</p>
+              <p className="font-bold text-[#0201FD]">Liều dùng & Cách dùng:</p>
+              <p className="mt-0.5 text-[#323C5E]">{product.dosage}</p>
             </div>
 
             <div>
-              <p className="font-semibold text-[#282A6E]">Bảo quản & Khuyến cáo pháp lý:</p>
-              <p className="mt-0.5 text-[#3E486B]">{product.storageNote}</p>
-              <p className="mt-1.5 rounded-xl bg-[#EEF0FD] p-2.5 text-[12.5px] italic text-[#282A6E]">
+              <p className="font-bold text-[#0201FD]">Bảo quản & Khuyến cáo pháp lý:</p>
+              <p className="mt-0.5 text-[#323C5E]">{product.storageNote}</p>
+              <p className="mt-1.5 rounded-xl bg-[#EDF2FF] p-2.5 text-[13px] italic text-[#0201FD]">
                 Lưu ý: {product.disclaimer}
               </p>
             </div>
@@ -603,7 +603,7 @@ const ProductDetailPage: React.FC = () => {
         <button
           type="button"
           onClick={() => setExpandedDesc((prev) => !prev)}
-          className="w-full border-t border-[#EDF0F8] py-3 text-center text-[14px] font-semibold text-[#3E4095] hover:bg-[#F3F5FB]"
+          className="w-full border-t border-[#EDF0F8] py-3 text-center text-[14.5px] font-bold text-[#0201FD] hover:bg-[#F3F5FB]"
         >
           {expandedDesc ? "Thu gọn" : "Xem thêm"}
         </button>
@@ -613,13 +613,13 @@ const ProductDetailPage: React.FC = () => {
       {relatedProducts.length > 0 && (
         <section className="mt-5 px-3.5">
           <div className="flex items-center justify-between">
-            <h2 className="text-[16.5px] font-bold text-[#121833]">
+            <h2 className="text-[17.5px] font-extrabold text-[#121833]">
               Cùng hãng {categoryObj?.shortName || product.brand}
             </h2>
             <button
               type="button"
               onClick={() => navigate(`/categories?cat=${product.categoryId}`)}
-              className="text-[13px] font-medium text-[#3E4095] hover:underline"
+              className="text-[13.5px] font-bold text-[#0201FD] hover:underline"
             >
               Xem tất cả
             </button>

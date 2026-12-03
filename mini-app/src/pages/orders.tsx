@@ -19,7 +19,6 @@ import {
   customerIdAtom,
   loyaltyHistoryAtom,
   ordersAtom,
-  paymentConfigAtom,
   productsAtom,
   userProfileAtom,
 } from "@/state/store";
@@ -52,7 +51,6 @@ const OrdersPage: React.FC = () => {
   const [cart, setCart] = useAtom(cartAtom);
   const products = useAtomValue(productsAtom);
   const companyInfo = useAtomValue(companyInfoAtom);
-  const paymentConfig = useAtomValue(paymentConfigAtom);
   const { showToast } = useAppActions();
 
   const initialTab = (searchParams.get("status") as "all" | OrderStatus) || "all";
@@ -161,9 +159,9 @@ const OrdersPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-[#F3F5FB] pb-24">
       {/* Header matching Screenshot 5 */}
-      <header className="sticky top-0 z-30 bg-[#3E4095] text-white zmp-safe-top">
+      <header className="sticky top-0 z-30 bg-[#0201FD] text-white zmp-safe-top">
         <div className="flex h-[52px] items-center justify-between px-3.5">
-          <h1 className="text-[18px] font-bold">Đơn hàng</h1>
+          <h1 className="text-[19px] font-extrabold">Đơn hàng</h1>
           <ZaloPreviewCapsule tone="on-dark" />
         </div>
 
@@ -176,15 +174,15 @@ const OrdersPage: React.FC = () => {
                 key={tab.id}
                 type="button"
                 onClick={() => handleSelectTab(tab.id)}
-                className={`relative shrink-0 px-3 py-2.5 text-[13px] transition-colors ${
+                className={`relative shrink-0 px-3 py-2.5 text-[14px] transition-colors ${
                   active
-                    ? "font-bold text-[#3E4095]"
-                    : "font-medium text-[#3E486B]"
+                    ? "font-bold text-[#0201FD]"
+                    : "font-semibold text-[#323C5E]"
                 }`}
               >
                 <span>{tab.label}</span>
                 {active && (
-                  <span className="absolute bottom-0 left-2.5 right-2.5 h-0.5 rounded-full bg-[#3E4095]" />
+                  <span className="absolute bottom-0 left-2.5 right-2.5 h-0.5 rounded-full bg-[#0201FD]" />
                 )}
               </button>
             );
@@ -195,17 +193,17 @@ const OrdersPage: React.FC = () => {
       <main className="space-y-3 p-3.5">
         {visibleOrders.length === 0 ? (
           <div className="mt-10 flex flex-col items-center rounded-2xl border border-[#DCE1F0] bg-white px-6 py-12 text-center">
-            <PackageSearch size={38} className="text-[#5A658A]" />
-            <h2 className="mt-3 text-[15.5px] font-bold text-[#121833]">
+            <PackageSearch size={38} className="text-[#4B5678]" />
+            <h2 className="mt-3 text-[16.5px] font-bold text-[#121833]">
               Chưa có đơn hàng ở trạng thái này
             </h2>
-            <p className="mt-1 text-[12.5px] text-[#3E486B]">
+            <p className="mt-1 text-[13.5px] font-medium text-[#323C5E]">
               Các đơn thuốc & sản phẩm chăm sóc sức khỏe bạn đặt sẽ hiển thị đầy đủ tại đây.
             </p>
             <button
               type="button"
               onClick={() => navigate("/categories")}
-              className="mt-4 rounded-full bg-[#3E4095] px-5 py-2 text-[13px] font-semibold text-white"
+              className="mt-4 rounded-full bg-[#0201FD] px-5 py-2 text-[14px] font-bold text-white"
             >
               Mua sắm ngay
             </button>
@@ -223,10 +221,10 @@ const OrdersPage: React.FC = () => {
               >
                 {/* Store Name & Item Count Row (Screenshot 5 top row) */}
                 <div className="flex items-center justify-between border-b border-[#EDF0F8] px-3.5 py-2.5">
-                  <span className="text-[14.5px] font-semibold text-[#121833]">
+                  <span className="text-[15px] font-bold text-[#121833]">
                     {companyInfo.shortName}
                   </span>
-                  <span className="tabular-nums rounded-full bg-[#EDF0F8] px-2.5 py-0.5 text-[12px] font-semibold text-[#121833]">
+                  <span className="tabular-nums rounded-full bg-[#EDF0F8] px-2.5 py-0.5 text-[12.5px] font-bold text-[#121833]">
                     {itemCount}
                   </span>
                 </div>
@@ -235,17 +233,17 @@ const OrdersPage: React.FC = () => {
                 <div className="px-3.5 py-3">
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2">
-                      <ShoppingCart size={15} className="text-[#5A658A]" />
+                      <ShoppingCart size={15} className="text-[#4B5678]" />
                       <span
                         style={{
                           backgroundColor: statusMeta.chipBg,
                           color: statusMeta.chipText,
                         }}
-                        className="rounded-full px-2 py-0.5 text-[11px] font-semibold"
+                        className="rounded-full px-2 py-0.5 text-[12px] font-bold"
                       >
                         {statusMeta.label}
                       </span>
-                      <span className="tabular-nums text-[15px] font-bold text-[#121833]">
+                      <span className="tabular-nums text-[15.5px] font-extrabold text-[#121833]">
                         #{order.code}
                       </span>
                     </div>
@@ -253,16 +251,16 @@ const OrdersPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => navigate("/categories")}
-                      className="inline-flex items-center gap-0.5 rounded-lg bg-[#3E4095] px-2.5 py-1 text-[12px] font-semibold text-white hover:bg-[#31337A]"
+                      className="inline-flex items-center gap-0.5 rounded-lg bg-[#0201FD] px-2.5 py-1 text-[13px] font-bold text-white hover:bg-[#0200CC]"
                     >
                       <span>Cửa hàng</span>
                       <ChevronRight size={14} />
                     </button>
                   </div>
 
-                  <div className="mt-1.5 flex items-center justify-between text-[12px] text-[#5A658A]">
+                  <div className="mt-1.5 flex items-center justify-between text-[13px] font-medium text-[#4B5678]">
                     <span className="tabular-nums inline-flex items-center gap-1">
-                      <Clock size={13} />
+                      <Clock size={13.5} />
                       <span>{order.createdAt}</span>
                     </span>
 
@@ -271,7 +269,7 @@ const OrdersPage: React.FC = () => {
                       onClick={() =>
                         setExpandedOrderId(isOpen ? null : order.id)
                       }
-                      className="inline-flex items-center gap-1 font-medium text-[#3E4095]"
+                      className="inline-flex items-center gap-1 font-semibold text-[#0201FD]"
                     >
                       <span>{isOpen ? "Thu gọn" : "Xem chi tiết"}</span>
                       {isOpen ? (
@@ -314,7 +312,7 @@ const OrdersPage: React.FC = () => {
                               showToast(`Mã vận đơn: ${order.trackingCode}`);
                             }
                           }}
-                          className="inline-flex items-center gap-1 rounded-md bg-[#EEF0FD] px-2 py-0.5 text-[11px] font-semibold text-[#282A6E]"
+                          className="inline-flex items-center gap-1 rounded-md bg-[#EDF2FF] px-2 py-0.5 text-[11px] font-semibold text-[#0201FD]"
                         >
                           <Truck size={11} />
                           <span className="tabular-nums">
@@ -349,7 +347,7 @@ const OrdersPage: React.FC = () => {
                               {line.specificationLabel} × {line.quantity}
                             </p>
                             {line.allocations && line.allocations.length > 0 && (
-                              <p className="tabular-nums mt-0.5 text-[10.5px] font-medium text-[#3E4095]">
+                              <p className="tabular-nums mt-0.5 text-[10.5px] font-medium text-[#0201FD]">
                                 Lô xuất FEFO:{" "}
                                 {line.allocations
                                   .map(
@@ -375,12 +373,12 @@ const OrdersPage: React.FC = () => {
                           {order.address.district}, {order.address.province}
                         </p>
                         {order.note && (
-                          <p className="mt-1 italic text-[#282A6E]">
+                          <p className="mt-1 italic text-[#0201FD]">
                             Ghi chú: {order.note}
                           </p>
                         )}
                         {(Boolean(order.pointsEarned) || Boolean(order.pointsRedeemed)) && (
-                          <p className="tabular-nums mt-1 font-semibold text-[#3E4095]">
+                          <p className="tabular-nums mt-1 font-semibold text-[#0201FD]">
                             Điểm thành viên:{" "}
                             {order.pointsRedeemed
                               ? `Đã dùng -${order.pointsRedeemed} điểm (${formatVnd(
@@ -391,82 +389,6 @@ const OrdersPage: React.FC = () => {
                           </p>
                         )}
                       </div>
-
-                      {/* Dynamic Scannable Napas / VietQR Box for Unpaid VietQR Orders */}
-                      {order.paymentMethod === "vietqr" &&
-                        order.paymentStatus !== "paid" &&
-                        order.status !== "cancelled" && (
-                          <div className="rounded-xl border border-[#C5CAFA] bg-[#F6F8FF] p-3 text-center">
-                            <p className="text-[12.5px] font-bold text-[#282A6E]">
-                              Quét mã VietQR để thanh toán tự động
-                            </p>
-                            <img
-                              src={
-                                order.vietQrUrl ||
-                                `https://img.vietqr.io/image/${encodeURIComponent(
-                                  paymentConfig.bankBin
-                                )}-${encodeURIComponent(
-                                  paymentConfig.accountNo
-                                )}-compact2.png?amount=${Math.round(
-                                  order.totalAmount
-                                )}&addInfo=${encodeURIComponent(
-                                  `${paymentConfig.transferPrefix || "NESPHAR"} ${order.code}`
-                                )}&accountName=${encodeURIComponent(paymentConfig.accountName)}`
-                              }
-                              alt={`Mã VietQR đơn #${order.code}`}
-                              className="mx-auto mt-2 h-48 w-48 rounded-lg border border-[#DCE1F0] bg-white object-contain p-1"
-                            />
-                            <div className="mt-2 space-y-1 text-left text-[11.5px] text-[#3E486B]">
-                              <div className="flex items-center justify-between rounded-lg bg-white px-2.5 py-1.5">
-                                <span>
-                                  {paymentConfig.bankShortName}:{" "}
-                                  <strong className="tabular-nums text-[#121833]">
-                                    {paymentConfig.accountNo}
-                                  </strong>
-                                </span>
-                                <button
-                                  type="button"
-                                  onClick={async () => {
-                                    try {
-                                      await navigator.clipboard.writeText(paymentConfig.accountNo);
-                                      showToast("Đã sao chép Số tài khoản");
-                                    } catch {
-                                      showToast(`STK: ${paymentConfig.accountNo}`);
-                                    }
-                                  }}
-                                  className="inline-flex items-center gap-1 font-semibold text-[#3E4095]"
-                                >
-                                  <Copy size={11} />
-                                  <span>Chép</span>
-                                </button>
-                              </div>
-                              <div className="flex items-center justify-between rounded-lg bg-white px-2.5 py-1.5">
-                                <span>
-                                  Nội dung:{" "}
-                                  <strong className="tabular-nums text-[#3E4095]">
-                                    {paymentConfig.transferPrefix || "NESPHAR"} {order.code}
-                                  </strong>
-                                </span>
-                                <button
-                                  type="button"
-                                  onClick={async () => {
-                                    const memo = `${paymentConfig.transferPrefix || "NESPHAR"} ${order.code}`;
-                                    try {
-                                      await navigator.clipboard.writeText(memo);
-                                      showToast("Đã sao chép Nội dung chuyển khoản");
-                                    } catch {
-                                      showToast(memo);
-                                    }
-                                  }}
-                                  className="inline-flex items-center gap-1 font-semibold text-[#3E4095]"
-                                >
-                                  <Copy size={11} />
-                                  <span>Chép</span>
-                                </button>
-                              </div>
-                            </div>
-                          </div>
-                        )}
                     </div>
                   )}
                 </div>
@@ -487,7 +409,7 @@ const OrdersPage: React.FC = () => {
                     <button
                       type="button"
                       onClick={() => handleReorder(order)}
-                      className="inline-flex items-center gap-1 rounded-lg border border-[#9AA0E6] bg-[#EEF0FD] px-2.5 py-1 text-[12px] font-semibold text-[#3E4095]"
+                      className="inline-flex items-center gap-1 rounded-lg border border-[#7D9BFF] bg-[#EDF2FF] px-2.5 py-1 text-[12px] font-semibold text-[#0201FD]"
                     >
                       <RotateCcw size={12} />
                       <span>Mua lại</span>
@@ -496,7 +418,7 @@ const OrdersPage: React.FC = () => {
 
                   <div className="text-right text-[14px] text-[#121833]">
                     <span>Tổng: </span>
-                    <span className="tabular-nums font-bold text-[#3E4095]">
+                    <span className="tabular-nums font-bold text-[#0201FD]">
                       {formatVnd(order.totalAmount)}
                     </span>
                   </div>

@@ -134,7 +134,7 @@ const AddressesPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-[#F3F5FB] pb-24">
-      <header className="sticky top-0 z-30 bg-[#3E4095] text-white zmp-safe-top">
+      <header className="sticky top-0 z-30 bg-[#0201FD] text-white zmp-safe-top">
         <div className="flex h-[52px] items-center justify-between px-3">
           <div className="flex items-center gap-2">
             <button
@@ -145,7 +145,7 @@ const AddressesPage: React.FC = () => {
             >
               <ChevronLeft size={22} />
             </button>
-            <h1 className="text-[17px] font-bold">Sổ địa chỉ nhận hàng</h1>
+            <h1 className="text-[18px] font-extrabold">Sổ địa chỉ nhận hàng</h1>
           </div>
           <ZaloPreviewCapsule tone="on-dark" />
         </div>
@@ -162,7 +162,7 @@ const AddressesPage: React.FC = () => {
               onClick={() => handleSelect(addr)}
               className={`cursor-pointer rounded-xl border p-3.5 transition-colors ${
                 isChosen
-                  ? "border-[#3E4095] bg-[#EEF0FD]"
+                  ? "border-[#0201FD] bg-[#EDF2FF]"
                   : "border-[#DCE1F0] bg-white"
               }`}
             >
@@ -170,26 +170,26 @@ const AddressesPage: React.FC = () => {
                 <div className="flex items-start gap-2.5">
                   <MapPin
                     size={18}
-                    className="mt-0.5 shrink-0 text-[#3E4095]"
+                    className="mt-0.5 shrink-0 text-[#0201FD]"
                   />
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-[14px] font-bold text-[#121833]">
+                      <span className="text-[15px] font-bold text-[#121833]">
                         {addr.recipientName}
                       </span>
-                      <span className="tabular-nums text-[13px] text-[#3E486B]">
+                      <span className="tabular-nums text-[14px] font-medium text-[#323C5E]">
                         {addr.phone}
                       </span>
                     </div>
-                    <p className="mt-1 text-[12.5px] leading-relaxed text-[#3E486B]">
+                    <p className="mt-1 text-[13.5px] font-medium leading-relaxed text-[#323C5E]">
                       {addr.street}, {addr.ward}, {addr.district}, {addr.province}
                     </p>
                     <div className="mt-2 flex items-center gap-2">
-                      <span className="rounded bg-white px-2 py-0.5 text-[11px] font-medium text-[#282A6E] border border-[#DCE1F0]">
+                      <span className="rounded border border-[#DCE1F0] bg-white px-2 py-0.5 text-[12px] font-semibold text-[#0201FD]">
                         {addr.tag}
                       </span>
                       {addr.isDefault && (
-                        <span className="inline-flex items-center gap-1 rounded bg-[#3E4095] px-2 py-0.5 text-[10.5px] font-semibold text-white">
+                        <span className="inline-flex items-center gap-1 rounded bg-[#0201FD] px-2 py-0.5 text-[11.5px] font-bold text-white">
                           <CheckCircle2 size={11} />
                           <span>Mặc định</span>
                         </span>
@@ -217,7 +217,7 @@ const AddressesPage: React.FC = () => {
         <button
           type="button"
           onClick={() => setModalOpen(true)}
-          className="flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-[#3E4095] bg-white py-3.5 text-[14px] font-semibold text-[#3E4095] hover:bg-[#EEF0FD]"
+          className="flex w-full items-center justify-center gap-2 rounded-xl border border-dashed border-[#0201FD] bg-white py-3.5 text-[14px] font-semibold text-[#0201FD] hover:bg-[#EDF2FF]"
         >
           <Plus size={18} />
           <span>Thêm địa chỉ nhận hàng mới</span>
@@ -310,7 +310,7 @@ const AddressesPage: React.FC = () => {
                     onClick={() => setTag(t)}
                     className={`rounded-lg border py-1.5 text-[11.5px] font-medium ${
                       tag === t
-                        ? "border-[#3E4095] bg-[#E6E9FC] text-[#282A6E]"
+                        ? "border-[#0201FD] bg-[#E3EAFF] text-[#0201FD]"
                         : "border-[#DCE1F0] bg-[#FAFBFF] text-[#3E486B]"
                     }`}
                   >
@@ -321,7 +321,7 @@ const AddressesPage: React.FC = () => {
 
               <button
                 type="submit"
-                className="mt-2 w-full rounded-xl bg-[#3E4095] py-2.5 text-[14px] font-bold text-white"
+                className="mt-2 w-full rounded-xl bg-[#0201FD] py-2.5 text-[14px] font-bold text-white"
               >
                 Lưu địa chỉ
               </button>

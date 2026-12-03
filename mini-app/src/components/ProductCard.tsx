@@ -49,8 +49,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   return (
     <article
       onClick={() => navigate(`/product/${product.id}`)}
-      className={`group flex flex-col overflow-hidden rounded-xl border border-[#DCE1F0] bg-white transition-colors duration-150 hover:border-[#9AA0E6] cursor-pointer ${
-        compactWidth ? "w-[168px] shrink-0" : "w-full"
+      className={`group flex flex-col overflow-hidden rounded-xl border border-[#DCE1F0] bg-white transition-colors duration-150 hover:border-[#7D9BFF] cursor-pointer ${
+        compactWidth ? "w-[174px] shrink-0" : "w-full"
       }`}
     >
       {/* Square Studio Product Image Area */}
@@ -64,14 +64,14 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 
         {/* Top-Left Rx Prescription Pill */}
         {isRx && (
-          <span className="absolute left-2 top-2 rounded-md bg-[#DC2626] px-1.5 py-0.5 text-[10px] font-bold tracking-tight text-white">
+          <span className="absolute left-2 top-2 rounded-md bg-[#DC2626] px-1.5 py-0.5 text-[11px] font-bold tracking-tight text-white">
             Rx · Kê đơn
           </span>
         )}
 
         {/* Top-Right Discount Ribbon */}
         {discountPercent > 0 && (
-          <span className="tabular-nums absolute right-0 top-2 rounded-l-md bg-[#D92D20] px-2 py-0.5 text-[11.5px] font-bold text-white">
+          <span className="tabular-nums absolute right-0 top-2 rounded-l-md bg-[#D92D20] px-2 py-0.5 text-[12px] font-extrabold text-white">
             -{discountPercent}%
           </span>
         )}
@@ -79,7 +79,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
         {/* Out-of-stock overlay */}
         {!product.inStock && (
           <div className="absolute inset-0 flex items-center justify-center bg-[#121833]/55">
-            <span className="rounded-full bg-white px-3 py-1 text-[11px] font-semibold text-[#121833]">
+            <span className="rounded-full bg-white px-3 py-1 text-[12px] font-bold text-[#121833]">
               Tạm hết hàng
             </span>
           </div>
@@ -89,36 +89,36 @@ export const ProductCard: React.FC<ProductCardProps> = ({
       {/* Product Info */}
       <div className="flex flex-1 flex-col justify-between p-2.5">
         <div>
-          <h3 className="line-clamp-2 text-[13px] font-semibold leading-[1.35] text-[#121833]">
+          <h3 className="line-clamp-2 text-[14px] font-bold leading-[1.34] tracking-[-0.01em] text-[#121833]">
             {product.name}
           </h3>
-          <p className="mt-1 truncate text-[11px] text-[#5A658A]">
+          <p className="mt-1 truncate text-[12px] font-medium text-[#4B5678]">
             {product.sku} · {defaultUnit.specificationLabel}
           </p>
           {product.promoBadge ? (
-            <div className="mt-1 truncate rounded bg-[#FFFBEB] px-1.5 py-0.5 text-[10.5px] font-medium text-[#92400E]">
+            <div className="mt-1 truncate rounded bg-[#FFFBEB] px-1.5 py-0.5 text-[11.5px] font-semibold text-[#92400E]">
               {product.promoBadge}
             </div>
           ) : (
-            <div className="mt-1 h-[19px]" />
+            <div className="mt-1 h-[21px]" />
           )}
         </div>
 
         <div className="mt-1.5">
           {originalPrice > price ? (
-            <div className="tabular-nums text-[11px] text-[#5A658A] line-through">
+            <div className="tabular-nums text-[12px] font-medium text-[#4B5678] line-through">
               {formatVnd(originalPrice)}
             </div>
           ) : (
-            <div className="h-[16px]" />
+            <div className="h-[18px]" />
           )}
 
           <div className="mt-0.5 flex items-center justify-between gap-1">
             <div className="min-w-0 truncate">
-              <span className="tabular-nums text-[14.5px] font-bold text-[#3E4095]">
+              <span className="tabular-nums text-[15.5px] font-extrabold text-[#0201FD]">
                 {formatVnd(price)}
               </span>
-              <span className="text-[11px] text-[#3E486B]">
+              <span className="text-[12px] font-medium text-[#323C5E]">
                 /{defaultUnit.unitName || product.baseUnit}
               </span>
             </div>
@@ -138,7 +138,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
               className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors duration-150 active:scale-95 disabled:opacity-40 ${
                 rxConsultOnly
                   ? "bg-[#FFEDEA] text-[#991B1B] hover:bg-[#DC2626] hover:text-white"
-                  : "bg-[#E6E9FC] text-[#3E4095] hover:bg-[#3E4095] hover:text-white"
+                  : "bg-[#E3EAFF] text-[#0201FD] hover:bg-[#0201FD] hover:text-white"
               }`}
             >
               {rxConsultOnly ? (

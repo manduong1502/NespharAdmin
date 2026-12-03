@@ -2,20 +2,12 @@
   "generatedAt": "2026-11-20 14:20:09",
   "categories": [
     {
-      "id": "cty-biocare",
-      "name": "Công ty BioCare",
-      "shortName": "BioCare",
-      "iconKey": "supplement",
-      "description": "Thực phẩm bảo vệ sức khỏe & Siro nhập khẩu Mỹ, Ý, Thổ Nhĩ Kỳ phân phối chính hãng.",
-      "sortOrder": 1
-    },
-    {
       "id": "cty-dapharco",
       "name": "Công ty Dapharco",
       "shortName": "Dapharco",
       "iconKey": "medical-supply",
       "description": "Dược - Thiết bị Y tế Đà Nẵng (Dapharco): TPBVSK nhập khẩu, Vật tư y tế, Sát khuẩn & Tinh dầu.",
-      "sortOrder": 2
+      "sortOrder": 1
     },
     {
       "id": "cty-duoc-tw3",
@@ -23,7 +15,7 @@
       "shortName": "Dược TW3",
       "iconKey": "supplement",
       "description": "Dược phẩm Trung Ương 3 (Foripharm) — Thuốc tân dược, đông dược truyền thống chuẩn GMP-WHO.",
-      "sortOrder": 3
+      "sortOrder": 2
     },
     {
       "id": "cty-an-thien",
@@ -31,7 +23,7 @@
       "shortName": "An Thiên",
       "iconKey": "device",
       "description": "Dược phẩm An Thiên (A.T Pharma) — Thuốc điều trị, ống uống Nhi khoa & Dược phẩm đạt chuẩn GMP.",
-      "sortOrder": 4
+      "sortOrder": 3
     },
     {
       "id": "cty-phu-thai",
@@ -39,7 +31,7 @@
       "shortName": "Phú Thái",
       "iconKey": "derma",
       "description": "Sản phẩm chăm sóc sức khỏe, dược mỹ phẩm & tiêu dùng y tế phân phối bởi Phú Thái.",
-      "sortOrder": 5
+      "sortOrder": 4
     },
     {
       "id": "cty-minh-cuong",
@@ -47,7 +39,7 @@
       "shortName": "Minh Cường",
       "iconKey": "personal-care",
       "description": "Danh mục thuốc, thực phẩm chức năng & vật tư y tế từ Công ty Dược Minh Cường.",
-      "sortOrder": 6
+      "sortOrder": 5
     },
     {
       "id": "cty-nam-viet",
@@ -55,7 +47,7 @@
       "shortName": "Nam Việt",
       "iconKey": "supplement",
       "description": "Dược phẩm & Thực phẩm bảo vệ sức khỏe phân phối chính hãng từ Công ty Nam Việt.",
-      "sortOrder": 7
+      "sortOrder": 6
     },
     {
       "id": "cty-phenikaa",
@@ -63,6 +55,14 @@
       "shortName": "Phenikaa",
       "iconKey": "device",
       "description": "Dược phẩm & Giải pháp chăm sóc sức khỏe công nghệ cao từ Tập đoàn Phenikaa.",
+      "sortOrder": 7
+    },
+    {
+      "id": "cty-biocare",
+      "name": "Công ty BioCare",
+      "shortName": "BioCare",
+      "iconKey": "supplement",
+      "description": "Thực phẩm bảo vệ sức khỏe & Siro nhập khẩu Mỹ, Ý, Thổ Nhĩ Kỳ phân phối chính hãng.",
       "sortOrder": 8
     },
     {
@@ -76,39 +76,53 @@
   ],
   "productTags": [
     {
-      "id": "nhom-nhi-khoa",
-      "name": "Nhóm Nhi khoa",
-      "shortName": "Nhi khoa",
-      "iconKey": "mom-baby",
-      "description": "Siro, ống uống, miếng dán hạ sốt, băng cá nhân trẻ em & sản phẩm chuyên biệt cho bé."
-    },
-    {
-      "id": "nhom-thuoc-nhap-khau",
-      "name": "Nhóm thuốc Nhập Khẩu",
-      "shortName": "Thuốc Nhập khẩu",
-      "iconKey": "device",
-      "description": "Thuốc & chế phẩm điều trị nhập khẩu chính ngạch từ Châu Âu, Hàn Quốc, Thái Lan, Ấn Độ..."
-    },
-    {
-      "id": "nhom-tpbvsk-nhap-khau",
-      "name": "Nhóm Thực phẩm BVSK Nhập khẩu",
-      "shortName": "TPBVSK Nhập khẩu",
-      "iconKey": "supplement",
-      "description": "Thực phẩm bảo vệ sức khỏe nhập khẩu chính hãng từ Mỹ (USA), Ý (Italy), Úc, Thổ Nhĩ Kỳ..."
-    },
-    {
       "id": "nhom-thuoc-ke-don",
-      "name": "Nhóm thuốc kê đơn",
-      "shortName": "Thuốc kê đơn (Rx)",
-      "iconKey": "medical-supply",
+      "name": "Nhóm Thuốc kê đơn",
+      "shortName": "Thuốc kê đơn",
+      "iconKey": "rx",
       "description": "Thuốc kê đơn (ETC/Rx) bán theo đơn bác sĩ hoặc phân phối sỉ cho Nhà thuốc/Phòng khám đủ điều kiện GPP."
     },
     {
       "id": "nhom-thuoc-khong-ke-don",
-      "name": "Nhóm thuốc không kê đơn",
-      "shortName": "Không kê đơn (OTC)",
-      "iconKey": "personal-care",
+      "name": "Nhóm Thuốc không kê đơn",
+      "shortName": "Không kê đơn",
+      "iconKey": "otc",
       "description": "Thuốc không kê đơn (OTC), vật tư y tế & sản phẩm chăm sóc sức khỏe thông dụng."
+    },
+    {
+      "id": "nhom-thuoc-nhap-khau",
+      "name": "Nhóm Nhập khẩu chính ngạch",
+      "shortName": "Nhập khẩu",
+      "iconKey": "imported",
+      "description": "Thuốc & chế phẩm chăm sóc sức khỏe nhập khẩu chính ngạch từ Mỹ, Châu Âu, Hàn Quốc, Ấn Độ..."
+    },
+    {
+      "id": "nhom-tpbvsk-nhap-khau",
+      "name": "Nhóm Thực phẩm bảo vệ sức khỏe",
+      "shortName": "Thực phẩm BVSK",
+      "iconKey": "supplement",
+      "description": "Thực phẩm bảo vệ sức khỏe hỗ trợ đề kháng, vitamin & khoáng chất có đầy đủ công bố BYT."
+    },
+    {
+      "id": "nhom-thiet-bi-vtyt",
+      "name": "Nhóm Thiết bị & Vật tư y tế",
+      "shortName": "Thiết bị VTYT",
+      "iconKey": "vtyt",
+      "description": "Thiết bị y tế gia đình, vật tư tiêu hao, băng gạc, dung dịch sát khuẩn & chăm sóc y tế đạt chuẩn."
+    },
+    {
+      "id": "nhom-my-pham",
+      "name": "Nhóm Dược mỹ phẩm & Chăm sóc da",
+      "shortName": "Mỹ phẩm",
+      "iconKey": "cosmetics",
+      "description": "Dược mỹ phẩm, viên uống đẹp da tóc, dưỡng ẩm & chăm sóc cá nhân chính hãng."
+    },
+    {
+      "id": "nhom-nhi-khoa",
+      "name": "Nhóm Mẹ Và Bé",
+      "shortName": "Mẹ Và Bé",
+      "iconKey": "mom-baby",
+      "description": "Vitamin bầu, DHA, siro, ống uống & sản phẩm chăm sóc chuyên biệt cho Mẹ và Bé."
     }
   ],
   "products": [
@@ -200,6 +214,7 @@
       "name": "Drlife VITAMIN E",
       "categoryId": "cty-biocare",
       "tags": [
+        "nhom-my-pham",
         "nhom-nhi-khoa",
         "nhom-tpbvsk-nhap-khau",
         "nhom-thuoc-khong-ke-don"
@@ -282,6 +297,7 @@
       "name": "Cysderm for stronger, healthier hair",
       "categoryId": "cty-biocare",
       "tags": [
+        "nhom-my-pham",
         "nhom-tpbvsk-nhap-khau",
         "nhom-thuoc-khong-ke-don"
       ],
@@ -363,6 +379,7 @@
       "name": "DailyCare VCare White Glutathione 1000mg+",
       "categoryId": "cty-biocare",
       "tags": [
+        "nhom-my-pham",
         "nhom-tpbvsk-nhap-khau",
         "nhom-thuoc-khong-ke-don"
       ],
@@ -1258,6 +1275,7 @@
       "name": "BioCare VITAMIN E",
       "categoryId": "cty-biocare",
       "tags": [
+        "nhom-my-pham",
         "nhom-nhi-khoa",
         "nhom-tpbvsk-nhap-khau",
         "nhom-thuoc-khong-ke-don"
@@ -1340,6 +1358,7 @@
       "name": "Young Care",
       "categoryId": "cty-biocare",
       "tags": [
+        "nhom-my-pham",
         "nhom-tpbvsk-nhap-khau",
         "nhom-thuoc-khong-ke-don"
       ],
@@ -5423,6 +5442,7 @@
       "name": "A.T KETOCONAZOLE 2%",
       "categoryId": "cty-an-thien",
       "tags": [
+        "nhom-my-pham",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -5486,6 +5506,7 @@
       "name": "A.T KETOCONAZOLE 2%",
       "categoryId": "cty-an-thien",
       "tags": [
+        "nhom-my-pham",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -6053,6 +6074,7 @@
       "name": "A.T MOMETASONE FUROATE 0,1%",
       "categoryId": "cty-an-thien",
       "tags": [
+        "nhom-my-pham",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -6116,6 +6138,7 @@
       "name": "A.T MOMETASONE FUROATE 0,1%",
       "categoryId": "cty-an-thien",
       "tags": [
+        "nhom-my-pham",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -6250,6 +6273,7 @@
       "name": "A.T NITROGLYCERIN inj",
       "categoryId": "cty-an-thien",
       "tags": [
+        "nhom-my-pham",
         "nhom-thuoc-ke-don"
       ],
       "isPrescription": true,
@@ -6581,6 +6605,7 @@
       "name": "A.T PANTHENOL",
       "categoryId": "cty-an-thien",
       "tags": [
+        "nhom-my-pham",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -9965,6 +9990,7 @@
       "name": "ATIMUPICIN",
       "categoryId": "cty-an-thien",
       "tags": [
+        "nhom-my-pham",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -11601,6 +11627,7 @@
       "name": "Betterdine 10%",
       "categoryId": "cty-an-thien",
       "tags": [
+        "nhom-thiet-bi-vtyt",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -12201,6 +12228,7 @@
       "name": "DERMINATE",
       "categoryId": "cty-an-thien",
       "tags": [
+        "nhom-my-pham",
         "nhom-thuoc-ke-don"
       ],
       "isPrescription": true,
@@ -14150,6 +14178,7 @@
       "name": "TRISULA",
       "categoryId": "cty-an-thien",
       "tags": [
+        "nhom-my-pham",
         "nhom-thuoc-ke-don"
       ],
       "isPrescription": true,
@@ -15866,6 +15895,7 @@
       "name": "Rửa tay eco An 300ml",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-thiet-bi-vtyt",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -15988,6 +16018,7 @@
       "name": "Oxy già 50ml",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-thiet-bi-vtyt",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -16110,6 +16141,7 @@
       "name": "Glycerin 60% 3ml",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-my-pham",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -16164,6 +16196,7 @@
       "name": "Glycerol 55% 3g",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-thiet-bi-vtyt",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -16225,6 +16258,7 @@
       "name": "Glycerol 55% 8g",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-thiet-bi-vtyt",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -16286,6 +16320,7 @@
       "name": "Gạc Vazelin",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-thiet-bi-vtyt",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -16340,6 +16375,7 @@
       "name": "Gạc VT 5*7*8 lớp",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-thiet-bi-vtyt",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -16394,6 +16430,7 @@
       "name": "Gạc ĐVT 8*15 VT",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-thiet-bi-vtyt",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -16448,6 +16485,7 @@
       "name": "Gạc ĐVT 10*20 VT G/5m",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-thiet-bi-vtyt",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -16502,6 +16540,7 @@
       "name": "Gạc 7.5*7.5*8 lớp",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-thiet-bi-vtyt",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -16556,6 +16595,7 @@
       "name": "Gạc 10*10*8 lớp",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-thiet-bi-vtyt",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -16610,6 +16650,7 @@
       "name": "Bông 50g (4.5*5.5) VT",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-thiet-bi-vtyt",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -16672,6 +16713,7 @@
       "name": "Bông 100g (4.5*5.5) VT",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-thiet-bi-vtyt",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -16734,6 +16776,7 @@
       "name": "Bông 8g KVT",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-thiet-bi-vtyt",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -16788,6 +16831,7 @@
       "name": "Bông 45g KVT",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-thiet-bi-vtyt",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -16849,6 +16893,7 @@
       "name": "Bông 16g KVT",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-thiet-bi-vtyt",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -16903,6 +16948,7 @@
       "name": "Bông 100g KVT",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-thiet-bi-vtyt",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -17025,6 +17071,7 @@
       "name": "Băng cuộn 0.7*2m",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-thiet-bi-vtyt",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -17079,6 +17126,7 @@
       "name": "Băng cuộn 0.7*1.3",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-thiet-bi-vtyt",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -17133,6 +17181,7 @@
       "name": "Tinh dầu bi lăn BALANCE",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-my-pham",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -17196,6 +17245,7 @@
       "name": "Tinh dầu bi lăn HAVEN",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-my-pham",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -17259,6 +17309,7 @@
       "name": "Tinh dầu bi lăn RELAX",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-my-pham",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -17322,6 +17373,7 @@
       "name": "Tinh dầu bi lăn TRANQUIL",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-my-pham",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -17385,6 +17437,7 @@
       "name": "Combo 4 chai - 4 mùi",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-my-pham",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -17446,6 +17499,7 @@
       "name": "Tinh dầu thảo mộc REFRESH",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-my-pham",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -17509,6 +17563,7 @@
       "name": "Tinh dầu thảo mộc GINSENG",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-my-pham",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -17572,6 +17627,7 @@
       "name": "Tinh dầu thảo mộc FOREST",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-my-pham",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -17635,6 +17691,7 @@
       "name": "Combo 3 chai - 3 mùi",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-my-pham",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -17696,6 +17753,7 @@
       "name": "ECO 50",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-my-pham",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -17759,6 +17817,7 @@
       "name": "AGARWOOD",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-my-pham",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -17822,6 +17881,7 @@
       "name": "Tinh dầu bi lăn GLOWING ( QUẾ)",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-my-pham",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -17885,6 +17945,7 @@
       "name": "Tinh dầu bi lăn HOMEY (SẢ)",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-my-pham",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -17948,6 +18009,7 @@
       "name": "Tinh dầu bi lăn MEADOW ( HƯƠNG NHU)",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-my-pham",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -18011,6 +18073,7 @@
       "name": "Tinh dầu bi lăn ZEN ( TRẦM HƯƠNG)",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-my-pham",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -18074,6 +18137,7 @@
       "name": "COMBO 04 SCENTS OF VIET NAM",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-my-pham",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -18635,6 +18699,7 @@
       "name": "Tinh dầu massage BALANCE 100ml",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-my-pham",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -18698,6 +18763,7 @@
       "name": "Tinh dầu massage HAVEN 100ml",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-my-pham",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -18761,6 +18827,7 @@
       "name": "Tinh dầu massage RELAX 100ml",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-my-pham",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -18824,6 +18891,7 @@
       "name": "Tinh dầu massage TRANQUIL 100ml",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-my-pham",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -18887,6 +18955,7 @@
       "name": "Tinh Dầu Massage JASMINE (480ml)",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-my-pham",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -18948,6 +19017,7 @@
       "name": "Tinh Dầu Massage LAVENDER (480ml)",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-my-pham",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -19009,6 +19079,7 @@
       "name": "Tinh Dầu Massage ROSE (480ml)",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-my-pham",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -19192,6 +19263,7 @@
       "name": "Tinh Dầu Massage JASMINE (5Lít)",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-my-pham",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -19253,6 +19325,7 @@
       "name": "Tinh Dầu Massage LAVENDER (5Lít)",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-my-pham",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -19314,6 +19387,7 @@
       "name": "Tinh Dầu Massage ROSE (5Lít)",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-my-pham",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -19497,6 +19571,7 @@
       "name": "TINH DẦU XỊT PHÒNG ECOFRESH",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-my-pham",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -19621,6 +19696,7 @@
       "name": "Tinh dầu treo đa năng Hoa cam",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-my-pham",
         "nhom-nhi-khoa",
         "nhom-thuoc-khong-ke-don"
       ],
@@ -19685,6 +19761,7 @@
       "name": "Tinh dầu treo đa năng Ngọc lan tây",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-my-pham",
         "nhom-nhi-khoa",
         "nhom-thuoc-khong-ke-don"
       ],
@@ -19749,6 +19826,7 @@
       "name": "Tinh dầu treo đa năng Oải hương",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-my-pham",
         "nhom-nhi-khoa",
         "nhom-thuoc-khong-ke-don"
       ],
@@ -19813,6 +19891,7 @@
       "name": "Tinh dầu treo đa năng Vỏ bưởi",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-my-pham",
         "nhom-nhi-khoa",
         "nhom-thuoc-khong-ke-don"
       ],
@@ -19877,6 +19956,7 @@
       "name": "Tinh dầu treo đa năng Vỏ cam",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-my-pham",
         "nhom-nhi-khoa",
         "nhom-thuoc-khong-ke-don"
       ],
@@ -19941,6 +20021,7 @@
       "name": "Tinh dầu treo đa năng Vỏ chanh",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-my-pham",
         "nhom-nhi-khoa",
         "nhom-thuoc-khong-ke-don"
       ],
@@ -21240,6 +21321,7 @@
       "name": "Tinh dầu sen trắng 10 ml",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-my-pham",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -21305,6 +21387,7 @@
       "name": "Tinh dầu cỏ xạ hương 10 ml",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-my-pham",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -21370,6 +21453,7 @@
       "name": "Tinh dầu cà phê 10 ml",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-my-pham",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -21435,6 +21519,7 @@
       "name": "Tinh dầu gỗ hồng 10 ml",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-my-pham",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -21500,6 +21585,7 @@
       "name": "Tinh dầu Trà trắng 10 ml",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-my-pham",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -21565,6 +21651,7 @@
       "name": "Tinh dầu mùi già 10 ml",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-my-pham",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -21630,6 +21717,7 @@
       "name": "Tinh dầu hoa hồi 10 ml",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-my-pham",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -21695,6 +21783,7 @@
       "name": "Tinh dầu xá xị 10 ml",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-my-pham",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -21760,6 +21849,7 @@
       "name": "Tinh dầu vỏ quýt 10 ml",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-my-pham",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -21825,6 +21915,7 @@
       "name": "Tinh dầu gỗ đàn hương 10 ml",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-my-pham",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -21890,6 +21981,7 @@
       "name": "Tinh dầu hoa nhài 10 ml",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-my-pham",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -21955,6 +22047,7 @@
       "name": "Tinh dầu hoa hồng 10 ml",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-my-pham",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -22020,6 +22113,7 @@
       "name": "Tinh dầu hoa ly 10 ml",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-my-pham",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -22085,6 +22179,7 @@
       "name": "ECO MÙ U 10ml",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-my-pham",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -22147,6 +22242,7 @@
       "name": "ECO MÙ U 20ml",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-my-pham",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -22209,6 +22305,7 @@
       "name": "Miếng dán nóng Heat Therapy Neck Warmer ( CỔ)",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-thiet-bi-vtyt",
         "nhom-nhi-khoa",
         "nhom-thuoc-nhap-khau",
         "nhom-thuoc-khong-ke-don"
@@ -22265,6 +22362,7 @@
       "name": "Miếng dán nóng Heat Therapy Warming Belt ( LƯNG/BỤNG)",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-thiet-bi-vtyt",
         "nhom-nhi-khoa",
         "nhom-thuoc-nhap-khau",
         "nhom-thuoc-khong-ke-don"
@@ -22483,6 +22581,7 @@
       "name": "Băng thun 3 in 2 móc",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-thiet-bi-vtyt",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -22537,6 +22636,7 @@
       "name": "Băng thun 4 in 3 móc",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-thiet-bi-vtyt",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -22591,6 +22691,7 @@
       "name": "Băng thun tự dính 7.5cm x 4.5cm",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-thiet-bi-vtyt",
         "nhom-nhi-khoa",
         "nhom-thuoc-khong-ke-don"
       ],
@@ -22646,6 +22747,7 @@
       "name": "Băng thun tự dính 10cm x 4.5cm",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-thiet-bi-vtyt",
         "nhom-nhi-khoa",
         "nhom-thuoc-khong-ke-don"
       ],
@@ -22701,6 +22803,7 @@
       "name": "Băng dính lụa Dapharco (có lõi) 2,5*5",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-thiet-bi-vtyt",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -22755,6 +22858,7 @@
       "name": "Băng cá nhân 60x20mm",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-thiet-bi-vtyt",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -22816,6 +22920,7 @@
       "name": "Băng cá nhân 72x19mm",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-thiet-bi-vtyt",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -22877,6 +22982,7 @@
       "name": "Hộp rút băng cá nhân",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-thiet-bi-vtyt",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -22938,6 +23044,7 @@
       "name": "Băng cá nhân Kids Plaster DPC 72x19 H/20m",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-thiet-bi-vtyt",
         "nhom-nhi-khoa",
         "nhom-thuoc-khong-ke-don"
       ],
@@ -22993,6 +23100,7 @@
       "name": "Băng cá nhân Kids Plaster DPC 72x19 H/100m",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-thiet-bi-vtyt",
         "nhom-nhi-khoa",
         "nhom-thuoc-khong-ke-don"
       ],
@@ -23048,6 +23156,7 @@
       "name": "LIPOSSOL 8g",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-my-pham",
         "nhom-thuoc-nhap-khau",
         "nhom-thuoc-khong-ke-don"
       ],
@@ -23269,6 +23378,7 @@
       "name": "Miếng dán giảm đau TIKA-PATCH(Tiger Plaster-Con Hổ)",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-thiet-bi-vtyt",
         "nhom-thuoc-nhap-khau",
         "nhom-thuoc-khong-ke-don"
       ],
@@ -23324,6 +23434,7 @@
       "name": "Miếng dán giảm đau TIKA-PATCH(Capsium Plaster-Trái ớt)",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-thiet-bi-vtyt",
         "nhom-thuoc-nhap-khau",
         "nhom-thuoc-khong-ke-don"
       ],
@@ -23487,6 +23598,7 @@
       "name": "Miếng dán giảm đau thảo dược Danasip",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-thiet-bi-vtyt",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -23595,6 +23707,7 @@
       "name": "Khẩu trang Danasa 3D Maks Kis(Xanh/trắng/hồng)",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-thiet-bi-vtyt",
         "nhom-nhi-khoa",
         "nhom-thuoc-khong-ke-don"
       ],
@@ -23812,6 +23925,7 @@
       "name": "Miếng dán hạ sốt Danasip Baby",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-thiet-bi-vtyt",
         "nhom-nhi-khoa",
         "nhom-thuoc-khong-ke-don"
       ],
@@ -23867,6 +23981,7 @@
       "name": "Miếng dán say xe Kosa Patch",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-thiet-bi-vtyt",
         "nhom-thuoc-nhap-khau",
         "nhom-thuoc-khong-ke-don"
       ],

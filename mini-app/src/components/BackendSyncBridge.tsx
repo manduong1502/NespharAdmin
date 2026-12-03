@@ -21,7 +21,7 @@ import {
   vouchersAtom,
   zaloIdAtom,
 } from "@/state/store";
-import { NESPHAR_INFO } from "@/data/mockData";
+import { NESPHAR_INFO, PRODUCT_TAGS } from "@/data/mockData";
 import { fetchMiniAppBootstrap } from "@/services/api";
 
 function computeInitials(name: string): string {
@@ -89,8 +89,23 @@ export const BackendSyncBridge: React.FC = () => {
       if (!data) return;
 
       if (data.products?.length) setProducts(data.products);
-      if (data.categories?.length) setCategories(data.categories);
-      if (data.productTags?.length) setProductTags(data.productTags);
+      if (data.categories?.length) {
+        // Place BioCare toward the back (right before "khac") per brand display order
+        const biocareList = data.categories.filter((c) => c.id === "cty-biocare");
+        const khacList = data.categories.filter((c) => c.id === "khac");
+        const mainCompanies = data.categories.filter(
+          (c) => c.id !== "cty-biocare" && c.id !== "khac"
+        );
+        setCategories([...mainCompanies, ...biocareList, ...khacList]);
+      }
+      if (data.productTags?.length) {
+        // Keep the 5 official front-page groups & custom icons in canonical order, appending any extra server tags
+        const canonicalIds = new Set(PRODUCT_TAGS.map((t) => t.id));
+        const extraServerTags = data.productTags.filter(
+          (t) => !canonicalIds.has(t.id)
+        );
+        setProductTags([...PRODUCT_TAGS, ...extraServerTags]);
+      }
       if (Array.isArray(data.banners)) setBanners(data.banners);
       if (Array.isArray(data.vouchers)) setVouchers(data.vouchers);
       if (data.articles?.length) setArticles(data.articles);

@@ -24,7 +24,7 @@ export const ZaloPreviewCapsule: React.FC<ZaloPreviewCapsuleProps> = ({
       aria-hidden="true"
       className={`inline-flex h-[30px] items-center rounded-full px-2.5 select-none pointer-events-none ${
         tone === "on-dark"
-          ? "bg-[#1E2059]/45 text-[#FAFBFF] border border-[#FAFBFF]/20"
+          ? "bg-[#0201FD]/45 text-[#FAFBFF] border border-[#FAFBFF]/20"
           : "bg-[#EDF0F8] text-[#121833] border border-[#DCE1F0]"
       }`}
     >

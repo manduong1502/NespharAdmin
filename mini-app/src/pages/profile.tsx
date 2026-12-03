@@ -134,7 +134,7 @@ const ProfilePage: React.FC = () => {
                 setEditPhone(user.phone);
                 setEditModalOpen(true);
               }}
-              className="flex h-8 w-8 items-center justify-center rounded-full bg-[#E6E9FC] text-[#3E4095] hover:bg-[#DDE1FA]"
+              className="flex h-8 w-8 items-center justify-center rounded-full bg-[#E3EAFF] text-[#0201FD] hover:bg-[#D6E2FF]"
             >
               <Edit3 size={15} />
             </button>
@@ -143,7 +143,7 @@ const ProfilePage: React.FC = () => {
               type="button"
               aria-label="Chia sẻ cửa hàng"
               onClick={() => shareContent(companyInfo.shortName)}
-              className="flex h-8 w-8 items-center justify-center rounded-full bg-[#E6E9FC] text-[#3E4095] hover:bg-[#DDE1FA]"
+              className="flex h-8 w-8 items-center justify-center rounded-full bg-[#E3EAFF] text-[#0201FD] hover:bg-[#D6E2FF]"
             >
               <Share2 size={15} />
             </button>
@@ -155,7 +155,7 @@ const ProfilePage: React.FC = () => {
 
       <main className="space-y-3 p-3.5">
         {/* Pharma Emerald Membership Card (Screenshot 8 signature card) */}
-        <section className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#282A6E] via-[#3E4095] to-[#4f52b5] p-4 text-white">
+        <section className="relative overflow-hidden rounded-2xl bg-gradient-to-br from-[#0201FD] via-[#0F2BFF] to-[#2952FF] p-4 text-white">
           {/* Decorative geometric wave lines */}
           <svg
             aria-hidden="true"
@@ -178,7 +178,7 @@ const ProfilePage: React.FC = () => {
 
           <div className="relative z-10 flex items-start justify-between">
             <div className="flex items-center gap-2">
-              <span className="text-[12px] font-semibold tracking-wider text-[#DDE1FA]">
+              <span className="text-[12px] font-semibold tracking-wider text-[#D6E2FF]">
                 THẺ THÀNH VIÊN NESPHAR
               </span>
               {user.zaloLoggedIn && (
@@ -197,10 +197,10 @@ const ProfilePage: React.FC = () => {
                 src={user.avatarUrl}
                 alt={user.name}
                 onError={() => setAvatarFailed(true)}
-                className="h-16 w-16 shrink-0 rounded-full border-2 border-white/85 bg-[#1E2059] object-cover"
+                className="h-16 w-16 shrink-0 rounded-full border-2 border-white/85 bg-[#0200B8] object-cover"
               />
             ) : (
-              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border-2 border-white/80 bg-[#1E2059] text-[19px] font-extrabold text-white">
+              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border-2 border-white/80 bg-[#0200B8] text-[19px] font-extrabold text-white">
                 {user.avatarInitials}
               </div>
             )}
@@ -212,7 +212,7 @@ const ProfilePage: React.FC = () => {
 
               {user.zaloLoggedIn ? (
                 user.phone ? (
-                  <p className="tabular-nums mt-0.5 text-[13.5px] text-[#DDE1FA]">
+                  <p className="tabular-nums mt-0.5 text-[13.5px] text-[#D6E2FF]">
                     SĐT Zalo: {user.phone}
                   </p>
                 ) : (
@@ -226,7 +226,7 @@ const ProfilePage: React.FC = () => {
                   </button>
                 )
               ) : (
-                <p className="mt-0.5 text-[12.5px] text-[#DDE1FA]">
+                <p className="mt-0.5 text-[12.5px] text-[#D6E2FF]">
                   Đăng nhập Zalo để tích điểm & lưu lịch sử đơn
                 </p>
               )}
@@ -248,7 +248,7 @@ const ProfilePage: React.FC = () => {
             <button
               type="button"
               onClick={() => void loginWithZalo()}
-              className="relative z-10 mt-3.5 flex w-full items-center justify-center gap-2 rounded-xl bg-white py-2.5 text-[13.5px] font-extrabold text-[#282A6E] transition-colors hover:bg-[#EEF0FD]"
+              className="relative z-10 mt-3.5 flex w-full items-center justify-center gap-2 rounded-xl bg-white py-2.5 text-[13.5px] font-extrabold text-[#0201FD] transition-colors hover:bg-[#EDF2FF]"
             >
               <LogIn size={16} />
               <span>
@@ -263,7 +263,7 @@ const ProfilePage: React.FC = () => {
             <button
               type="button"
               onClick={() => setTierModalOpen(true)}
-              className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-[#EEF0FD] hover:underline"
+              className="inline-flex items-center gap-1.5 text-[12.5px] font-medium text-[#EDF2FF] hover:underline"
             >
               <span>Xem quyền lợi & Nhóm khách hàng</span>
               <ArrowRight size={14} />
@@ -273,7 +273,7 @@ const ProfilePage: React.FC = () => {
               <button
                 type="button"
                 onClick={logoutZalo}
-                className="inline-flex items-center gap-1 rounded-lg bg-white/10 px-2 py-1 text-[11.5px] font-medium text-[#EEF0FD] hover:bg-white/20"
+                className="inline-flex items-center gap-1 rounded-lg bg-white/10 px-2 py-1 text-[11.5px] font-medium text-[#EDF2FF] hover:bg-white/20"
               >
                 <LogOut size={12} />
                 <span>Đăng xuất</span>
@@ -287,43 +287,43 @@ const ProfilePage: React.FC = () => {
           <button
             type="button"
             onClick={() => setPointsModalOpen(true)}
-            className="flex items-center justify-between rounded-xl border border-[#DCE1F0] bg-white p-3 text-left transition-colors hover:border-[#9AA0E6]"
+            className="flex items-center justify-between rounded-xl border border-[#DCE1F0] bg-white p-3 text-left transition-colors hover:border-[#7D9BFF]"
           >
             <div className="flex items-center gap-2.5">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#E6E9FC] text-[#3E4095]">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#E3EAFF] text-[#0201FD]">
                 <Wallet size={18} />
               </span>
               <div>
-                <p className="text-[12.5px] font-semibold text-[#121833]">
+                <p className="text-[13.5px] font-bold text-[#121833]">
                   Ví tích điểm
                 </p>
-                <p className="tabular-nums text-[14px] font-bold text-[#3E4095]">
+                <p className="tabular-nums text-[15px] font-extrabold text-[#0201FD]">
                   {user.loyaltyPoints} điểm
                 </p>
               </div>
             </div>
-            <ChevronRight size={16} className="text-[#5A658A]" />
+            <ChevronRight size={16} className="text-[#4B5678]" />
           </button>
 
           <button
             type="button"
             onClick={() => navigate("/vouchers")}
-            className="flex items-center justify-between rounded-xl border border-[#DCE1F0] bg-white p-3 text-left transition-colors hover:border-[#9AA0E6]"
+            className="flex items-center justify-between rounded-xl border border-[#DCE1F0] bg-white p-3 text-left transition-colors hover:border-[#7D9BFF]"
           >
             <div className="flex items-center gap-2.5">
               <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FEE2E2] text-[#D92D20]">
                 <TicketPercent size={18} />
               </span>
               <div>
-                <p className="text-[12.5px] font-semibold text-[#121833]">
+                <p className="text-[13.5px] font-bold text-[#121833]">
                   Voucher của tôi
                 </p>
-                <p className="text-[12px] font-medium text-[#3E4095]">
+                <p className="text-[13px] font-semibold text-[#0201FD]">
                   Xem {vouchers.length} voucher
                 </p>
               </div>
             </div>
-            <ChevronRight size={16} className="text-[#5A658A]" />
+            <ChevronRight size={16} className="text-[#4B5678]" />
           </button>
         </section>
 
@@ -335,19 +335,19 @@ const ProfilePage: React.FC = () => {
             className="flex w-full items-center justify-between px-3.5 py-3.5 text-left hover:bg-[#FAFBFF]"
           >
             <div className="flex items-center gap-3">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EEF0FD] text-[#3E4095]">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EDF2FF] text-[#0201FD]">
                 <UserPlus size={18} />
               </span>
               <div>
-                <p className="text-[14px] font-semibold text-[#121833]">
+                <p className="text-[15px] font-bold text-[#121833]">
                   Chia sẻ ứng dụng
                 </p>
-                <p className="mt-0.5 text-[12px] text-[#3E486B]">
+                <p className="mt-0.5 text-[13px] font-medium text-[#323C5E]">
                   Nhận điểm thưởng khi giới thiệu bạn bè quan tâm sức khỏe
                 </p>
               </div>
             </div>
-            <ChevronRight size={18} className="shrink-0 text-[#5A658A]" />
+            <ChevronRight size={18} className="shrink-0 text-[#4B5678]" />
           </button>
 
           <button
@@ -356,19 +356,19 @@ const ProfilePage: React.FC = () => {
             className="flex w-full items-center justify-between px-3.5 py-3.5 text-left hover:bg-[#FAFBFF]"
           >
             <div className="flex items-center gap-3">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EEF0FD] text-[#3E4095]">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EDF2FF] text-[#0201FD]">
                 <MapPin size={18} />
               </span>
               <div>
-                <p className="text-[14px] font-semibold text-[#121833]">
+                <p className="text-[15px] font-bold text-[#121833]">
                   Địa chỉ của tôi
                 </p>
-                <p className="mt-0.5 text-[12px] text-[#3E486B]">
+                <p className="mt-0.5 text-[13px] font-medium text-[#323C5E]">
                   Quản lý sổ địa chỉ nhận hàng cá nhân & nhà thuốc
                 </p>
               </div>
             </div>
-            <ChevronRight size={18} className="shrink-0 text-[#5A658A]" />
+            <ChevronRight size={18} className="shrink-0 text-[#4B5678]" />
           </button>
 
           <button
@@ -377,32 +377,32 @@ const ProfilePage: React.FC = () => {
             className="flex w-full items-center justify-between px-3.5 py-3.5 text-left hover:bg-[#FAFBFF]"
           >
             <div className="flex items-center gap-3">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EEF0FD] text-[#3E4095]">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EDF2FF] text-[#0201FD]">
                 <Headset size={18} />
               </span>
               <div>
-                <p className="text-[14px] font-semibold text-[#121833]">
+                <p className="text-[15px] font-bold text-[#121833]">
                   Hỗ trợ & Tư vấn Dược sĩ
                 </p>
-                <p className="mt-0.5 text-[12px] text-[#3E486B]">
+                <p className="mt-0.5 text-[13px] font-medium text-[#323C5E]">
                   Hotline {companyInfo.hotlineDisplay} • Chat Zalo OA • Gửi phản hồi
                 </p>
               </div>
             </div>
-            <ChevronRight size={18} className="shrink-0 text-[#5A658A]" />
+            <ChevronRight size={18} className="shrink-0 text-[#4B5678]" />
           </button>
         </section>
 
         {/* Order Status Quick Strip (Screenshot 8) */}
         <section className="rounded-xl border border-[#DCE1F0] bg-white p-3.5">
           <div className="flex items-center justify-between">
-            <h2 className="text-[14.5px] font-bold text-[#3E4095]">
+            <h2 className="text-[15.5px] font-extrabold text-[#0201FD]">
               Đơn hàng
             </h2>
             <button
               type="button"
               onClick={() => navigate("/orders")}
-              className="inline-flex items-center gap-0.5 text-[12.5px] font-medium text-[#3E486B]"
+              className="inline-flex items-center gap-0.5 text-[13.5px] font-semibold text-[#323C5E]"
             >
               <span>Xem tất cả</span>
               <ChevronRight size={15} />
@@ -442,15 +442,15 @@ const ProfilePage: React.FC = () => {
                 onClick={() => navigate(`/orders?status=${status}`)}
                 className="flex flex-col items-center"
               >
-                <span className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-[#F3F5FB] text-[#121833] hover:bg-[#E6E9FC] hover:text-[#3E4095]">
-                  <Icon size={20} strokeWidth={1.85} />
+                <span className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-[#F3F5FB] text-[#121833] hover:bg-[#E3EAFF] hover:text-[#0201FD]">
+                  <Icon size={20} strokeWidth={2} />
                   {count > 0 && (
-                    <span className="tabular-nums absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#D92D20] px-1 text-[10px] font-bold text-white">
+                    <span className="tabular-nums absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#D92D20] px-1 text-[10.5px] font-bold text-white">
                       {count}
                     </span>
                   )}
                 </span>
-                <span className="mt-1.5 text-[11.5px] font-medium leading-tight text-[#3E486B]">
+                <span className="mt-1.5 text-[12.5px] font-semibold leading-tight tracking-[-0.01em] text-[#323C5E]">
                   {label}
                 </span>
               </button>
@@ -466,19 +466,19 @@ const ProfilePage: React.FC = () => {
             className="flex w-full items-center justify-between px-3.5 py-3.5 text-left hover:bg-[#FAFBFF]"
           >
             <div className="flex items-center gap-3">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EEF0FD] text-[#3E4095]">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EDF2FF] text-[#0201FD]">
                 <Layers size={18} />
               </span>
               <div>
-                <p className="text-[14px] font-semibold text-[#121833]">
+                <p className="text-[15px] font-bold text-[#121833]">
                   Tạo lối tắt ra Màn hình chính
                 </p>
-                <p className="mt-0.5 text-[12px] text-[#3E486B]">
+                <p className="mt-0.5 text-[13px] font-medium text-[#323C5E]">
                   Đưa Mini App NESPHAR ra màn hình chính điện thoại
                 </p>
               </div>
             </div>
-            <ChevronRight size={18} className="shrink-0 text-[#5A658A]" />
+            <ChevronRight size={18} className="shrink-0 text-[#4B5678]" />
           </button>
 
           <button
@@ -487,26 +487,26 @@ const ProfilePage: React.FC = () => {
             className="flex w-full items-center justify-between px-3.5 py-3.5 text-left hover:bg-[#FAFBFF]"
           >
             <div className="flex items-center gap-3">
-              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EEF0FD] text-[#3E4095]">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EDF2FF] text-[#0201FD]">
                 <Shield size={18} />
               </span>
               <div>
-                <p className="text-[14px] font-semibold text-[#121833]">
+                <p className="text-[15px] font-bold text-[#121833]">
                   Chính sách bảo mật & Điều khoản
                 </p>
-                <p className="mt-0.5 text-[12px] text-[#3E486B]">
+                <p className="mt-0.5 text-[13px] font-medium text-[#323C5E]">
                   Bảo mật dữ liệu, đổi trả, vận chuyển & thanh toán
                 </p>
               </div>
             </div>
-            <ChevronRight size={18} className="shrink-0 text-[#5A658A]" />
+            <ChevronRight size={18} className="shrink-0 text-[#4B5678]" />
           </button>
         </section>
 
         {/* App Version Info Card (Screenshot 9) */}
         <section className="rounded-xl border border-[#DCE1F0] bg-white p-3.5">
           <div className="flex items-start gap-3">
-            <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#EEF0FD] text-[#3E4095]">
+            <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#EDF2FF] text-[#0201FD]">
               <Info size={17} />
             </span>
             <div>
@@ -535,7 +535,7 @@ const ProfilePage: React.FC = () => {
 
           <p className="mx-auto max-w-[300px] text-[13px] leading-relaxed text-[#121833]">
             Mời bạn tham gia{" "}
-            <span className="font-bold text-[#3E4095]">
+            <span className="font-bold text-[#0201FD]">
               &ldquo;{companyInfo.shortName}&rdquo;
             </span>{" "}
             qua đường dẫn hoặc Quét mã QR để truy cập.
@@ -577,16 +577,16 @@ const ProfilePage: React.FC = () => {
 
             <div className="mt-3 overflow-y-auto pr-0.5">
               {/* Balance Hero Card */}
-              <div className="rounded-2xl bg-gradient-to-r from-[#282A6E] to-[#3E4095] p-4 text-white">
+              <div className="rounded-2xl bg-gradient-to-r from-[#0201FD] to-[#2952FF] p-4 text-white">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-[12px] font-medium text-[#DDE1FA]">
+                    <p className="text-[12px] font-medium text-[#D6E2FF]">
                       Số dư điểm khả dụng
                     </p>
                     <p className="tabular-nums mt-0.5 text-[26px] font-extrabold leading-tight">
                       {user.loyaltyPoints} điểm
                     </p>
-                    <p className="tabular-nums mt-0.5 text-[12.5px] text-[#EEF0FD]">
+                    <p className="tabular-nums mt-0.5 text-[12.5px] text-[#EDF2FF]">
                       Quy đổi ưu đãi:{" "}
                       <strong>{formatVnd(user.loyaltyPoints * 1000)}</strong>
                     </p>
@@ -603,7 +603,7 @@ const ProfilePage: React.FC = () => {
                       setPointsModalOpen(false);
                       void loginWithZalo();
                     }}
-                    className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-xl bg-white py-2.5 text-[13px] font-extrabold text-[#282A6E]"
+                    className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-xl bg-white py-2.5 text-[13px] font-extrabold text-[#0201FD]"
                   >
                     <LogIn size={15} />
                     <span>Đăng nhập Zalo nhận ngay +50 điểm</span>
@@ -615,7 +615,7 @@ const ProfilePage: React.FC = () => {
                       setPointsModalOpen(false);
                       navigate("/cart");
                     }}
-                    className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-xl bg-white py-2.5 text-[13px] font-extrabold text-[#282A6E]"
+                    className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-xl bg-white py-2.5 text-[13px] font-extrabold text-[#0201FD]"
                   >
                     <span>Dùng điểm giảm giá tại Giỏ hàng</span>
                     <ArrowRight size={14} />
@@ -631,15 +631,15 @@ const ProfilePage: React.FC = () => {
                 <ul className="mt-1.5 space-y-1">
                   <li>
                     • Đăng nhập thành viên Zalo lần đầu:{" "}
-                    <strong className="text-[#3E4095]">+50 điểm</strong>
+                    <strong className="text-[#0201FD]">+50 điểm</strong>
                   </li>
                   <li>
                     • Đặt hàng thành công:{" "}
-                    <strong className="text-[#3E4095]">10.000đ = +1 điểm</strong>
+                    <strong className="text-[#0201FD]">10.000đ = +1 điểm</strong>
                   </li>
                   <li>
                     • Đổi điểm khi thanh toán:{" "}
-                    <strong className="text-[#3E4095]">1 điểm = 1.000đ</strong>{" "}
+                    <strong className="text-[#0201FD]">1 điểm = 1.000đ</strong>{" "}
                     (giảm tối đa 50% giá trị đơn hàng)
                   </li>
                 </ul>
@@ -674,7 +674,7 @@ const ProfilePage: React.FC = () => {
                           <span
                             className={`tabular-nums shrink-0 rounded-lg px-2 py-1 text-[12.5px] font-extrabold ${
                               isPlus
-                                ? "bg-[#EEF0FD] text-[#3E4095]"
+                                ? "bg-[#EDF2FF] text-[#0201FD]"
                                 : "bg-[#FEE2E2] text-[#B42318]"
                             }`}
                           >
@@ -733,7 +733,7 @@ const ProfilePage: React.FC = () => {
                     key={tierKey}
                     className={`flex w-full items-start justify-between gap-3 rounded-xl border p-3 text-left ${
                       active
-                        ? "border-[#3E4095] bg-[#EEF0FD]"
+                        ? "border-[#0201FD] bg-[#EDF2FF]"
                         : "border-[#DCE1F0] bg-[#FAFBFF]"
                     }`}
                   >
@@ -743,12 +743,12 @@ const ProfilePage: React.FC = () => {
                           {info.label}
                         </span>
                         {livePct > 0 && (
-                          <span className="rounded bg-[#3E4095] px-1.5 py-0.5 text-[10.5px] font-bold text-white">
+                          <span className="rounded bg-[#0201FD] px-1.5 py-0.5 text-[10.5px] font-bold text-white">
                             -{livePct}% chiết khấu sỉ
                           </span>
                         )}
                         {active && (
-                          <span className="rounded bg-white px-1.5 py-0.5 text-[10.5px] font-semibold text-[#3E4095]">
+                          <span className="rounded bg-white px-1.5 py-0.5 text-[10.5px] font-semibold text-[#0201FD]">
                             Hạng hiện tại
                           </span>
                         )}
@@ -760,7 +760,7 @@ const ProfilePage: React.FC = () => {
                     {active && (
                       <CheckCircle2
                         size={19}
-                        className="mt-0.5 shrink-0 text-[#3E4095]"
+                        className="mt-0.5 shrink-0 text-[#0201FD]"
                       />
                     )}
                   </div>
@@ -775,7 +775,7 @@ const ProfilePage: React.FC = () => {
                   setTierModalOpen(false);
                   openSupportSheet("bao-gia-si");
                 }}
-                className="mt-3.5 flex w-full items-center justify-center gap-2 rounded-xl bg-[#3E4095] py-2.5 text-[13.5px] font-bold text-white hover:bg-[#31337A]"
+                className="mt-3.5 flex w-full items-center justify-center gap-2 rounded-xl bg-[#0201FD] py-2.5 text-[13.5px] font-bold text-white hover:bg-[#0200CC]"
               >
                 <UserPlus size={16} />
                 <span>Đăng ký mở tài khoản Nhà thuốc / Đại lý B2B</span>
@@ -839,7 +839,7 @@ const ProfilePage: React.FC = () => {
               </div>
               <button
                 type="submit"
-                className="w-full rounded-xl bg-[#3E4095] py-2.5 text-[14px] font-bold text-white hover:bg-[#31337A]"
+                className="w-full rounded-xl bg-[#0201FD] py-2.5 text-[14px] font-bold text-white hover:bg-[#0200CC]"
               >
                 Lưu thay đổi
               </button>

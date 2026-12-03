@@ -29,7 +29,7 @@ const PolicyPage: React.FC = () => {
   return (
     <div className="min-h-screen bg-white pb-20">
       {/* Top Emerald Header matching Screenshot 4 */}
-      <header className="sticky top-0 z-30 bg-[#3E4095] text-white zmp-safe-top">
+      <header className="sticky top-0 z-30 bg-[#0201FD] text-white zmp-safe-top">
         <div className="flex h-[52px] items-center justify-between gap-2 px-3">
           <div className="flex min-w-0 items-center gap-1.5">
             <button
@@ -40,7 +40,7 @@ const PolicyPage: React.FC = () => {
             >
               <ChevronLeft size={22} />
             </button>
-            <h1 className="truncate text-[17px] font-bold">{article.title}</h1>
+            <h1 className="truncate text-[18px] font-extrabold">{article.title}</h1>
           </div>
           <ZaloPreviewCapsule tone="on-dark" />
         </div>
@@ -51,17 +51,17 @@ const PolicyPage: React.FC = () => {
 
       {/* Article Body matching Screenshot 4 */}
       <main className="px-4 pt-4">
-        <h2 className="text-[20px] font-bold leading-snug text-[#121833]">
+        <h2 className="text-[21px] font-extrabold leading-snug text-[#121833]">
           {article.title}
         </h2>
 
-        <div className="mt-2 flex flex-wrap items-center gap-4 text-[12.5px] text-[#3E486B]">
+        <div className="mt-2 flex flex-wrap items-center gap-4 text-[13px] font-medium text-[#323C5E]">
           <span className="inline-flex items-center gap-1">
-            <MapPin size={14} className="text-[#3E4095]" />
+            <MapPin size={14} className="text-[#0201FD]" />
             <span>{article.authorLocation}</span>
           </span>
           <span className="tabular-nums inline-flex items-center gap-1">
-            <Clock size={14} className="text-[#5A658A]" />
+            <Clock size={14} className="text-[#4B5678]" />
             <span>{article.updatedAt}</span>
           </span>
         </div>
@@ -70,25 +70,25 @@ const PolicyPage: React.FC = () => {
         <button
           type="button"
           onClick={() => shareContent(article.title)}
-          className="mt-4 flex w-full items-center justify-between rounded-xl bg-[#E8ECFD] px-3.5 py-2.5 text-left transition-colors hover:bg-[#DDE1FA]"
+          className="mt-4 flex w-full items-center justify-between rounded-xl bg-[#E8EFFF] px-3.5 py-2.5 text-left transition-colors hover:bg-[#D6E2FF]"
         >
           <div className="flex items-center gap-2.5">
             <BrandLogo size={28} variant="light-box" />
-            <span className="text-[13px] font-semibold text-[#282A6E]">
+            <span className="text-[14px] font-bold text-[#0201FD]">
               Chia sẻ tin {article.title}
             </span>
           </div>
-          <Share2 size={17} className="shrink-0 text-[#3E4095]" />
+          <Share2 size={17} className="shrink-0 text-[#0201FD]" />
         </button>
 
         {/* Structured Content Sections */}
-        <div className="mt-5 space-y-5 text-[14.5px] leading-[1.65] text-[#121833]">
+        <div className="mt-5 space-y-5 text-[15px] leading-[1.65] text-[#121833]">
           {article.sections.map((sec, idx) => (
             <section key={idx}>
-              <h3 className="text-[15.5px] font-bold text-[#121833]">
+              <h3 className="text-[16.5px] font-bold text-[#121833]">
                 {sec.heading}
               </h3>
-              <div className="mt-2 space-y-2.5 text-[#3E486B]">
+              <div className="mt-2 space-y-2.5 text-[#323C5E]">
                 {sec.paragraphs.map((p, pIdx) => (
                   <p key={pIdx}>{p}</p>
                 ))}
@@ -108,10 +108,10 @@ const PolicyPage: React.FC = () => {
                 key={item.slug}
                 type="button"
                 onClick={() => navigate(`/policy/${item.slug}`)}
-                className="flex w-full items-center justify-between rounded-xl border border-[#DCE1F0] bg-[#FAFBFF] px-3.5 py-2.5 text-left text-[13px] font-medium text-[#121833] hover:border-[#9AA0E6]"
+                className="flex w-full items-center justify-between rounded-xl border border-[#DCE1F0] bg-[#FAFBFF] px-3.5 py-2.5 text-left text-[13px] font-medium text-[#121833] hover:border-[#7D9BFF]"
               >
                 <span className="truncate">{item.title}</span>
-                <span className="ml-2 shrink-0 text-[11.5px] text-[#3E4095]">
+                <span className="ml-2 shrink-0 text-[11.5px] text-[#0201FD]">
                   Xem
                 </span>
               </button>
@@ -127,7 +127,7 @@ const PolicyPage: React.FC = () => {
           onClick={() => shareContent(article.title)}
           className="flex w-full items-center justify-center gap-2 py-3 text-[14.5px] font-semibold text-[#121833] hover:bg-[#F3F5FB]"
         >
-          <Share2 size={17} className="text-[#3E4095]" />
+          <Share2 size={17} className="text-[#0201FD]" />
           <span>Chia sẻ</span>
         </button>
       </div>

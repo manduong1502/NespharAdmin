@@ -28,7 +28,12 @@ export interface ProductTagInfo {
   name: string;
   shortName: string;
   iconKey:
+    | "vtyt"
+    | "cosmetics"
+    | "imported"
     | "supplement"
+    | "rx"
+    | "otc"
     | "derma"
     | "medical-supply"
     | "device"

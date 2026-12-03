@@ -60,7 +60,7 @@ export const OrdersOperationsPage: React.FC = () => {
   const [posCustomers, setPosCustomers] = useState<AdminCustomer[]>([]);
   const [posProducts, setPosProducts] = useState<AdminProduct[]>([]);
   const [posCustomerId, setPosCustomerId] = useState("");
-  const [posPaymentMethod, setPosPaymentMethod] = useState<"cod" | "vietqr">("vietqr");
+  const [posPaymentMethod, setPosPaymentMethod] = useState<"cod">("cod");
   const [posPaymentStatus, setPosPaymentStatus] = useState<"unpaid" | "paid">("unpaid");
   const [posNote, setPosNote] = useState("");
   const [posItems, setPosItems] = useState<
@@ -1223,11 +1223,10 @@ export const OrdersOperationsPage: React.FC = () => {
               </label>
               <select
                 value={posPaymentMethod}
-                onChange={(e) => setPosPaymentMethod(e.target.value as "cod" | "vietqr")}
+                onChange={(e) => setPosPaymentMethod(e.target.value as "cod")}
                 className="mt-1 h-10 w-full pl-3"
               >
-                <option value="vietqr">Chuyển khoản VietQR</option>
-                <option value="cod">Tiền mặt (COD)</option>
+                <option value="cod">Tiền mặt / Thanh toán khi nhận hàng (COD)</option>
               </select>
             </div>
 

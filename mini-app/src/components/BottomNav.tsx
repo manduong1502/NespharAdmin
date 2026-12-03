@@ -60,25 +60,25 @@ export const BottomNav: React.FC = () => {
                 <span
                   className={`relative flex h-8 w-12 items-center justify-center rounded-full transition-colors duration-150 ${
                     isActive
-                      ? "bg-[#E6E9FC] text-[#3E4095]"
-                      : "text-[#3E486B] hover:text-[#3E4095]"
+                      ? "bg-[#E3EAFF] text-[#0201FD]"
+                      : "text-[#3E486B] hover:text-[#0201FD]"
                   }`}
                 >
                   <Icon
                     size={20}
-                    strokeWidth={isActive ? 2.25 : 1.85}
+                    strokeWidth={isActive ? 2.35 : 2}
                   />
                   {badge > 0 && (
-                    <span className="tabular-nums absolute -right-0.5 top-0 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#D92D20] px-1 text-[10px] font-bold text-white">
+                    <span className="tabular-nums absolute -right-0.5 top-0 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#D92D20] px-1 text-[10.5px] font-bold text-white">
                       {badge > 9 ? "9+" : badge}
                     </span>
                   )}
                 </span>
                 <span
-                  className={`text-[11px] leading-tight ${
+                  className={`text-[12px] leading-tight tracking-[-0.01em] ${
                     isActive
-                      ? "font-semibold text-[#3E4095]"
-                      : "font-normal text-[#3E486B]"
+                      ? "font-bold text-[#0201FD]"
+                      : "font-semibold text-[#323C5E]"
                   }`}
                 >
                   {label}

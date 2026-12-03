@@ -93,10 +93,10 @@ export const SupportModal: React.FC = () => {
       >
         <div className="flex items-center justify-between border-b border-[#DCE1F0] pb-3">
           <div>
-            <h2 className="text-[16px] font-bold text-[#121833]">
+            <h2 className="text-[17px] font-extrabold text-[#121833]">
               Trung tâm Hỗ trợ & Tư vấn Dược sĩ
             </h2>
-            <p className="mt-0.5 text-[12px] text-[#3E486B]">
+            <p className="mt-0.5 text-[13px] font-medium text-[#323C5E]">
               {companyInfo.workingHours}
             </p>
           </div>
@@ -104,7 +104,7 @@ export const SupportModal: React.FC = () => {
             type="button"
             aria-label="Đóng hộp thoại hỗ trợ"
             onClick={() => setOpen(false)}
-            className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F3F5FB] text-[#3E486B] hover:bg-[#E6E9FC]"
+            className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F3F5FB] text-[#323C5E] hover:bg-[#E3EAFF]"
           >
             <X size={18} />
           </button>
@@ -115,7 +115,7 @@ export const SupportModal: React.FC = () => {
           <button
             type="button"
             onClick={callHotline}
-            className="flex items-center justify-center gap-2 rounded-xl bg-[#3E4095] px-3 py-2.5 text-[13px] font-semibold text-white hover:bg-[#31337A]"
+            className="flex items-center justify-center gap-2 rounded-xl bg-[#0201FD] px-3 py-2.5 text-[14px] font-bold text-white hover:bg-[#0200CC]"
           >
             <PhoneCall size={16} />
             <span>Gọi {companyInfo.hotlineDisplay}</span>
@@ -124,7 +124,7 @@ export const SupportModal: React.FC = () => {
           <button
             type="button"
             onClick={() => chatZaloOA()}
-            className="flex items-center justify-center gap-2 rounded-xl border border-[#3E4095] bg-[#EEF0FD] px-3 py-2.5 text-[13px] font-semibold text-[#3E4095] hover:bg-[#DDE1FA]"
+            className="flex items-center justify-center gap-2 rounded-xl border border-[#0201FD] bg-[#EDF2FF] px-3 py-2.5 text-[14px] font-bold text-[#0201FD] hover:bg-[#D6E2FF]"
           >
             <MessageCircle size={16} />
             <span>Chat Zalo OA</span>
@@ -134,18 +134,18 @@ export const SupportModal: React.FC = () => {
         {/* Feedback / Pharmacist Question Form */}
         {submitted ? (
           <div className="my-6 flex flex-col items-center text-center">
-            <CheckCircle2 size={40} className="text-[#3E4095]" />
-            <p className="mt-2 text-[15px] font-semibold text-[#121833]">
+            <CheckCircle2 size={40} className="text-[#0201FD]" />
+            <p className="mt-2 text-[16px] font-bold text-[#121833]">
               Đã tiếp nhận yêu cầu!
             </p>
-            <p className="mt-1 text-[12.5px] text-[#3E486B]">
+            <p className="mt-1 text-[13.5px] font-medium text-[#323C5E]">
               Dược sĩ phụ trách NESPHAR sẽ phản hồi qua Zalo của bạn trong ít phút.
             </p>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="mt-4 space-y-3">
             <div>
-              <label className="block text-[12.5px] font-medium text-[#121833]">
+              <label className="block text-[13.5px] font-semibold text-[#121833]">
                 Chủ đề cần hỗ trợ
               </label>
               <div className="mt-1.5 grid grid-cols-3 gap-1.5">
@@ -158,10 +158,10 @@ export const SupportModal: React.FC = () => {
                     key={t.id}
                     type="button"
                     onClick={() => setTopic(t.id as typeof topic)}
-                    className={`rounded-lg border px-2 py-1.5 text-[12px] font-medium transition-colors ${
+                    className={`rounded-lg border px-2 py-1.5 text-[12.5px] font-semibold transition-colors ${
                       topic === t.id
-                        ? "border-[#3E4095] bg-[#E6E9FC] text-[#282A6E]"
-                        : "border-[#DCE1F0] bg-[#FAFBFF] text-[#3E486B]"
+                        ? "border-[#0201FD] bg-[#E3EAFF] text-[#0201FD]"
+                        : "border-[#DCE1F0] bg-[#FAFBFF] text-[#323C5E]"
                     }`}
                   >
                     {t.label}
@@ -173,7 +173,7 @@ export const SupportModal: React.FC = () => {
             <div>
               <label
                 htmlFor="support-phone"
-                className="block text-[12.5px] font-medium text-[#121833]"
+                className="block text-[13.5px] font-semibold text-[#121833]"
               >
                 Số điện thoại nhận phản hồi (Tùy chọn)
               </label>
@@ -183,14 +183,14 @@ export const SupportModal: React.FC = () => {
                 value={phoneInput}
                 onChange={(e) => setPhoneInput(e.target.value)}
                 placeholder="Nhập SĐT để Dược sĩ gọi lại khi cần"
-                className="mt-1 w-full rounded-xl border border-[#DCE1F0] bg-[#FAFBFF] px-3 py-2 text-[13.5px] text-[#121833] placeholder:text-[#5A658A]"
+                className="mt-1 w-full rounded-xl border border-[#DCE1F0] bg-[#FAFBFF] px-3 py-2 text-[14.5px] font-medium text-[#121833] placeholder:text-[#4B5678]"
               />
             </div>
 
             <div>
               <label
                 htmlFor="support-message"
-                className="block text-[12.5px] font-medium text-[#121833]"
+                className="block text-[13.5px] font-semibold text-[#121833]"
               >
                 Nội dung câu hỏi / Phản hồi
               </label>
@@ -200,13 +200,13 @@ export const SupportModal: React.FC = () => {
                 value={content}
                 onChange={(e) => setContent(e.target.value)}
                 placeholder="Mô tả triệu chứng, sản phẩm quan tâm hoặc thông tin nhà thuốc muốn đăng ký đại lý..."
-                className="mt-1 w-full rounded-xl border border-[#DCE1F0] bg-[#FAFBFF] px-3 py-2 text-[13.5px] text-[#121833] placeholder:text-[#5A658A]"
+                className="mt-1 w-full rounded-xl border border-[#DCE1F0] bg-[#FAFBFF] px-3 py-2 text-[14.5px] font-medium text-[#121833] placeholder:text-[#4B5678]"
               />
             </div>
 
             <button
               type="submit"
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#3E4095] py-2.5 text-[14px] font-semibold text-white hover:bg-[#31337A]"
+              className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#0201FD] py-2.5 text-[15px] font-bold text-white hover:bg-[#0200CC]"
             >
               <Send size={15} />
               <span>Gửi phản hồi cho NESPHAR</span>

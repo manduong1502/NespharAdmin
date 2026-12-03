@@ -18,9 +18,6 @@ import {
   ARTICLES,
   CATEGORIES,
   HERO_BANNERS,
-  INITIAL_ADDRESSES,
-  INITIAL_NOTIFICATIONS,
-  INITIAL_ORDERS,
   NESPHAR_INFO,
   PRODUCT_TAGS,
   PRODUCTS,
@@ -63,12 +60,12 @@ export interface UserProfile {
 }
 
 function resolveInitialCustomerId(): string {
-  const saved = loadStorage<string>("nesphar_customer_id_v3", "");
+  const saved = loadStorage<string>("nesphar_customer_id_live_v1", "");
   if (saved) return saved;
   const generated = `cust-zmp-${Date.now()}-${Math.random()
     .toString(36)
     .slice(2, 9)}`;
-  saveStorage("nesphar_customer_id_v3", generated);
+  saveStorage("nesphar_customer_id_live_v1", generated);
   return generated;
 }
 
@@ -89,39 +86,39 @@ export const customerIdAtom = atom(
   (get) => get(baseCustomerIdAtom),
   (_get, set, nextId: string) => {
     set(baseCustomerIdAtom, nextId);
-    saveStorage("nesphar_customer_id_v3", nextId);
+    saveStorage("nesphar_customer_id_live_v1", nextId);
   }
 );
 
-const baseZaloIdAtom = atom<string>(loadStorage("nesphar_zalo_id_v2", ""));
+const baseZaloIdAtom = atom<string>(loadStorage("nesphar_zalo_id_live_v1", ""));
 export const zaloIdAtom = atom(
   (get) => get(baseZaloIdAtom),
   (_get, set, nextZaloId: string) => {
     set(baseZaloIdAtom, nextZaloId);
-    saveStorage("nesphar_zalo_id_v2", nextZaloId);
+    saveStorage("nesphar_zalo_id_live_v1", nextZaloId);
   }
 );
 
 const baseUserAtom = atom<UserProfile>(
-  loadStorage("nesphar_user_v2", GUEST_USER_PROFILE)
+  loadStorage("nesphar_user_live_v1", GUEST_USER_PROFILE)
 );
 export const userProfileAtom = atom(
   (get) => get(baseUserAtom),
   (get, set, update: Partial<UserProfile>) => {
     const next = { ...get(baseUserAtom), ...update };
     set(baseUserAtom, next);
-    saveStorage("nesphar_user_v2", next);
+    saveStorage("nesphar_user_live_v1", next);
   }
 );
 
 const baseLoyaltyHistoryAtom = atom<LoyaltyTransaction[]>(
-  loadStorage("nesphar_loyalty_history_v1", [])
+  loadStorage("nesphar_loyalty_live_v1", [])
 );
 export const loyaltyHistoryAtom = atom(
   (get) => get(baseLoyaltyHistoryAtom),
   (_get, set, next: LoyaltyTransaction[]) => {
     set(baseLoyaltyHistoryAtom, next);
-    saveStorage("nesphar_loyalty_history_v1", next);
+    saveStorage("nesphar_loyalty_live_v1", next);
   }
 );
 
@@ -144,9 +141,9 @@ export const vouchersAtom = atom<Voucher[]>(VOUCHERS);
 export const articlesAtom = atom<ArticleItem[]>(ARTICLES);
 export const companyInfoAtom = atom<typeof NESPHAR_INFO>(NESPHAR_INFO);
 export const paymentConfigAtom = atom<PublicPaymentConfig>({
-  bankBin: "970436",
-  bankShortName: "Vietcombank",
-  accountNo: "0201000686868",
+  bankBin: "",
+  bankShortName: "",
+  accountNo: "",
   accountName: "CONG TY TNHH DUOC PHAM NESPHAR",
   transferPrefix: "NESPHAR",
 });
@@ -166,21 +163,14 @@ export const effectiveDiscountPercentAtom = atom((get) => {
 });
 export const backendSyncedAtom = atom<boolean>(false);
 
-const DEFAULT_CART: CartItem[] = [
-  {
-    productId: "bio-001",
-    unitOptionId: "bc001-u1",
-    quantity: 1,
-    checked: true,
-  },
-];
+const DEFAULT_CART: CartItem[] = [];
 
-const baseCartAtom = atom<CartItem[]>(loadStorage("nesphar_cart_v2", DEFAULT_CART));
+const baseCartAtom = atom<CartItem[]>(loadStorage("nesphar_cart_live_v1", DEFAULT_CART));
 export const cartAtom = atom(
   (get) => get(baseCartAtom),
   (_get, set, next: CartItem[]) => {
     set(baseCartAtom, next);
-    saveStorage("nesphar_cart_v2", next);
+    saveStorage("nesphar_cart_live_v1", next);
   }
 );
 
@@ -188,7 +178,7 @@ export const cartTotalCountAtom = atom((get) =>
   get(cartAtom).reduce((sum, item) => sum + item.quantity, 0)
 );
 
-export const selectedVoucherCodeAtom = atom<string | null>("NESPHAR30");
+export const selectedVoucherCodeAtom = atom<string | null>(null);
 
 export const cartSummaryAtom = atom((get) => {
   const cart = get(cartAtom);
@@ -292,35 +282,35 @@ export const cartSummaryAtom = atom((get) => {
 });
 
 const baseAddressesAtom = atom<Address[]>(
-  loadStorage("nesphar_addresses_v1", INITIAL_ADDRESSES)
+  loadStorage("nesphar_addresses_live_v1", [])
 );
 export const addressesAtom = atom(
   (get) => get(baseAddressesAtom),
   (_get, set, next: Address[]) => {
     set(baseAddressesAtom, next);
-    saveStorage("nesphar_addresses_v1", next);
+    saveStorage("nesphar_addresses_live_v1", next);
   }
 );
 
-export const selectedAddressIdAtom = atom<string>(INITIAL_ADDRESSES[0].id);
+export const selectedAddressIdAtom = atom<string>("");
 
-const baseOrdersAtom = atom<Order[]>(loadStorage("nesphar_orders_v2", INITIAL_ORDERS));
+const baseOrdersAtom = atom<Order[]>(loadStorage("nesphar_orders_live_v1", []));
 export const ordersAtom = atom(
   (get) => get(baseOrdersAtom),
   (_get, set, next: Order[]) => {
     set(baseOrdersAtom, next);
-    saveStorage("nesphar_orders_v2", next);
+    saveStorage("nesphar_orders_live_v1", next);
   }
 );
 
 const baseNotificationsAtom = atom<NotificationItem[]>(
-  loadStorage("nesphar_noti_v1", INITIAL_NOTIFICATIONS)
+  loadStorage("nesphar_noti_live_v1", [])
 );
 export const notificationsAtom = atom(
   (get) => get(baseNotificationsAtom),
   (_get, set, next: NotificationItem[]) => {
     set(baseNotificationsAtom, next);
-    saveStorage("nesphar_noti_v1", next);
+    saveStorage("nesphar_noti_live_v1", next);
   }
 );
 

@@ -16,6 +16,8 @@ export const NESPHAR_INFO = {
   companyName: "CÔNG TY TNHH DƯỢC PHẨM NESPHAR",
   shortName: "Dược Phẩm NESPHAR",
   taxCode: "3002297464",
+  gppNumber: "3825/ĐKKDD-HT",
+  cchnNumber: "2776/CCHN-D-SYT-HT",
   representative: "Bà Nguyễn Thị Hương",
   address: "Số 90 Đường Hà Hoàng, Tổ dân phố Đoài Thịnh, P. Trần Phú, tỉnh Hà Tĩnh",
   hotline: "0926090668",
@@ -340,17 +342,17 @@ export const ARTICLES: ArticleItem[] = [
     group: "policy",
     categoryLabel: "Điều khoản sử dụng",
     title: "Chính sách giao hàng & thanh toán",
-    updatedAt: "16/11/2026",
+    updatedAt: "01/12/2026",
     authorLocation: "Dược Phẩm NESPHAR",
     summary:
-      "Giao nhanh nội tỉnh Hà Tĩnh trong ngày, giao tuyến huyện/liên tỉnh chuẩn bảo quản GSP/GDP và thanh toán VietQR tự động.",
+      "Giao nhanh nội tỉnh Hà Tĩnh trong ngày, giao tuyến huyện/liên tỉnh chuẩn bảo quản GSP/GDP và thanh toán khi nhận hàng (COD).",
     bannerTone: "botanical",
     sections: [
       {
         heading: "Phương thức vận chuyển & Thanh toán",
         paragraphs: [
-          "1. Thanh toán tiền mặt khi nhận hàng (COD).",
-          "2. Chuyển khoản mã QR động Napas / VietQR chính xác theo mã đơn hàng tới tài khoản pháp nhân Công ty TNHH Dược Phẩm NESPHAR.",
+          "1. Hỗ trợ đồng kiểm tem niêm phong, Số lô (Batch/Lot) và Hạn sử dụng trước khi nhận hàng.",
+          "2. Hình thức thanh toán: Thanh toán trực tiếp khi nhận hàng (COD) cho nhân viên giao nhận của Công ty TNHH Dược Phẩm NESPHAR hoặc đơn vị vận chuyển liên kết.",
         ],
       },
     ],
@@ -360,19 +362,20 @@ export const ARTICLES: ArticleItem[] = [
     group: "about",
     categoryLabel: "VỀ CHÚNG TÔI",
     title: "Thông tin liên hệ & Pháp lý",
-    updatedAt: "16/11/2026",
+    updatedAt: "01/12/2026",
     authorLocation: "P. Trần Phú, Tỉnh Hà Tĩnh",
     summary:
-      "Thông tin pháp nhân chính thức, địa chỉ trụ sở và tổng đài Dược sĩ tư vấn của Công ty TNHH Dược Phẩm NESPHAR.",
+      "Thông tin pháp nhân chính thức, Giấy chứng nhận đủ điều kiện kinh doanh dược và tổng đài Dược sĩ tư vấn NESPHAR.",
     bannerTone: "emerald",
     sections: [
       {
         heading: "Đơn vị chủ quản ứng dụng",
         paragraphs: [
-          "Tên doanh nghiệp: CÔNG TY TNHH DƯỢC PHẨM NESPHAR",
-          "Mã số thuế / GPKD: 3002297464",
-          "Người đại diện pháp luật: Bà Nguyễn Thị Hương – Giám đốc",
-          "Trụ sở: Số 90 Đường Hà Hoàng, Tổ dân phố Đoài Thịnh, Phường Trần Phú, tỉnh Hà Tĩnh.",
+          "Tên doanh nghiệp: CÔNG TY TNHH DƯỢC PHẨM NESPHAR (NESPHAR PHARMACEUTICAL CO., LTD)",
+          "Mã số doanh nghiệp: 3002297464 (Sở Tài chính tỉnh Hà Tĩnh cấp ngày 31/07/2025)",
+          "Giấy chứng nhận Đủ điều kiện kinh doanh dược số: 3825/ĐKKDD-HT (Sở Y tế Hà Tĩnh cấp ngày 24/11/2025)",
+          "Người đại diện pháp luật & Phụ trách chuyên môn Dược: DSĐH. Nguyễn Thị Hương — CCHN Dược số: 2776/CCHN-D-SYT-HT",
+          "Trụ sở kinh doanh: Số 90 Đường Hà Hoàng, Tổ dân phố Đoài Thịnh, Phường Trần Phú, tỉnh Hà Tĩnh.",
           "Hotline Dược sĩ: 0926.090.668 – 0978.420.766 | Email: Duocphamnesphar@gmail.com",
         ],
       },

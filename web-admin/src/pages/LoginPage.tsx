@@ -3,12 +3,6 @@ import { Navigate } from "react-router-dom";
 import { ArrowRight, Boxes, ShieldCheck, Smartphone } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 
-const QUICK_ROLES = [
-  { label: "Giám đốc", email: "admin@nesphar.vn", pass: "Nesphar@2026" },
-  { label: "Dược sĩ", email: "sales@nesphar.vn", pass: "Nesphar@2026" },
-  { label: "Thủ kho", email: "kho@nesphar.vn", pass: "Nesphar@2026" },
-];
-
 interface HealthState {
   status: string;
   products: number;
@@ -17,8 +11,8 @@ interface HealthState {
 
 export const LoginPage: React.FC = () => {
   const { staff, login } = useAuth();
-  const [email, setEmail] = useState("admin@nesphar.vn");
-  const [password, setPassword] = useState("Nesphar@2026");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [errorMsg, setErrorMsg] = useState("");
   const [health, setHealth] = useState<HealthState | null>(null);
@@ -42,20 +36,6 @@ export const LoginPage: React.FC = () => {
     setSubmitting(true);
     try {
       await login(email, password);
-    } catch (err) {
-      setErrorMsg(err instanceof Error ? err.message : "Đăng nhập thất bại.");
-    } finally {
-      setSubmitting(false);
-    }
-  };
-
-  const quickLogin = async (accEmail: string, accPass: string) => {
-    setEmail(accEmail);
-    setPassword(accPass);
-    setErrorMsg("");
-    setSubmitting(true);
-    try {
-      await login(accEmail, accPass);
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : "Đăng nhập thất bại.");
     } finally {
@@ -209,25 +189,6 @@ export const LoginPage: React.FC = () => {
               <ArrowRight className="h-4 w-4" />
             </button>
           </form>
-
-          <div className="mt-7 border-t border-[#EEF1F8] pt-5">
-            <div className="text-[12px] font-medium text-ink-muted">
-              Đăng nhập nhanh theo vai trò:
-            </div>
-            <div className="mt-2.5 flex flex-wrap gap-2">
-              {QUICK_ROLES.map((r) => (
-                <button
-                  key={r.email}
-                  type="button"
-                  disabled={submitting}
-                  onClick={() => quickLogin(r.email, r.pass)}
-                  className="btn-press rounded-xl border border-[#DFE5F2] bg-[#F6F8FD] px-3.5 py-2 text-[12.5px] font-semibold text-ink-primary hover:border-pharma-600 hover:bg-[#EEF0FD] hover:text-pharma-600"
-                >
-                  {r.label}
-                </button>
-              ))}
-            </div>
-          </div>
         </section>
       </div>
     </div>

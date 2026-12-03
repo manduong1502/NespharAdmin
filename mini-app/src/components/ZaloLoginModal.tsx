@@ -199,16 +199,16 @@ export const ZaloLoginModal: React.FC = () => {
       >
         <div className="flex items-start justify-between border-b border-[#DCE1F0] pb-3">
           <div className="flex items-center gap-2.5">
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#3E4095] text-[13px] font-extrabold text-white">
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#0201FD] text-[13px] font-extrabold text-white">
               Zalo
             </span>
             <div>
-              <h2 className="text-[16px] font-bold text-[#121833]">
+              <h2 className="text-[17px] font-extrabold text-[#121833]">
                 {isPhoneOnly
                   ? "Xác nhận SĐT nhận tích điểm"
                   : "Đăng nhập Thành viên Zalo"}
               </h2>
-              <p className="text-[12px] text-[#3E486B]">
+              <p className="text-[13px] font-medium text-[#323C5E]">
                 Đồng bộ điểm thưởng & hạng khách hàng NESPHAR
               </p>
             </div>
@@ -224,11 +224,11 @@ export const ZaloLoginModal: React.FC = () => {
         </div>
 
         {!user.welcomeBonusClaimed && (
-          <div className="mt-3 flex items-center gap-2.5 rounded-xl border border-[#C5CAFA] bg-[#EEF0FD] px-3 py-2.5">
-            <Award size={18} className="shrink-0 text-[#3E4095]" />
-            <p className="text-[12px] font-medium text-[#1E2059]">
+          <div className="mt-3 flex items-center gap-2.5 rounded-xl border border-[#BACBFF] bg-[#EDF2FF] px-3 py-2.5">
+            <Award size={18} className="shrink-0 text-[#0201FD]" />
+            <p className="text-[13px] font-semibold text-[#0201FD]">
               Thành viên đăng nhập lần đầu được tặng ngay{" "}
-              <strong className="font-extrabold text-[#3E4095]">
+              <strong className="font-extrabold text-[#0201FD]">
                 +50 điểm (= 50.000đ)
               </strong>{" "}
               vào Ví tích điểm!
@@ -239,7 +239,7 @@ export const ZaloLoginModal: React.FC = () => {
         <div className="mt-3.5 space-y-3">
           {!isPhoneOnly && (
             <div>
-              <label className="block text-[12.5px] font-semibold text-[#121833]">
+              <label className="block text-[13.5px] font-bold text-[#121833]">
                 Họ tên hiển thị trên Zalo
               </label>
               <input
@@ -248,19 +248,19 @@ export const ZaloLoginModal: React.FC = () => {
                 value={nameInput}
                 onChange={(e) => setNameInput(e.target.value)}
                 placeholder="VD: Nguyễn Văn Minh / Nhà thuốc Minh Tâm"
-                className="mt-1 w-full rounded-xl border border-[#DCE1F0] bg-[#FAFBFF] px-3 py-2.5 text-[14px] text-[#121833] placeholder:text-[#5A658A]"
+                className="mt-1 w-full rounded-xl border border-[#DCE1F0] bg-[#FAFBFF] px-3 py-2.5 text-[15px] font-medium text-[#121833] placeholder:text-[#4B5678]"
               />
             </div>
           )}
 
           <div>
-            <label className="block text-[12.5px] font-semibold text-[#121833]">
+            <label className="block text-[13.5px] font-bold text-[#121833]">
               Số điện thoại tài khoản Zalo
             </label>
             <div className="relative mt-1">
               <Phone
                 size={15}
-                className="pointer-events-none absolute left-3 top-3 text-[#5A658A]"
+                className="pointer-events-none absolute left-3 top-3.5 text-[#4B5678]"
               />
               <input
                 type="tel"
@@ -268,11 +268,11 @@ export const ZaloLoginModal: React.FC = () => {
                 value={phoneInput}
                 onChange={(e) => setPhoneInput(e.target.value)}
                 placeholder="Nhập SĐT Zalo (VD: 0912345678)"
-                className="w-full rounded-xl border border-[#DCE1F0] bg-[#FAFBFF] py-2.5 pl-9 pr-3 text-[14px] text-[#121833] placeholder:text-[#5A658A]"
+                className="w-full rounded-xl border border-[#DCE1F0] bg-[#FAFBFF] py-2.5 pl-9 pr-3 text-[15px] font-medium text-[#121833] placeholder:text-[#4B5678]"
               />
             </div>
-            <p className="mt-1 flex items-center gap-1 text-[11px] text-[#5A658A]">
-              <ShieldCheck size={13} className="shrink-0 text-[#3E4095]" />
+            <p className="mt-1 flex items-center gap-1 text-[12px] font-medium text-[#4B5678]">
+              <ShieldCheck size={13.5} className="shrink-0 text-[#0201FD]" />
               <span>
                 Dùng để tự động cộng điểm mỗi đơn hàng & đối chiếu bảng giá sỉ Nhà thuốc GPP.
               </span>
@@ -282,7 +282,7 @@ export const ZaloLoginModal: React.FC = () => {
           <button
             type="submit"
             disabled={submitting}
-            className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#3E4095] py-3 text-[14px] font-bold text-white hover:bg-[#31337A] disabled:opacity-50"
+            className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#0201FD] py-3 text-[15px] font-bold text-white hover:bg-[#0200CC] disabled:opacity-50"
           >
             <CheckCircle2 size={17} />
             <span>

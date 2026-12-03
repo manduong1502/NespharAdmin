@@ -35,9 +35,9 @@ export const FloatingCartPill: React.FC = () => {
               setExpanded(false);
               callHotline();
             }}
-            className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-left text-[12.5px] font-medium text-[#121833] hover:bg-[#EEF0FD]"
+            className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-left text-[13.5px] font-semibold text-[#121833] hover:bg-[#EDF2FF]"
           >
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#E6E9FC] text-[#3E4095]">
+            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#E3EAFF] text-[#0201FD]">
               <PhoneCall size={14} />
             </span>
             <span>Gọi Dược sĩ 0978.420.766</span>
@@ -49,9 +49,9 @@ export const FloatingCartPill: React.FC = () => {
               setExpanded(false);
               chatZaloOA();
             }}
-            className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-left text-[12.5px] font-medium text-[#121833] hover:bg-[#EEF0FD]"
+            className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-left text-[13.5px] font-semibold text-[#121833] hover:bg-[#EDF2FF]"
           >
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#E6E9FC] text-[#3E4095]">
+            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#E3EAFF] text-[#0201FD]">
               <MessageCircle size={14} />
             </span>
             <span>Chat Zalo OA NESPHAR</span>
@@ -63,9 +63,9 @@ export const FloatingCartPill: React.FC = () => {
               setExpanded(false);
               openSupportSheet();
             }}
-            className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-left text-[12.5px] font-medium text-[#121833] hover:bg-[#EEF0FD]"
+            className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-left text-[13.5px] font-semibold text-[#121833] hover:bg-[#EDF2FF]"
           >
-            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#E6E9FC] text-[#3E4095]">
+            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#E3EAFF] text-[#0201FD]">
               <Headset size={14} />
             </span>
             <span>Gửi yêu cầu tư vấn / Phản hồi</span>
@@ -74,7 +74,7 @@ export const FloatingCartPill: React.FC = () => {
       )}
 
       {/* Signature 2-button pill matching all 11 reference screenshots */}
-      <div className="flex w-11 flex-col items-center rounded-full bg-[#232852]/75 py-1.5 text-white backdrop-blur-md">
+      <div className="flex w-11 flex-col items-center rounded-full bg-[#0201FD]/90 shadow-[0_6px_16px_rgba(2,1,253,0.28)] py-1.5 text-white backdrop-blur-md">
         <button
           type="button"
           aria-label="Mở giỏ hàng"
