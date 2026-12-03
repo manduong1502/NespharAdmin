@@ -207,3 +207,72 @@ webhookRouter.post("/payment", webhookLimiter, (req, res) => {
 
   res.json({ success: true, results });
 });
+
+/**
+ * GET & POST /api/v1/webhooks/zalo
+ * Official Zalo Mini App / OA Webhook endpoint:
+ * - Responds 200 OK to Zalo Portal webhook health/verification pings
+ * - Processes user consent revocation & personal data deletion (NĐ 13/2023/NĐ-CP)
+ */
+webhookRouter.get("/zalo", (_req, res) => {
+  res.status(200).json({ status: "ok", service: "nesphar-zalo-webhook" });
+});
+
+webhookRouter.post("/zalo", webhookLimiter, (req, res) => {
+  const body = (req.body || {}) as Record<string, unknown>;
+  const eventName = String(body.event_name || body.event || "").toLowerCase();
+  const senderObj = (body.sender || body.user || {}) as Record<string, unknown>;
+  const targetZaloId = String(
+    body.user_id_by_app || body.user_id || senderObj.id || ""
+  ).trim();
+
+  if (
+    targetZaloId &&
+    (eventName.includes("revoke") ||
+      eventName.includes("withdraw") ||
+      eventName.includes("delete") ||
+      eventName.includes("unfollow"))
+  ) {
+    try {
+      const cust = db
+        .prepare(`SELECT id FROM customers WHERE zalo_id = ?`)
+        .get(targetZaloId) as { id: string } | undefined;
+      if (cust) {
+        const ts = nowIsoLocal();
+        db.exec("BEGIN");
+        try {
+          db.prepare(`DELETE FROM customer_addresses WHERE customer_id = ?`).run(cust.id);
+          db.prepare(
+            `UPDATE customers
+             SET zalo_id = NULL,
+                 phone = '',
+                 phone_linked = 0,
+                 zalo_logged_in = 0,
+                 avatar_url = '',
+                 name = 'Khách hàng đã rút quyền Zalo',
+                 updated_at = ?
+             WHERE id = ?`
+          ).run(ts, cust.id);
+          logAudit({
+            actorId: "zalo-webhook",
+            actorName: "Zalo Consent Webhook",
+            actorRole: "SYSTEM_WEBHOOK",
+            action: "ZALO_USER_REVOKE_CONSENT",
+            entityType: "customer",
+            entityId: cust.id,
+            summary: `Xóa dữ liệu liên kết Zalo theo yêu cầu rút lại sự đồng ý (${eventName})`,
+            ipAddress: req.ip,
+          });
+          db.exec("COMMIT");
+        } catch (e) {
+          db.exec("ROLLBACK");
+          throw e;
+        }
+      }
+    } catch (err) {
+      console.error("[Zalo Webhook Error]:", err);
+    }
+  }
+
+  res.status(200).json({ message: "ok" });
+});

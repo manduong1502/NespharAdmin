@@ -115,6 +115,45 @@ app.use("/api/v1/miniapp", miniappRouter);
 app.use("/api/v1/admin", adminRouter);
 app.use("/api/v1/webhooks", webhookRouter);
 
+// Public HTML Terms of Use & Privacy Policy page for Zalo Mini App Review
+app.get(["/dieu-khoan-su-dung", "/chinh-sach-bao-mat"], (_req, res) => {
+  res.setHeader("Content-Type", "text/html; charset=utf-8");
+  res.send(`<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Điều khoản sử dụng & Chính sách bảo mật — Dược Phẩm NESPHAR</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; line-height: 1.65; color: #121833; background: #F5F7FC; margin: 0; padding: 24px 16px; }
+    main { max-width: 780px; margin: 0 auto; background: #fff; border-radius: 16px; padding: 28px 24px; border: 1px solid #DCE1F0; }
+    h1 { color: #0201FD; font-size: 22px; margin-top: 0; }
+    h2 { color: #121833; font-size: 17px; margin-top: 22px; }
+    p, li { font-size: 14.5px; color: #323C5E; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>ĐIỀU KHOẢN SỬ DỤNG &amp; BẢO VỆ DỮ LIỆU CÁ NHÂN</h1>
+    <p><strong>Đơn vị chủ quản:</strong> CÔNG TY TNHH DƯỢC PHẨM NESPHAR (MST: 3002297464 — Giấy CN ĐĐKKDD số: 3825/ĐKKDD-HT do Sở Y tế Hà Tĩnh cấp ngày 24/11/2025).</p>
+    <p><strong>Trụ sở:</strong> Số 90 Đường Hà Hoàng, Tổ dân phố Đoài Thịnh, Phường Trần Phú, Tỉnh Hà Tĩnh | <strong>Hotline:</strong> 0926.090.668 | <strong>Email:</strong> Duocphamnesphar@gmail.com</p>
+    <h2>1. Phạm vi dịch vụ &amp; Quy định Dược phẩm</h2>
+    <p>Ứng dụng cung cấp tra cứu danh mục sản phẩm chăm sóc sức khỏe, vật tư y tế, mỹ phẩm và dược phẩm phân phối chính hãng. Các mặt hàng thuộc nhóm Thuốc kê đơn (Rx) không mở bán lẻ trực tuyến mà chỉ hiển thị thông tin tham khảo và kết nối Dược sĩ chuyên môn tư vấn qua Zalo OA. Đơn hàng áp dụng hình thức thanh toán trực tiếp khi nhận hàng (COD).</p>
+    <h2>2. Các quyền truy cập và dữ liệu cá nhân thu thập</h2>
+    <ul>
+      <li><strong>Thông tin cơ bản Zalo (ID, Tên hiển thị, Ảnh đại diện):</strong> Chỉ thu thập khi người dùng chủ động nhấn nút Đăng nhập để tạo hồ sơ thành viên, tích điểm thưởng và xem lịch sử đơn hàng.</li>
+      <li><strong>Số điện thoại liên kết Zalo:</strong> Chỉ thu thập khi người dùng chủ động nhấn Đồng bộ SĐT tại màn hình Đặt hàng để xác nhận người nhận hàng COD và liên hệ giao vận.</li>
+      <li><strong>Địa chỉ nhận hàng:</strong> Do người dùng tự nhập để phục vụ giao nhận đơn hàng.</li>
+    </ul>
+    <h2>3. Mục đích sử dụng, Lưu trữ &amp; Cam kết bảo mật (Nghị định 13/2023/NĐ-CP)</h2>
+    <p>Dữ liệu cá nhân chỉ được sử dụng nội bộ tại Công ty TNHH Dược Phẩm NESPHAR để xử lý đơn hàng, giao vận và chăm sóc khách hàng; tuyệt đối không chia sẻ hoặc bán cho bên thứ ba ngoài đơn vị vận chuyển thực hiện giao đơn.</p>
+    <h2>4. Quyền rút lại sự đồng ý &amp; Xóa dữ liệu</h2>
+    <p>Người dùng có toàn quyền thu hồi quyền truy cập dữ liệu của Mini App ngay trong phần Cài đặt quyền trên ứng dụng Zalo (hệ thống NESPHAR sẽ tự động xóa liên kết dữ liệu cá nhân thông qua Webhook Zalo) hoặc yêu cầu xóa dữ liệu qua Hotline 0926.090.668 / Email Duocphamnesphar@gmail.com.</p>
+  </main>
+</body>
+</html>`);
+});
+
 // Catch unmatched /api/* routes cleanly with 404 JSON instead of falling through to SPA HTML
 app.use("/api", (_req, res) => {
   res.status(404).json({ error: "Đường dẫn API không tồn tại." });
