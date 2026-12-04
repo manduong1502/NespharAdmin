@@ -10,6 +10,7 @@ import {
   Home,
   MessageCircle,
   Minus,
+  PhoneCall,
   Plus,
   Share2,
   ShieldCheck,
@@ -27,8 +28,8 @@ import {
   OFFICIAL_TAG_META,
   calcDiscountPercent,
   formatVnd,
+  getProductRegulatoryMeta,
   getUnitPriceForTier,
-  isPrescriptionProduct,
 } from "@/utils/format";
 import { useAppActions } from "@/hooks/useAppActions";
 import { ProductCard } from "@/components/ProductCard";
@@ -42,7 +43,7 @@ const ProductDetailPage: React.FC = () => {
   const products = useAtomValue(productsAtom);
   const categories = useAtomValue(categoriesAtom);
   const cartCount = useAtomValue(cartTotalCountAtom);
-  const { addToCart, chatZaloOA, shareContent } = useAppActions();
+  const { addToCart, callHotline, chatZaloOA, shareContent } = useAppActions();
 
   const product = products.find((p) => p.id === id) || products[0];
   const [selectedUnitId, setSelectedUnitId] = useState(
@@ -94,18 +95,31 @@ const ProductDetailPage: React.FC = () => {
   );
   const discountPercent = calcDiscountPercent(price, originalPrice);
   const tierInfo = CUSTOMER_TIERS[user.customerTier];
-  const isRx = isPrescriptionProduct(product);
-  const rxConsultOnly = isRx && user.customerTier === "retail";
+  const regMeta = getProductRegulatoryMeta(product);
+  const isContactOnly = !regMeta.canPurchaseOnline;
   const categoryObj = categories.find((c) => c.id === product.categoryId);
+
+  const visibleTags = (Array.isArray(product.tags) ? product.tags : []).filter((tg) => {
+    if (tg === "nhom-thuoc-khong-ke-don" && regMeta.kind !== "medicine_otc") {
+      return false;
+    }
+    if (tg === "nhom-thuoc-ke-don" && regMeta.kind !== "medicine_rx") {
+      return false;
+    }
+    if (tg === "nhom-tpbvsk-nhap-khau" && regMeta.kind !== "supplement") {
+      return false;
+    }
+    return true;
+  });
 
   const relatedProducts = products
     .filter((p) => p.categoryId === product.categoryId && p.id !== product.id)
     .slice(0, 4);
 
   const handleBuyNow = () => {
-    if (rxConsultOnly) {
+    if (isContactOnly) {
       void chatZaloOA(
-        `Chào Dược sĩ NESPHAR, tôi cần tư vấn đơn thuốc sản phẩm ${product.sku} - ${product.name}`
+        `Chào Dược sĩ NESPHAR, tôi cần liên hệ tư vấn sản phẩm ${product.sku} - ${product.name}`
       );
       return;
     }
@@ -218,13 +232,13 @@ const ProductDetailPage: React.FC = () => {
             className="h-full w-full object-contain p-4"
           />
 
-          {isRx && (
-            <span className="absolute left-3 top-3 rounded-lg bg-[#DC2626] px-2.5 py-1 text-[11.5px] font-bold text-white">
-              Rx · Thuốc kê đơn
-            </span>
-          )}
+          <span
+            className={`absolute left-3 top-3 rounded-lg px-2.5 py-1 text-[11.5px] font-bold ${regMeta.badgeBg} ${regMeta.badgeText}`}
+          >
+            {regMeta.badgeLabel}
+          </span>
 
-          {discountPercent > 0 && (
+          {!isContactOnly && discountPercent > 0 && (
             <span className="tabular-nums absolute bottom-3 left-3 rounded-full bg-[#D92D20] px-3 py-1 text-[13px] font-bold text-white">
               -{discountPercent}%
             </span>
@@ -269,70 +283,97 @@ const ProductDetailPage: React.FC = () => {
           </span>
         </div>
 
-        {/* Clickable Multi-Tag Chips */}
-        {Array.isArray(product.tags) && product.tags.length > 0 && (
-          <div className="mt-2 flex flex-wrap gap-1.5">
-            {product.tags.map((tg) => {
-              const meta = OFFICIAL_TAG_META[tg];
-              const rxChip = meta?.isRx || tg === "nhom-thuoc-ke-don";
-              return (
-                <button
-                  key={tg}
-                  type="button"
-                  onClick={() => navigate(`/categories?tag=${tg}`)}
-                  className={`rounded-md px-2 py-0.5 text-[12px] font-bold ${rxChip
+        {/* Explicit Regulatory Classification Banner */}
+        <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+          <span
+            className={`inline-flex items-center gap-1 rounded-md px-2.5 py-1 text-[12px] font-extrabold ${regMeta.badgeBg} ${regMeta.badgeText}`}
+          >
+            Phân loại: {regMeta.detailLabel}
+          </span>
+
+          {visibleTags.map((tg) => {
+            const meta = OFFICIAL_TAG_META[tg];
+            const rxChip = meta?.isRx || tg === "nhom-thuoc-ke-don";
+            return (
+              <button
+                key={tg}
+                type="button"
+                onClick={() => navigate(`/categories?tag=${tg}`)}
+                className={`rounded-md px-2 py-0.5 text-[12px] font-bold ${
+                  rxChip
                     ? "bg-[#FFEDEA] text-[#991B1B]"
                     : "bg-[#F3F5FB] text-[#323C5E]"
-                    }`}
-                >
-                  #{meta?.shortLabel || tg}
-                </button>
-              );
-            })}
-          </div>
-        )}
+                }`}
+              >
+                #{meta?.shortLabel || tg}
+              </button>
+            );
+          })}
+        </div>
 
         <h1 className="mt-2 text-[18.5px] font-extrabold leading-snug text-[#121833]">
           {product.sku} - {product.name}
         </h1>
 
-        {/* Pricing + Share Button Row */}
-        <div className="mt-3 flex items-end justify-between gap-2">
-          <div>
-            {originalPrice > price && (
-              <div className="tabular-nums text-[14px] font-medium text-[#4B5678] line-through">
-                {formatVnd(originalPrice)}
+        {/* Pricing (Buyable Non-Medicines) vs Consultation Info Row (Medicines) */}
+        {isContactOnly ? (
+          <div className="mt-3 flex items-center justify-between gap-2 rounded-xl border border-[#DCE1F0] bg-[#F8FAFF] px-3 py-2.5">
+            <div>
+              <div className="text-[13.5px] font-extrabold text-[#121833]">
+                Sản phẩm tra cứu thông tin &amp; tư vấn chuyên môn
               </div>
-            )}
-            <div className="flex flex-wrap items-baseline gap-1.5">
-              <span className="tabular-nums text-[22px] font-extrabold text-[#0201FD]">
-                {formatVnd(price)}
-              </span>
-              <span className="text-[14px] font-medium text-[#323C5E]">
-                /1 {currentUnit.unitName}
-              </span>
-              {(user.customerTier !== "retail" || effectivePct > 0) && (
-                <span className="tabular-nums rounded-md bg-[#FEF3C7] px-2 py-0.5 text-[12px] font-bold text-[#92400E]">
-                  {typeof user.customDiscountPercent === "number"
-                    ? `Giá HĐ (-${effectivePct}%)`
-                    : `Giá ${tierInfo.label} (-${effectivePct}%)`}
-                </span>
-              )}
+              <div className="mt-0.5 text-[12px] font-medium text-[#4B5678]">
+                Quy cách: {currentUnit.specificationLabel} · ĐVT: {currentUnit.unitName}
+              </div>
             </div>
+
+            <button
+              type="button"
+              onClick={() => shareContent(product.name)}
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[#7D9BFF] bg-white px-3 py-1.5 text-[13px] font-semibold text-[#0201FD] hover:bg-[#EDF2FF]"
+            >
+              <Share2 size={14} />
+              <span>Chia sẻ</span>
+            </button>
           </div>
+        ) : (
+          <div className="mt-3 flex items-end justify-between gap-2">
+            <div>
+              {originalPrice > price && (
+                <div className="tabular-nums text-[14px] font-medium text-[#4B5678] line-through">
+                  {formatVnd(originalPrice)}
+                </div>
+              )}
+              <div className="flex flex-wrap items-baseline gap-1.5">
+                <span className="tabular-nums text-[22px] font-extrabold text-[#0201FD]">
+                  {formatVnd(price)}
+                </span>
+                <span className="text-[14px] font-medium text-[#323C5E]">
+                  /1 {currentUnit.unitName}
+                </span>
+                {(user.customerTier !== "retail" || effectivePct > 0) && (
+                  <span className="tabular-nums rounded-md bg-[#FEF3C7] px-2 py-0.5 text-[12px] font-bold text-[#92400E]">
+                    {typeof user.customDiscountPercent === "number"
+                      ? `Giá HĐ (-${effectivePct}%)`
+                      : `Giá ${tierInfo.label} (-${effectivePct}%)`}
+                  </span>
+                )}
+              </div>
+            </div>
 
-          <button
-            type="button"
-            onClick={() => shareContent(product.name)}
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[#7D9BFF] bg-[#FAFBFF] px-3 py-1.5 text-[13px] font-semibold text-[#0201FD] hover:bg-[#EDF2FF]"
-          >
-            <Share2 size={14} />
-            <span>Chia sẻ</span>
-          </button>
-        </div>
+            <button
+              type="button"
+              onClick={() => shareContent(product.name)}
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-[#7D9BFF] bg-[#FAFBFF] px-3 py-1.5 text-[13px] font-semibold text-[#0201FD] hover:bg-[#EDF2FF]"
+            >
+              <Share2 size={14} />
+              <span>Chia sẻ</span>
+            </button>
+          </div>
+        )}
 
-        {/* Promo Callout Banner (Mua X tặng Y / CTKM Dapharco) */}
-        {product.promoBadge && (
+        {/* Promo Callout Banner (only for buyable non-medicine items) */}
+        {!isContactOnly && product.promoBadge && (
           <div className="mt-3 flex items-start gap-2 rounded-xl border border-[#FDE68A] bg-[#FFFBEB] p-2.5 text-[13.5px] font-medium text-[#92400E]">
             <Gift size={16} className="mt-0.5 shrink-0 text-[#D97706]" />
             <div>
@@ -342,80 +383,84 @@ const ProductDetailPage: React.FC = () => {
           </div>
         )}
 
-        {/* Interactive Volume Wholesale Price Table (BioCare / Dapharco) */}
-        {Array.isArray(product.volumeTiers) && product.volumeTiers.length > 1 && (
-          <div className="mt-3 rounded-xl border border-[#BACBFF] bg-[#FAFBFF] p-3">
-            <div className="flex items-center justify-between">
-              <span className="text-[13.5px] font-bold text-[#0201FD]">
-                Bảng giá sỉ theo số lượng
-              </span>
-              <span className="text-[12px] font-medium text-[#4B5678]">Chạm chọn mốc</span>
-            </div>
-            <div className="mt-2 grid grid-cols-3 gap-2">
-              {product.volumeTiers.map((vt, idx) => {
-                const isActiveBracket =
-                  totalBaseUnitsSelected >= vt.minQty &&
-                  (vt.maxQty === null ||
-                    vt.maxQty === undefined ||
-                    totalBaseUnitsSelected <= vt.maxQty);
-                return (
-                  <button
-                    key={idx}
-                    type="button"
-                    onClick={() => {
-                      setSelectedUnitId(product.unitOptions[0]?.id || currentUnit.id);
-                      setOrderQty(vt.minQty);
-                    }}
-                    className={`rounded-lg border p-2 text-center transition-colors ${isActiveBracket
-                      ? "border-[#0201FD] bg-[#E3EAFF]"
-                      : "border-[#DCE1F0] bg-white"
+        {/* Interactive Volume Wholesale Price Table (only for buyable non-medicine items) */}
+        {!isContactOnly &&
+          Array.isArray(product.volumeTiers) &&
+          product.volumeTiers.length > 1 && (
+            <div className="mt-3 rounded-xl border border-[#BACBFF] bg-[#FAFBFF] p-3">
+              <div className="flex items-center justify-between">
+                <span className="text-[13.5px] font-bold text-[#0201FD]">
+                  Bảng giá sỉ theo số lượng
+                </span>
+                <span className="text-[12px] font-medium text-[#4B5678]">Chạm chọn mốc</span>
+              </div>
+              <div className="mt-2 grid grid-cols-3 gap-2">
+                {product.volumeTiers.map((vt, idx) => {
+                  const isActiveBracket =
+                    totalBaseUnitsSelected >= vt.minQty &&
+                    (vt.maxQty === null ||
+                      vt.maxQty === undefined ||
+                      totalBaseUnitsSelected <= vt.maxQty);
+                  return (
+                    <button
+                      key={idx}
+                      type="button"
+                      onClick={() => {
+                        setSelectedUnitId(product.unitOptions[0]?.id || currentUnit.id);
+                        setOrderQty(vt.minQty);
+                      }}
+                      className={`rounded-lg border p-2 text-center transition-colors ${
+                        isActiveBracket
+                          ? "border-[#0201FD] bg-[#E3EAFF]"
+                          : "border-[#DCE1F0] bg-white"
                       }`}
-                  >
-                    <div className="text-[12px] font-semibold text-[#323C5E]">
-                      {vt.label}
-                    </div>
-                    <div className="tabular-nums mt-0.5 text-[14.5px] font-extrabold text-[#0201FD]">
-                      {formatVnd(vt.unitPrice)}
-                    </div>
-                  </button>
-                );
-              })}
+                    >
+                      <div className="text-[12px] font-semibold text-[#323C5E]">
+                        {vt.label}
+                      </div>
+                      <div className="tabular-nums mt-0.5 text-[14.5px] font-extrabold text-[#0201FD]">
+                        {formatVnd(vt.unitPrice)}
+                      </div>
+                    </button>
+                  );
+                })}
+              </div>
             </div>
-          </div>
-        )}
+          )}
 
         {/* Unit / Specification Selector */}
-        <div className="mt-3.5 flex flex-wrap items-end justify-between gap-3">
-          <div className="flex-1">
-            <p className="text-[13.5px] font-bold text-[#323C5E]">
-              Chọn quy cách đóng gói:
-            </p>
-            <div className="mt-1.5 flex flex-wrap gap-2">
-              {product.unitOptions.map((opt) => {
-                const active = opt.id === currentUnit.id;
-                return (
-                  <button
-                    key={opt.id}
-                    type="button"
-                    onClick={() => setSelectedUnitId(opt.id)}
-                    className={`rounded-xl border px-3 py-1.5 text-left text-[13.5px] transition-colors ${active
-                      ? "border-[#0201FD] bg-[#E3EAFF] font-bold text-[#0201FD]"
-                      : "border-[#DCE1F0] bg-[#FAFBFF] font-semibold text-[#323C5E]"
+        {!isContactOnly && (
+          <div className="mt-3.5 flex flex-wrap items-end justify-between gap-3">
+            <div className="flex-1">
+              <p className="text-[13.5px] font-bold text-[#323C5E]">
+                Chọn quy cách đóng gói:
+              </p>
+              <div className="mt-1.5 flex flex-wrap gap-2">
+                {product.unitOptions.map((opt) => {
+                  const active = opt.id === currentUnit.id;
+                  return (
+                    <button
+                      key={opt.id}
+                      type="button"
+                      onClick={() => setSelectedUnitId(opt.id)}
+                      className={`rounded-xl border px-3 py-1.5 text-left text-[13.5px] transition-colors ${
+                        active
+                          ? "border-[#0201FD] bg-[#E3EAFF] font-bold text-[#0201FD]"
+                          : "border-[#DCE1F0] bg-[#FAFBFF] font-semibold text-[#323C5E]"
                       }`}
-                  >
-                    <span>{opt.specificationLabel}</span>
-                    {opt.extraSavePercent && (
-                      <span className="ml-1.5 rounded bg-[#0201FD] px-1.5 py-0.5 text-[11px] font-bold text-white">
-                        -{opt.extraSavePercent}%
-                      </span>
-                    )}
-                  </button>
-                );
-              })}
+                    >
+                      <span>{opt.specificationLabel}</span>
+                      {opt.extraSavePercent && (
+                        <span className="ml-1.5 rounded bg-[#0201FD] px-1.5 py-0.5 text-[11px] font-bold text-white">
+                          -{opt.extraSavePercent}%
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
-          </div>
 
-          {!rxConsultOnly && (
             <div>
               <p className="text-[13px] font-bold text-[#323C5E]">Số lượng:</p>
               <div className="mt-1.5 inline-flex items-center rounded-xl border border-[#DCE1F0] bg-[#FAFBFF]">
@@ -440,36 +485,45 @@ const ProductDetailPage: React.FC = () => {
                 </button>
               </div>
             </div>
-          )}
-        </div>
+          </div>
+        )}
 
-        {/* Rx Legal Guard Notice for Retail Viewers */}
-        {rxConsultOnly && (
-          <div className="mt-3.5 flex items-start gap-2 rounded-xl border border-[#FCA5A5] bg-[#FFF5F5] p-3 text-[13px] leading-relaxed text-[#991B1B]">
-            <AlertCircle size={16} className="mt-0.5 shrink-0 text-[#DC2626]" />
+        {/* Mandatory Non-Medicine Disclaimer for TPBVSK */}
+        {regMeta.kind === "supplement" && regMeta.legalNotice && (
+          <div className="mt-3.5 flex items-start gap-2 rounded-xl border border-[#86EFAC] bg-[#F0FDF4] p-3 text-[12.5px] leading-relaxed text-[#166534]">
+            <ShieldCheck size={16} className="mt-0.5 shrink-0 text-[#15803D]" />
             <div>
-              <strong>Thuốc kê đơn (Rx):</strong> Theo quy định Bộ Y Tế, khách hàng cá nhân vui lòng bấm <strong>Tư vấn Dược sĩ</strong> để gửi toa thuốc. Nếu bạn là <strong>Nhà thuốc / Phòng khám GPP</strong>, chuyển sang tài khoản Đối tác ở mục Cá nhân để đặt sỉ trực tiếp.
+              <strong>Thực phẩm bảo vệ sức khỏe:</strong> {regMeta.legalNotice}
             </div>
           </div>
         )}
 
+        {/* Legal Notice for Medicines (No Online Sales — Contact Only) */}
+        {isContactOnly && regMeta.legalNotice && (
+          <div className="mt-3.5 flex items-start gap-2 rounded-xl border border-[#FCA5A5] bg-[#FFF5F5] p-3 text-[13px] leading-relaxed text-[#991B1B]">
+            <AlertCircle size={16} className="mt-0.5 shrink-0 text-[#DC2626]" />
+            <div>{regMeta.legalNotice}</div>
+          </div>
+        )}
+
         {/* Action Buttons */}
-        {rxConsultOnly ? (
+        {isContactOnly ? (
           <div className="mt-4 grid grid-cols-12 gap-2.5">
             <button
               type="button"
-              onClick={() => navigate("/profile")}
-              className="col-span-5 flex flex-col items-center justify-center rounded-xl border border-[#7D9BFF] bg-[#EDF2FF] py-2.5 text-[13px] font-bold text-[#0201FD]"
+              onClick={callHotline}
+              className="col-span-5 flex items-center justify-center gap-1.5 rounded-xl border border-[#7D9BFF] bg-[#EDF2FF] py-3 text-[13.5px] font-bold text-[#0201FD] active:scale-[0.99]"
             >
-              Tài khoản Sỉ GPP
+              <PhoneCall size={16} />
+              <span>Gọi Dược sĩ</span>
             </button>
             <button
               type="button"
               onClick={handleBuyNow}
-              className="col-span-7 flex items-center justify-center gap-1.5 rounded-xl bg-[#0201FD] py-3 text-[15px] font-bold text-white hover:bg-[#0200CC]"
+              className="col-span-7 flex items-center justify-center gap-1.5 rounded-xl bg-[#0201FD] py-3 text-[15px] font-bold text-white hover:bg-[#0200CC] active:scale-[0.99]"
             >
               <MessageCircle size={17} />
-              <span>Tư vấn Dược sĩ / Gửi đơn</span>
+              <span>Liên hệ</span>
             </button>
           </div>
         ) : (
@@ -503,6 +557,12 @@ const ProductDetailPage: React.FC = () => {
       {/* SKU & Pharmaceutical Legal Specs Row */}
       <section className="border-b border-[#DCE1F0] bg-white">
         <div className="divide-y divide-[#EDF0F8] px-3.5 text-[14px]">
+          <div className="flex items-center py-2.5">
+            <span className="w-28 shrink-0 font-medium text-[#4B5678]">Phân loại</span>
+            <span className="font-bold text-[#0201FD]">
+              {regMeta.detailLabel}
+            </span>
+          </div>
           <div className="flex items-center py-2.5">
             <span className="w-28 shrink-0 font-medium text-[#4B5678]">Mã sản phẩm</span>
             <span className="tabular-nums font-bold text-[#121833]">

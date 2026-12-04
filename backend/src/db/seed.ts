@@ -545,6 +545,61 @@ export function seedInitialData(): void {
         throw err;
       }
     }
+
+    // One-time Zalo Regulated Products sync (v21): clean tags_json, is_prescription, TPBVSK disclaimers & BioCare sort_order without touching orders/customers
+    const alreadyRegSynced = db
+      .prepare(`SELECT COUNT(*) AS cnt FROM system_settings WHERE key = 'zalo_regulated_v21'`)
+      .get() as { cnt: number };
+
+    if (alreadyRegSynced.cnt === 0) {
+      db.exec("BEGIN;");
+      try {
+        const updateProdReg = db.prepare(`
+          UPDATE products
+          SET tags_json = ?,
+              is_prescription = ?,
+              disclaimer = ?,
+              registration_no = CASE WHEN id = 'bio-014' THEN ? ELSE registration_no END
+          WHERE id = ?
+        `);
+        for (const p of dataset.products) {
+          updateProdReg.run(
+            JSON.stringify(p.tags || []),
+            p.isPrescription ? 1 : 0,
+            p.disclaimer,
+            p.registrationNo,
+            p.id
+          );
+        }
+
+        const upsertCat = db.prepare(`
+          INSERT INTO categories (id, name, short_name, icon_key, description, sort_order, is_active)
+          VALUES (?, ?, ?, ?, ?, ?, 1)
+          ON CONFLICT(id) DO UPDATE SET
+            name = excluded.name,
+            short_name = excluded.short_name,
+            icon_key = excluded.icon_key,
+            description = excluded.description,
+            sort_order = excluded.sort_order
+        `);
+        for (const c of dataset.categories) {
+          upsertCat.run(c.id, c.name, c.shortName, c.iconKey, c.description, c.sortOrder);
+        }
+
+        db.prepare(`
+          INSERT INTO system_settings (key, value_json) VALUES ('product_tags', ?)
+          ON CONFLICT(key) DO UPDATE SET value_json = excluded.value_json
+        `).run(JSON.stringify(dataset.productTags));
+
+        db.prepare(
+          `INSERT INTO system_settings (key, value_json) VALUES ('zalo_regulated_v21', '"done"')`
+        ).run();
+        db.exec("COMMIT;");
+      } catch (err) {
+        db.exec("ROLLBACK;");
+        throw err;
+      }
+    }
     return;
   }
 
@@ -566,6 +621,7 @@ export function seedInitialData(): void {
         },
       ],
       ["golive_clean_v1", "done"],
+      ["zalo_regulated_v21", "done"],
     ];
     const insertSetting = db.prepare(
       `INSERT INTO system_settings (key, value_json) VALUES (?, ?)`

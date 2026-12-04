@@ -2,20 +2,12 @@
   "generatedAt": "2026-11-20 14:20:09",
   "categories": [
     {
-      "id": "cty-biocare",
-      "name": "Công ty BioCare",
-      "shortName": "BioCare",
-      "iconKey": "supplement",
-      "description": "Thực phẩm bảo vệ sức khỏe & Siro nhập khẩu Mỹ, Ý, Thổ Nhĩ Kỳ phân phối chính hãng.",
-      "sortOrder": 1
-    },
-    {
       "id": "cty-dapharco",
       "name": "Công ty Dapharco",
       "shortName": "Dapharco",
       "iconKey": "medical-supply",
       "description": "Dược - Thiết bị Y tế Đà Nẵng (Dapharco): TPBVSK nhập khẩu, Vật tư y tế, Sát khuẩn & Tinh dầu.",
-      "sortOrder": 2
+      "sortOrder": 1
     },
     {
       "id": "cty-duoc-tw3",
@@ -23,7 +15,7 @@
       "shortName": "Dược TW3",
       "iconKey": "supplement",
       "description": "Dược phẩm Trung Ương 3 (Foripharm) — Thuốc tân dược, đông dược truyền thống chuẩn GMP-WHO.",
-      "sortOrder": 3
+      "sortOrder": 2
     },
     {
       "id": "cty-an-thien",
@@ -31,7 +23,7 @@
       "shortName": "An Thiên",
       "iconKey": "device",
       "description": "Dược phẩm An Thiên (A.T Pharma) — Thuốc điều trị, ống uống Nhi khoa & Dược phẩm đạt chuẩn GMP.",
-      "sortOrder": 4
+      "sortOrder": 3
     },
     {
       "id": "cty-phu-thai",
@@ -39,7 +31,7 @@
       "shortName": "Phú Thái",
       "iconKey": "derma",
       "description": "Sản phẩm chăm sóc sức khỏe, dược mỹ phẩm & tiêu dùng y tế phân phối bởi Phú Thái.",
-      "sortOrder": 5
+      "sortOrder": 4
     },
     {
       "id": "cty-minh-cuong",
@@ -47,7 +39,7 @@
       "shortName": "Minh Cường",
       "iconKey": "personal-care",
       "description": "Danh mục thuốc, thực phẩm chức năng & vật tư y tế từ Công ty Dược Minh Cường.",
-      "sortOrder": 6
+      "sortOrder": 5
     },
     {
       "id": "cty-nam-viet",
@@ -55,7 +47,7 @@
       "shortName": "Nam Việt",
       "iconKey": "supplement",
       "description": "Dược phẩm & Thực phẩm bảo vệ sức khỏe phân phối chính hãng từ Công ty Nam Việt.",
-      "sortOrder": 7
+      "sortOrder": 6
     },
     {
       "id": "cty-phenikaa",
@@ -63,6 +55,14 @@
       "shortName": "Phenikaa",
       "iconKey": "device",
       "description": "Dược phẩm & Giải pháp chăm sóc sức khỏe công nghệ cao từ Tập đoàn Phenikaa.",
+      "sortOrder": 7
+    },
+    {
+      "id": "cty-biocare",
+      "name": "Công ty BioCare",
+      "shortName": "BioCare",
+      "iconKey": "supplement",
+      "description": "Thực phẩm bảo vệ sức khỏe & Siro nhập khẩu Mỹ, Ý, Thổ Nhĩ Kỳ phân phối chính hãng.",
       "sortOrder": 8
     },
     {
@@ -76,39 +76,53 @@
   ],
   "productTags": [
     {
-      "id": "nhom-nhi-khoa",
-      "name": "Nhóm Nhi khoa",
-      "shortName": "Nhi khoa",
-      "iconKey": "mom-baby",
-      "description": "Siro, ống uống, miếng dán hạ sốt, băng cá nhân trẻ em & sản phẩm chuyên biệt cho bé."
-    },
-    {
-      "id": "nhom-thuoc-nhap-khau",
-      "name": "Nhóm thuốc Nhập Khẩu",
-      "shortName": "Thuốc Nhập khẩu",
-      "iconKey": "device",
-      "description": "Thuốc & chế phẩm điều trị nhập khẩu chính ngạch từ Châu Âu, Hàn Quốc, Thái Lan, Ấn Độ..."
-    },
-    {
-      "id": "nhom-tpbvsk-nhap-khau",
-      "name": "Nhóm Thực phẩm BVSK Nhập khẩu",
-      "shortName": "TPBVSK Nhập khẩu",
-      "iconKey": "supplement",
-      "description": "Thực phẩm bảo vệ sức khỏe nhập khẩu chính hãng từ Mỹ (USA), Ý (Italy), Úc, Thổ Nhĩ Kỳ..."
-    },
-    {
       "id": "nhom-thuoc-ke-don",
-      "name": "Nhóm thuốc kê đơn",
-      "shortName": "Thuốc kê đơn (Rx)",
-      "iconKey": "medical-supply",
+      "name": "Nhóm Thuốc kê đơn",
+      "shortName": "Thuốc kê đơn",
+      "iconKey": "rx",
       "description": "Thuốc kê đơn (ETC/Rx) bán theo đơn bác sĩ hoặc phân phối sỉ cho Nhà thuốc/Phòng khám đủ điều kiện GPP."
     },
     {
       "id": "nhom-thuoc-khong-ke-don",
-      "name": "Nhóm thuốc không kê đơn",
-      "shortName": "Không kê đơn (OTC)",
-      "iconKey": "personal-care",
+      "name": "Nhóm Thuốc không kê đơn",
+      "shortName": "Không kê đơn",
+      "iconKey": "otc",
       "description": "Thuốc không kê đơn (OTC), vật tư y tế & sản phẩm chăm sóc sức khỏe thông dụng."
+    },
+    {
+      "id": "nhom-thuoc-nhap-khau",
+      "name": "Nhóm Nhập khẩu chính ngạch",
+      "shortName": "Nhập khẩu",
+      "iconKey": "imported",
+      "description": "Thuốc & chế phẩm chăm sóc sức khỏe nhập khẩu chính ngạch từ Mỹ, Châu Âu, Hàn Quốc, Ấn Độ..."
+    },
+    {
+      "id": "nhom-tpbvsk-nhap-khau",
+      "name": "Nhóm Thực phẩm bảo vệ sức khỏe",
+      "shortName": "Thực phẩm BVSK",
+      "iconKey": "supplement",
+      "description": "Thực phẩm bảo vệ sức khỏe hỗ trợ đề kháng, vitamin & khoáng chất có đầy đủ công bố BYT."
+    },
+    {
+      "id": "nhom-thiet-bi-vtyt",
+      "name": "Nhóm Thiết bị & Vật tư y tế",
+      "shortName": "Thiết bị VTYT",
+      "iconKey": "vtyt",
+      "description": "Thiết bị y tế gia đình, vật tư tiêu hao, băng gạc, dung dịch sát khuẩn & chăm sóc y tế đạt chuẩn."
+    },
+    {
+      "id": "nhom-my-pham",
+      "name": "Nhóm Dược mỹ phẩm & Chăm sóc da",
+      "shortName": "Mỹ phẩm",
+      "iconKey": "cosmetics",
+      "description": "Dược mỹ phẩm, viên uống đẹp da tóc, dưỡng ẩm & chăm sóc cá nhân chính hãng."
+    },
+    {
+      "id": "nhom-nhi-khoa",
+      "name": "Nhóm Mẹ Và Bé",
+      "shortName": "Mẹ Và Bé",
+      "iconKey": "mom-baby",
+      "description": "Vitamin bầu, DHA, siro, ống uống & sản phẩm chăm sóc chuyên biệt cho Mẹ và Bé."
     }
   ],
   "products": [
@@ -118,8 +132,7 @@
       "name": "5-MTHF Pregnancy & Breastfeeding Care",
       "categoryId": "cty-biocare",
       "tags": [
-        "nhom-tpbvsk-nhap-khau",
-        "nhom-thuoc-khong-ke-don"
+        "nhom-tpbvsk-nhap-khau"
       ],
       "isPrescription": false,
       "promoBadge": "Giá sỉ từ 6 lọ: 454.000đ",
@@ -200,9 +213,9 @@
       "name": "Drlife VITAMIN E",
       "categoryId": "cty-biocare",
       "tags": [
+        "nhom-my-pham",
         "nhom-nhi-khoa",
-        "nhom-tpbvsk-nhap-khau",
-        "nhom-thuoc-khong-ke-don"
+        "nhom-tpbvsk-nhap-khau"
       ],
       "isPrescription": false,
       "promoBadge": "Giá sỉ từ 6 lọ: 246.000đ",
@@ -282,8 +295,8 @@
       "name": "Cysderm for stronger, healthier hair",
       "categoryId": "cty-biocare",
       "tags": [
-        "nhom-tpbvsk-nhap-khau",
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham",
+        "nhom-tpbvsk-nhap-khau"
       ],
       "isPrescription": false,
       "promoBadge": "Giá sỉ từ 6 lọ: 383.000đ",
@@ -363,8 +376,8 @@
       "name": "DailyCare VCare White Glutathione 1000mg+",
       "categoryId": "cty-biocare",
       "tags": [
-        "nhom-tpbvsk-nhap-khau",
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham",
+        "nhom-tpbvsk-nhap-khau"
       ],
       "isPrescription": false,
       "promoBadge": "Giá sỉ từ 6 lọ: 346.000đ",
@@ -445,8 +458,7 @@
       "categoryId": "cty-biocare",
       "tags": [
         "nhom-nhi-khoa",
-        "nhom-tpbvsk-nhap-khau",
-        "nhom-thuoc-khong-ke-don"
+        "nhom-tpbvsk-nhap-khau"
       ],
       "isPrescription": false,
       "promoBadge": "Giá sỉ từ 6 chai: 212.000đ",
@@ -526,8 +538,7 @@
       "name": "Daily Multi",
       "categoryId": "cty-biocare",
       "tags": [
-        "nhom-tpbvsk-nhap-khau",
-        "nhom-thuoc-khong-ke-don"
+        "nhom-tpbvsk-nhap-khau"
       ],
       "isPrescription": false,
       "promoBadge": "Giá sỉ từ 6 lọ: 262.000đ",
@@ -607,8 +618,7 @@
       "name": "LIVER CARE",
       "categoryId": "cty-biocare",
       "tags": [
-        "nhom-tpbvsk-nhap-khau",
-        "nhom-thuoc-khong-ke-don"
+        "nhom-tpbvsk-nhap-khau"
       ],
       "isPrescription": false,
       "promoBadge": "Giá sỉ từ 6 lọ: 265.000đ",
@@ -688,8 +698,7 @@
       "name": "EXTRA BONE",
       "categoryId": "cty-biocare",
       "tags": [
-        "nhom-tpbvsk-nhap-khau",
-        "nhom-thuoc-khong-ke-don"
+        "nhom-tpbvsk-nhap-khau"
       ],
       "isPrescription": false,
       "promoBadge": "Giá sỉ từ 6 lọ: 215.000đ",
@@ -770,8 +779,7 @@
       "name": "Drlife Bone Builder",
       "categoryId": "cty-biocare",
       "tags": [
-        "nhom-tpbvsk-nhap-khau",
-        "nhom-thuoc-khong-ke-don"
+        "nhom-tpbvsk-nhap-khau"
       ],
       "isPrescription": false,
       "promoBadge": "Giá sỉ từ 6 lọ: 277.000đ",
@@ -851,8 +859,7 @@
       "name": "EffeMED Bone Care",
       "categoryId": "cty-biocare",
       "tags": [
-        "nhom-tpbvsk-nhap-khau",
-        "nhom-thuoc-khong-ke-don"
+        "nhom-tpbvsk-nhap-khau"
       ],
       "isPrescription": false,
       "promoBadge": "Giá sỉ từ 6 lọ: 246.000đ",
@@ -932,8 +939,7 @@
       "name": "Viên xương khớp FLEX JOINT",
       "categoryId": "cty-biocare",
       "tags": [
-        "nhom-tpbvsk-nhap-khau",
-        "nhom-thuoc-khong-ke-don"
+        "nhom-tpbvsk-nhap-khau"
       ],
       "isPrescription": false,
       "promoBadge": "Giá sỉ từ 6 lọ: 254.000đ",
@@ -1014,8 +1020,7 @@
       "name": "Bổ mắt EYE Care",
       "categoryId": "cty-biocare",
       "tags": [
-        "nhom-tpbvsk-nhap-khau",
-        "nhom-thuoc-khong-ke-don"
+        "nhom-tpbvsk-nhap-khau"
       ],
       "isPrescription": false,
       "promoBadge": "Giá sỉ từ 6 lọ: 296.000đ",
@@ -1095,8 +1100,7 @@
       "name": "ULTRA BRAIN",
       "categoryId": "cty-biocare",
       "tags": [
-        "nhom-tpbvsk-nhap-khau",
-        "nhom-thuoc-khong-ke-don"
+        "nhom-tpbvsk-nhap-khau"
       ],
       "isPrescription": false,
       "promoBadge": "Giá sỉ từ 6 lọ: 181.000đ",
@@ -1176,8 +1180,7 @@
       "name": "ULTRA OMEGA 3-6-9",
       "categoryId": "cty-biocare",
       "tags": [
-        "nhom-tpbvsk-nhap-khau",
-        "nhom-thuoc-khong-ke-don"
+        "nhom-tpbvsk-nhap-khau"
       ],
       "isPrescription": false,
       "promoBadge": "Giá sỉ từ 6 hộp: 246.000đ",
@@ -1205,7 +1208,7 @@
       "manufacturer": "Nhà máy đạt chuẩn cGMP (Mỹ (USA))",
       "supplier": "Công ty BioCare",
       "origin": "Mỹ (USA)",
-      "registrationNo": "2414/2025/ĐKSP",
+      "registrationNo": "5417/2020/ĐKSP",
       "baseUnit": "Hộp",
       "specification": "Hộp 60viên",
       "costPrice": 197000,
@@ -1258,9 +1261,9 @@
       "name": "BioCare VITAMIN E",
       "categoryId": "cty-biocare",
       "tags": [
+        "nhom-my-pham",
         "nhom-nhi-khoa",
-        "nhom-tpbvsk-nhap-khau",
-        "nhom-thuoc-khong-ke-don"
+        "nhom-tpbvsk-nhap-khau"
       ],
       "isPrescription": false,
       "promoBadge": "Giá sỉ từ 6 lọ: 246.000đ",
@@ -1340,8 +1343,8 @@
       "name": "Young Care",
       "categoryId": "cty-biocare",
       "tags": [
-        "nhom-tpbvsk-nhap-khau",
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham",
+        "nhom-tpbvsk-nhap-khau"
       ],
       "isPrescription": false,
       "promoBadge": "Giá sỉ từ 6 lọ: 454.000đ",
@@ -1421,8 +1424,7 @@
       "name": "Sinh lý nữ ESTRO HER",
       "categoryId": "cty-biocare",
       "tags": [
-        "nhom-tpbvsk-nhap-khau",
-        "nhom-thuoc-khong-ke-don"
+        "nhom-tpbvsk-nhap-khau"
       ],
       "isPrescription": false,
       "promoBadge": "Giá sỉ từ 6 lọ: 254.000đ",
@@ -1503,8 +1505,7 @@
       "name": "Sinh lý nam VIA HIM",
       "categoryId": "cty-biocare",
       "tags": [
-        "nhom-tpbvsk-nhap-khau",
-        "nhom-thuoc-khong-ke-don"
+        "nhom-tpbvsk-nhap-khau"
       ],
       "isPrescription": false,
       "promoBadge": "Giá sỉ từ 6 lọ: 220.000đ",
@@ -1585,8 +1586,7 @@
       "categoryId": "cty-biocare",
       "tags": [
         "nhom-nhi-khoa",
-        "nhom-tpbvsk-nhap-khau",
-        "nhom-thuoc-khong-ke-don"
+        "nhom-tpbvsk-nhap-khau"
       ],
       "isPrescription": false,
       "promoBadge": "Giá sỉ từ 6 chai: 220.000đ",
@@ -1667,8 +1667,7 @@
       "categoryId": "cty-biocare",
       "tags": [
         "nhom-nhi-khoa",
-        "nhom-tpbvsk-nhap-khau",
-        "nhom-thuoc-khong-ke-don"
+        "nhom-tpbvsk-nhap-khau"
       ],
       "isPrescription": false,
       "promoBadge": "Giá sỉ từ 6 lọ: 208.000đ",
@@ -1748,8 +1747,7 @@
       "name": "Drlife Multivitamin",
       "categoryId": "cty-biocare",
       "tags": [
-        "nhom-tpbvsk-nhap-khau",
-        "nhom-thuoc-khong-ke-don"
+        "nhom-tpbvsk-nhap-khau"
       ],
       "isPrescription": false,
       "promoBadge": "Giá sỉ từ 6 lọ: 262.000đ",
@@ -1829,8 +1827,7 @@
       "name": "LIVER WELL",
       "categoryId": "cty-biocare",
       "tags": [
-        "nhom-tpbvsk-nhap-khau",
-        "nhom-thuoc-khong-ke-don"
+        "nhom-tpbvsk-nhap-khau"
       ],
       "isPrescription": false,
       "promoBadge": "Giá sỉ từ 6 lọ: 266.000đ",
@@ -1910,8 +1907,7 @@
       "name": "Drlife CORDYCEPS",
       "categoryId": "cty-biocare",
       "tags": [
-        "nhom-tpbvsk-nhap-khau",
-        "nhom-thuoc-khong-ke-don"
+        "nhom-tpbvsk-nhap-khau"
       ],
       "isPrescription": false,
       "promoBadge": "Giá sỉ từ 6 lọ: 431.000đ",
@@ -1991,8 +1987,7 @@
       "name": "Biocare NextG Plus",
       "categoryId": "cty-biocare",
       "tags": [
-        "nhom-tpbvsk-nhap-khau",
-        "nhom-thuoc-khong-ke-don"
+        "nhom-tpbvsk-nhap-khau"
       ],
       "isPrescription": false,
       "promoBadge": "Giá sỉ từ 6 lọ: 215.000đ",
@@ -2072,8 +2067,7 @@
       "name": "Biocare Bone Builder",
       "categoryId": "cty-biocare",
       "tags": [
-        "nhom-tpbvsk-nhap-khau",
-        "nhom-thuoc-khong-ke-don"
+        "nhom-tpbvsk-nhap-khau"
       ],
       "isPrescription": false,
       "promoBadge": "Giá sỉ từ 6 lọ: 277.000đ",
@@ -2153,8 +2147,7 @@
       "name": "Viên xương khớp BioCare BONLUTIN Plus",
       "categoryId": "cty-biocare",
       "tags": [
-        "nhom-tpbvsk-nhap-khau",
-        "nhom-thuoc-khong-ke-don"
+        "nhom-tpbvsk-nhap-khau"
       ],
       "isPrescription": false,
       "promoBadge": "Giá sỉ từ 6 lọ: 254.000đ",
@@ -2234,8 +2227,7 @@
       "name": "Biocare Ultra Omega3",
       "categoryId": "cty-biocare",
       "tags": [
-        "nhom-tpbvsk-nhap-khau",
-        "nhom-thuoc-khong-ke-don"
+        "nhom-tpbvsk-nhap-khau"
       ],
       "isPrescription": false,
       "promoBadge": "Giá sỉ từ 6 lọ: 208.000đ",
@@ -2315,8 +2307,7 @@
       "name": "BRAIN AID",
       "categoryId": "cty-biocare",
       "tags": [
-        "nhom-tpbvsk-nhap-khau",
-        "nhom-thuoc-khong-ke-don"
+        "nhom-tpbvsk-nhap-khau"
       ],
       "isPrescription": false,
       "promoBadge": "Giá sỉ từ 6 lọ: 223.000đ",
@@ -2397,8 +2388,7 @@
       "name": "Sleep Aid Advanced Formyla",
       "categoryId": "cty-biocare",
       "tags": [
-        "nhom-tpbvsk-nhap-khau",
-        "nhom-thuoc-khong-ke-don"
+        "nhom-tpbvsk-nhap-khau"
       ],
       "isPrescription": false,
       "promoBadge": "Giá sỉ từ 6 lọ: 327.000đ",
@@ -2478,8 +2468,7 @@
       "name": "Dr.life Pure Vitamin Cplus",
       "categoryId": "cty-biocare",
       "tags": [
-        "nhom-tpbvsk-nhap-khau",
-        "nhom-thuoc-khong-ke-don"
+        "nhom-tpbvsk-nhap-khau"
       ],
       "isPrescription": false,
       "promoBadge": "Giá sỉ từ 6 lọ: 304.000đ",
@@ -2559,8 +2548,7 @@
       "name": "Blood Sugar Support",
       "categoryId": "cty-biocare",
       "tags": [
-        "nhom-tpbvsk-nhap-khau",
-        "nhom-thuoc-khong-ke-don"
+        "nhom-tpbvsk-nhap-khau"
       ],
       "isPrescription": false,
       "promoBadge": "Giá sỉ từ 6 lọ: 289.000đ",
@@ -2641,8 +2629,7 @@
       "name": "CELERY Guot Relief",
       "categoryId": "cty-biocare",
       "tags": [
-        "nhom-tpbvsk-nhap-khau",
-        "nhom-thuoc-khong-ke-don"
+        "nhom-tpbvsk-nhap-khau"
       ],
       "isPrescription": false,
       "promoBadge": "Giá sỉ từ 6 lọ: 358.000đ",
@@ -2722,8 +2709,7 @@
       "name": "Healthy Life Prostate",
       "categoryId": "cty-biocare",
       "tags": [
-        "nhom-tpbvsk-nhap-khau",
-        "nhom-thuoc-khong-ke-don"
+        "nhom-tpbvsk-nhap-khau"
       ],
       "isPrescription": false,
       "promoBadge": "Giá sỉ từ 6 hộp: 239.000đ",
@@ -5423,6 +5409,7 @@
       "name": "A.T KETOCONAZOLE 2%",
       "categoryId": "cty-an-thien",
       "tags": [
+        "nhom-my-pham",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -5486,6 +5473,7 @@
       "name": "A.T KETOCONAZOLE 2%",
       "categoryId": "cty-an-thien",
       "tags": [
+        "nhom-my-pham",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -6053,6 +6041,7 @@
       "name": "A.T MOMETASONE FUROATE 0,1%",
       "categoryId": "cty-an-thien",
       "tags": [
+        "nhom-my-pham",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -6116,6 +6105,7 @@
       "name": "A.T MOMETASONE FUROATE 0,1%",
       "categoryId": "cty-an-thien",
       "tags": [
+        "nhom-my-pham",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -6250,6 +6240,7 @@
       "name": "A.T NITROGLYCERIN inj",
       "categoryId": "cty-an-thien",
       "tags": [
+        "nhom-my-pham",
         "nhom-thuoc-ke-don"
       ],
       "isPrescription": true,
@@ -6581,6 +6572,7 @@
       "name": "A.T PANTHENOL",
       "categoryId": "cty-an-thien",
       "tags": [
+        "nhom-my-pham",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -9965,6 +9957,7 @@
       "name": "ATIMUPICIN",
       "categoryId": "cty-an-thien",
       "tags": [
+        "nhom-my-pham",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -11601,6 +11594,7 @@
       "name": "Betterdine 10%",
       "categoryId": "cty-an-thien",
       "tags": [
+        "nhom-thiet-bi-vtyt",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -12201,6 +12195,7 @@
       "name": "DERMINATE",
       "categoryId": "cty-an-thien",
       "tags": [
+        "nhom-my-pham",
         "nhom-thuoc-ke-don"
       ],
       "isPrescription": true,
@@ -14150,6 +14145,7 @@
       "name": "TRISULA",
       "categoryId": "cty-an-thien",
       "tags": [
+        "nhom-my-pham",
         "nhom-thuoc-ke-don"
       ],
       "isPrescription": true,
@@ -15170,8 +15166,7 @@
       "categoryId": "cty-dapharco",
       "tags": [
         "nhom-nhi-khoa",
-        "nhom-tpbvsk-nhap-khau",
-        "nhom-thuoc-khong-ke-don"
+        "nhom-tpbvsk-nhap-khau"
       ],
       "isPrescription": false,
       "promoBadge": "10 hộp: 390.000 20 hộp: 380.000 30 hộp: 370.000",
@@ -15257,8 +15252,7 @@
       "name": "Celery 12,000 Viên Gout",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-tpbvsk-nhap-khau",
-        "nhom-thuoc-khong-ke-don"
+        "nhom-tpbvsk-nhap-khau"
       ],
       "isPrescription": false,
       "promoBadge": "10 hộp: 352.000 20 hộp: 320.000 30 hộp: 300.000",
@@ -15345,8 +15339,7 @@
       "name": "OYSTER PRIME",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-tpbvsk-nhap-khau",
-        "nhom-thuoc-khong-ke-don"
+        "nhom-tpbvsk-nhap-khau"
       ],
       "isPrescription": false,
       "promoBadge": "05 hộp: 465.000 10 hộp: 440.000 20 hộp: 410.000",
@@ -15433,7 +15426,7 @@
       "name": "Eco An",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 6 tặng 2 · Mua 10 tặng 4",
@@ -15496,7 +15489,7 @@
       "name": "Sả Thanh",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 6 tặng 2 · Mua 10 tặng 4",
@@ -15559,7 +15552,7 @@
       "name": "Quế Mộc",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 6 tặng 2 · Mua 10 tặng 4",
@@ -15622,7 +15615,7 @@
       "name": "Daphaclean 3,6L",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 6 tặng 2",
@@ -15683,7 +15676,7 @@
       "name": "Daphaclean 2L",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 6 tặng 2",
@@ -15744,7 +15737,7 @@
       "name": "Sả Quế 1500ml",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 9 tặng 1 · Mua 13 tặng 2",
@@ -15805,7 +15798,7 @@
       "name": "Sả Chanh 1500ml",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 9 tặng 1 · Mua 13 tặng 2",
@@ -15866,7 +15859,8 @@
       "name": "Rửa tay eco An 300ml",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-thiet-bi-vtyt",
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 chai, ck 25% · Mua 20 tặng 10",
@@ -15927,7 +15921,7 @@
       "name": "Rửa chén eco An 485ml",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 chai, ck 25% · Mua 20 tặng 10",
@@ -15988,6 +15982,7 @@
       "name": "Oxy già 50ml",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-thiet-bi-vtyt",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -16049,7 +16044,7 @@
       "name": "Mật ong 500ml",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 tặng 2 · Mua 19 tặng 5",
@@ -16110,6 +16105,7 @@
       "name": "Glycerin 60% 3ml",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-my-pham",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -16164,6 +16160,7 @@
       "name": "Glycerol 55% 3g",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-thiet-bi-vtyt",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -16225,6 +16222,7 @@
       "name": "Glycerol 55% 8g",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-thiet-bi-vtyt",
         "nhom-thuoc-khong-ke-don"
       ],
       "isPrescription": false,
@@ -16286,7 +16284,7 @@
       "name": "Gạc Vazelin",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-thiet-bi-vtyt"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 15 tặng 1",
@@ -16340,7 +16338,7 @@
       "name": "Gạc VT 5*7*8 lớp",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-thiet-bi-vtyt"
       ],
       "isPrescription": false,
       "promoBadge": "",
@@ -16394,7 +16392,7 @@
       "name": "Gạc ĐVT 8*15 VT",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-thiet-bi-vtyt"
       ],
       "isPrescription": false,
       "promoBadge": "",
@@ -16448,7 +16446,7 @@
       "name": "Gạc ĐVT 10*20 VT G/5m",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-thiet-bi-vtyt"
       ],
       "isPrescription": false,
       "promoBadge": "",
@@ -16502,7 +16500,7 @@
       "name": "Gạc 7.5*7.5*8 lớp",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-thiet-bi-vtyt"
       ],
       "isPrescription": false,
       "promoBadge": "",
@@ -16556,7 +16554,7 @@
       "name": "Gạc 10*10*8 lớp",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-thiet-bi-vtyt"
       ],
       "isPrescription": false,
       "promoBadge": "",
@@ -16610,7 +16608,7 @@
       "name": "Bông 50g (4.5*5.5) VT",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-thiet-bi-vtyt"
       ],
       "isPrescription": false,
       "promoBadge": "",
@@ -16672,7 +16670,7 @@
       "name": "Bông 100g (4.5*5.5) VT",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-thiet-bi-vtyt"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 30 tặng 1",
@@ -16734,7 +16732,7 @@
       "name": "Bông 8g KVT",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-thiet-bi-vtyt"
       ],
       "isPrescription": false,
       "promoBadge": "",
@@ -16788,7 +16786,7 @@
       "name": "Bông 45g KVT",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-thiet-bi-vtyt"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 30 tặng 1",
@@ -16849,7 +16847,7 @@
       "name": "Bông 16g KVT",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-thiet-bi-vtyt"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 30 tặng 1",
@@ -16903,7 +16901,7 @@
       "name": "Bông 100g KVT",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-thiet-bi-vtyt"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 30 tặng 1",
@@ -16964,7 +16962,7 @@
       "name": "Boong Y Tế Thấm nước 100g NSX : Hiệp Hưng",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-thiet-bi-vtyt"
       ],
       "isPrescription": false,
       "promoBadge": "",
@@ -17025,7 +17023,7 @@
       "name": "Băng cuộn 0.7*2m",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-thiet-bi-vtyt"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 tặng 1",
@@ -17079,7 +17077,7 @@
       "name": "Băng cuộn 0.7*1.3",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-thiet-bi-vtyt"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 20 tặng 1",
@@ -17133,7 +17131,7 @@
       "name": "Tinh dầu bi lăn BALANCE",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 tặng 5",
@@ -17196,7 +17194,7 @@
       "name": "Tinh dầu bi lăn HAVEN",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 tặng 5",
@@ -17259,7 +17257,7 @@
       "name": "Tinh dầu bi lăn RELAX",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 tặng 5",
@@ -17322,7 +17320,7 @@
       "name": "Tinh dầu bi lăn TRANQUIL",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 tặng 5",
@@ -17385,7 +17383,7 @@
       "name": "Combo 4 chai - 4 mùi",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 tặng 5",
@@ -17446,7 +17444,7 @@
       "name": "Tinh dầu thảo mộc REFRESH",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 Tặng 5 · Mua 20 tặng 12",
@@ -17509,7 +17507,7 @@
       "name": "Tinh dầu thảo mộc GINSENG",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 Tặng 5 · Mua 20 tặng 12",
@@ -17572,7 +17570,7 @@
       "name": "Tinh dầu thảo mộc FOREST",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 Tặng 5 · Mua 20 tặng 12",
@@ -17635,7 +17633,7 @@
       "name": "Combo 3 chai - 3 mùi",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 Tặng 5 · Mua 20 tặng 12",
@@ -17696,7 +17694,7 @@
       "name": "ECO 50",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 Tặng 5 · Mua 18 tặng 12",
@@ -17759,7 +17757,7 @@
       "name": "AGARWOOD",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 Tặng 5 · Mua 15 tặng 9",
@@ -17822,7 +17820,7 @@
       "name": "Tinh dầu bi lăn GLOWING ( QUẾ)",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 Tặng 5 · Mua 18 tặng 12",
@@ -17885,7 +17883,7 @@
       "name": "Tinh dầu bi lăn HOMEY (SẢ)",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 Tặng 5 · Mua 18 tặng 12",
@@ -17948,7 +17946,7 @@
       "name": "Tinh dầu bi lăn MEADOW ( HƯƠNG NHU)",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 Tặng 5 · Mua 18 tặng 12",
@@ -18011,7 +18009,7 @@
       "name": "Tinh dầu bi lăn ZEN ( TRẦM HƯƠNG)",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 Tặng 5 · Mua 18 tặng 12",
@@ -18074,7 +18072,7 @@
       "name": "COMBO 04 SCENTS OF VIET NAM",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 Tặng 5 · Mua 18 tặng 12",
@@ -18135,7 +18133,7 @@
       "name": "Citrocare",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 tặng 5 · Mua 20 tặng 16",
@@ -18197,7 +18195,7 @@
       "name": "Citroshield 50",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 tặng 5 · Mua 20 tặng 16",
@@ -18259,7 +18257,7 @@
       "name": "Citroshield 100",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 tặng 5 · Mua 20 tặng 16",
@@ -18321,7 +18319,7 @@
       "name": "Eco Herbral oil 20ml",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 chai, ck 25% · Mua 20 tặng 10",
@@ -18383,7 +18381,7 @@
       "name": "Cozy balm",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 20 Tặng 10",
@@ -18446,7 +18444,7 @@
       "name": "Zengin",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 20 Tặng 10",
@@ -18509,7 +18507,7 @@
       "name": "Zenflex",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 20 Tặng 10",
@@ -18572,7 +18570,7 @@
       "name": "S-flex",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 20 Tặng 10",
@@ -18635,7 +18633,7 @@
       "name": "Tinh dầu massage BALANCE 100ml",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 tặng 5 · Mua 30 tặng 20",
@@ -18698,7 +18696,7 @@
       "name": "Tinh dầu massage HAVEN 100ml",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 tặng 5 · Mua 30 tặng 20",
@@ -18761,7 +18759,7 @@
       "name": "Tinh dầu massage RELAX 100ml",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 tặng 5 · Mua 30 tặng 20",
@@ -18824,7 +18822,7 @@
       "name": "Tinh dầu massage TRANQUIL 100ml",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 tặng 5 · Mua 30 tặng 20",
@@ -18887,7 +18885,7 @@
       "name": "Tinh Dầu Massage JASMINE (480ml)",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 5 chai Chiết khấu: 20% · Mua 10 chai Ck 25% Mua 20 chai Ck 30%",
@@ -18948,7 +18946,7 @@
       "name": "Tinh Dầu Massage LAVENDER (480ml)",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 5 chai Chiết khấu: 20% · Mua 10 chai Ck 25% Mua 20 chai Ck 30%",
@@ -19009,7 +19007,7 @@
       "name": "Tinh Dầu Massage ROSE (480ml)",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 5 chai Chiết khấu: 20% · Mua 10 chai Ck 25% Mua 20 chai Ck 30%",
@@ -19070,7 +19068,7 @@
       "name": "Dầu Massage Eco Plus (480ml)",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 5 chai Chiết khấu: 20% · Mua 10 chai Ck 25% Mua 20 chai Ck 30%",
@@ -19131,7 +19129,7 @@
       "name": "Dầu Massage Eco (480ml)",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 5 chai Chiết khấu: 20% · Mua 10 chai Ck 25% Mua 20 chai Ck 30%",
@@ -19192,7 +19190,7 @@
       "name": "Tinh Dầu Massage JASMINE (5Lít)",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 1 can Chiết khấu 25% · Mua 2-4 can Ck 33% Mua trên 10 can Ck 38%",
@@ -19253,7 +19251,7 @@
       "name": "Tinh Dầu Massage LAVENDER (5Lít)",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 1 can Chiết khấu 25% · Mua 2-4 can Ck 33% Mua trên 10 can Ck 38%",
@@ -19314,7 +19312,7 @@
       "name": "Tinh Dầu Massage ROSE (5Lít)",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 1 can Chiết khấu 25% · Mua 2-4 can Ck 33% Mua trên 10 can Ck 38%",
@@ -19375,7 +19373,7 @@
       "name": "Dầu Massage Eco Plus (5Lít)",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 1 can Chiết khấu 25% · Mua 2-4 can Ck 33% Mua trên 10 can Ck 38%",
@@ -19436,7 +19434,7 @@
       "name": "Dầu Massage Eco (5Lít)",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 1 can Chiết khấu 25% · Mua 2-4 can Ck 33% Mua trên 10 can Ck 38%",
@@ -19497,7 +19495,7 @@
       "name": "TINH DẦU XỊT PHÒNG ECOFRESH",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 tặng 5",
@@ -19560,7 +19558,7 @@
       "name": "Xịt Sả Chanh 70ml",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 tặng 2",
@@ -19621,8 +19619,8 @@
       "name": "Tinh dầu treo đa năng Hoa cam",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-nhi-khoa",
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham",
+        "nhom-nhi-khoa"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 tặng 5 · Mua 20 tặng 12",
@@ -19685,8 +19683,8 @@
       "name": "Tinh dầu treo đa năng Ngọc lan tây",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-nhi-khoa",
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham",
+        "nhom-nhi-khoa"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 tặng 5 · Mua 20 tặng 12",
@@ -19749,8 +19747,8 @@
       "name": "Tinh dầu treo đa năng Oải hương",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-nhi-khoa",
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham",
+        "nhom-nhi-khoa"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 tặng 5 · Mua 20 tặng 12",
@@ -19813,8 +19811,8 @@
       "name": "Tinh dầu treo đa năng Vỏ bưởi",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-nhi-khoa",
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham",
+        "nhom-nhi-khoa"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 tặng 5 · Mua 20 tặng 12",
@@ -19877,8 +19875,8 @@
       "name": "Tinh dầu treo đa năng Vỏ cam",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-nhi-khoa",
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham",
+        "nhom-nhi-khoa"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 tặng 5 · Mua 20 tặng 12",
@@ -19941,8 +19939,8 @@
       "name": "Tinh dầu treo đa năng Vỏ chanh",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-nhi-khoa",
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham",
+        "nhom-nhi-khoa"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 tặng 5 · Mua 20 tặng 12",
@@ -20005,7 +20003,7 @@
       "name": "Bạc đàn chanh 10ml",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 tặng 5 · Mua 20 tặng 12",
@@ -20070,7 +20068,7 @@
       "name": "Bạc hà 10ml",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 tặng 5 · Mua 20 tặng 12",
@@ -20135,7 +20133,7 @@
       "name": "Gừng 10ml",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 tặng 5 · Mua 20 tặng 12",
@@ -20200,7 +20198,7 @@
       "name": "Hoa cam 10ml",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 tặng 5 · Mua 20 tặng 12",
@@ -20265,7 +20263,7 @@
       "name": "Hoắc hương",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 tặng 5 · Mua 20 tặng 12",
@@ -20330,7 +20328,7 @@
       "name": "Hương nhu",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 tặng 5 · Mua 20 tặng 12",
@@ -20395,7 +20393,7 @@
       "name": "Hương Thảo 10ml",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 tặng 5 · Mua 20 tặng 12",
@@ -20460,7 +20458,7 @@
       "name": "Khuynh diệp 10ml",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 tặng 5 · Mua 20 tặng 12",
@@ -20525,7 +20523,7 @@
       "name": "Màng tang",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 tặng 5 · Mua 20 tặng 12",
@@ -20590,7 +20588,7 @@
       "name": "Ngọc lan tây 10ml",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 tặng 5 · Mua 20 tặng 12",
@@ -20655,7 +20653,7 @@
       "name": "Oải Hương 10ml",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 tặng 5 · Mua 20 tặng 12",
@@ -20720,7 +20718,7 @@
       "name": "Phong lữ",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 tặng 5 · Mua 20 tặng 12",
@@ -20785,7 +20783,7 @@
       "name": "Quế 10ml (loại cao cấp)",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 tặng 5 · Mua 20 tặng 12",
@@ -20850,7 +20848,7 @@
       "name": "Sả chanh 10ml",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 tặng 5 · Mua 20 tặng 12",
@@ -20915,7 +20913,7 @@
       "name": "Tràm gió 10ml",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 tặng 5 · Mua 20 tặng 12",
@@ -20980,7 +20978,7 @@
       "name": "Tràm trà",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 tặng 5 · Mua 20 tặng 12",
@@ -21045,7 +21043,7 @@
       "name": "Vỏ bưởi 10ml",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 tặng 5 · Mua 20 tặng 12",
@@ -21110,7 +21108,7 @@
       "name": "Vỏ cam 10ml",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 tặng 5 · Mua 20 tặng 12",
@@ -21175,7 +21173,7 @@
       "name": "Vỏ chanh 10ml",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 tặng 5 · Mua 20 tặng 12",
@@ -21240,7 +21238,7 @@
       "name": "Tinh dầu sen trắng 10 ml",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 9 Tặng 3",
@@ -21305,7 +21303,7 @@
       "name": "Tinh dầu cỏ xạ hương 10 ml",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 tặng 5 · Mua 20 tặng 12",
@@ -21370,7 +21368,7 @@
       "name": "Tinh dầu cà phê 10 ml",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 tặng 5",
@@ -21435,7 +21433,7 @@
       "name": "Tinh dầu gỗ hồng 10 ml",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 tặng 5",
@@ -21500,7 +21498,7 @@
       "name": "Tinh dầu Trà trắng 10 ml",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 tặng 5",
@@ -21565,7 +21563,7 @@
       "name": "Tinh dầu mùi già 10 ml",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 tặng 5 · Mua 20 tặng 12",
@@ -21630,7 +21628,7 @@
       "name": "Tinh dầu hoa hồi 10 ml",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 tặng 5 · Mua 20 tặng 12",
@@ -21695,7 +21693,7 @@
       "name": "Tinh dầu xá xị 10 ml",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 9 Tặng 3",
@@ -21760,7 +21758,7 @@
       "name": "Tinh dầu vỏ quýt 10 ml",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 tặng 5",
@@ -21825,7 +21823,7 @@
       "name": "Tinh dầu gỗ đàn hương 10 ml",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 tặng 5 · Mua 20 tặng 12",
@@ -21890,7 +21888,7 @@
       "name": "Tinh dầu hoa nhài 10 ml",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 tặng 5 · Mua 20 tặng 12",
@@ -21955,7 +21953,7 @@
       "name": "Tinh dầu hoa hồng 10 ml",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 tặng 5 · Mua 20 tặng 12",
@@ -22020,7 +22018,7 @@
       "name": "Tinh dầu hoa ly 10 ml",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 tặng 5 · Mua 20 tặng 12",
@@ -22085,7 +22083,7 @@
       "name": "ECO MÙ U 10ml",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 lọ - Chiết khấu 25% Mua 30 lọ - chiết khấu 35%",
@@ -22147,7 +22145,7 @@
       "name": "ECO MÙ U 20ml",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 lọ - Chiết khấu 25% Mua 30 lọ - chiết khấu 35%",
@@ -22209,9 +22207,9 @@
       "name": "Miếng dán nóng Heat Therapy Neck Warmer ( CỔ)",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-thiet-bi-vtyt",
         "nhom-nhi-khoa",
-        "nhom-thuoc-nhap-khau",
-        "nhom-thuoc-khong-ke-don"
+        "nhom-thuoc-nhap-khau"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10H chiết khấu 35% · Mua 20 chiết khấu 45%",
@@ -22265,9 +22263,9 @@
       "name": "Miếng dán nóng Heat Therapy Warming Belt ( LƯNG/BỤNG)",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-thiet-bi-vtyt",
         "nhom-nhi-khoa",
-        "nhom-thuoc-nhap-khau",
-        "nhom-thuoc-khong-ke-don"
+        "nhom-thuoc-nhap-khau"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10H chiết khấu 35% · Mua 20 chiết khấu 45%",
@@ -22483,7 +22481,7 @@
       "name": "Băng thun 3 in 2 móc",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-thiet-bi-vtyt"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 6 tặng 2 · Mua 10 tặng 4",
@@ -22537,7 +22535,7 @@
       "name": "Băng thun 4 in 3 móc",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-thiet-bi-vtyt"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 6 tặng 2 · Mua 10 tặng 4",
@@ -22591,8 +22589,8 @@
       "name": "Băng thun tự dính 7.5cm x 4.5cm",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-nhi-khoa",
-        "nhom-thuoc-khong-ke-don"
+        "nhom-thiet-bi-vtyt",
+        "nhom-nhi-khoa"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 6 tặng 2 · Mua 12 tặng 6",
@@ -22646,8 +22644,8 @@
       "name": "Băng thun tự dính 10cm x 4.5cm",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-nhi-khoa",
-        "nhom-thuoc-khong-ke-don"
+        "nhom-thiet-bi-vtyt",
+        "nhom-nhi-khoa"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 6 tặng 2 · Mua 12 tặng 6",
@@ -22701,7 +22699,7 @@
       "name": "Băng dính lụa Dapharco (có lõi) 2,5*5",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-thiet-bi-vtyt"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 12 tặng 8 · Mua 20 tặng 16",
@@ -22755,7 +22753,7 @@
       "name": "Băng cá nhân 60x20mm",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-thiet-bi-vtyt"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 tặng 4 · Mua 30 tặng 16",
@@ -22816,7 +22814,7 @@
       "name": "Băng cá nhân 72x19mm",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-thiet-bi-vtyt"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 tặng 4 · Mua 30 tặng 16",
@@ -22877,7 +22875,7 @@
       "name": "Hộp rút băng cá nhân",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-thiet-bi-vtyt"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 tặng 5 · Mua 21 tặng 12",
@@ -22938,8 +22936,8 @@
       "name": "Băng cá nhân Kids Plaster DPC 72x19 H/20m",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-nhi-khoa",
-        "nhom-thuoc-khong-ke-don"
+        "nhom-thiet-bi-vtyt",
+        "nhom-nhi-khoa"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 tặng 2 · Mua 20 tặng 8",
@@ -22993,8 +22991,8 @@
       "name": "Băng cá nhân Kids Plaster DPC 72x19 H/100m",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-nhi-khoa",
-        "nhom-thuoc-khong-ke-don"
+        "nhom-thiet-bi-vtyt",
+        "nhom-nhi-khoa"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 6 tặng 2 · Mua 10 tặng 4",
@@ -23048,8 +23046,8 @@
       "name": "LIPOSSOL 8g",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-nhap-khau",
-        "nhom-thuoc-khong-ke-don"
+        "nhom-my-pham",
+        "nhom-thuoc-nhap-khau"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 tube ck 40% · Mua từ 20 tube ck 49%",
@@ -23106,7 +23104,7 @@
       "name": "TPBVSK Ống uống Actiso ĐDV",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-tpbvsk-nhap-khau"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 tặng 2",
@@ -23160,7 +23158,7 @@
       "name": "Ống uống Actisô Premium-BMT",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-tpbvsk-nhap-khau"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 tặng 2",
@@ -23188,7 +23186,7 @@
       "dosage": "Sử dụng theo hướng dẫn in trên bao bì hoặc tư vấn trực tiếp của Dược sĩ NESPHAR.",
       "targetUsers": "Nhà thuốc, Quầy thuốc và người tiêu dùng gia đình theo chỉ dẫn trên nhãn.",
       "storageNote": "Bảo quản nơi khô thoáng, tránh nhiệt độ cao và ánh nắng trực tiếp.",
-      "disclaimer": "Đọc kỹ hướng dẫn sử dụng trên nhãn bao bì sản phẩm trước khi dùng.",
+      "disclaimer": "Thực phẩm bảo vệ sức khỏe — Thực phẩm này không phải là thuốc và không có tác dụng thay thế thuốc chữa bệnh. Đọc kỹ hướng dẫn trước khi dùng.",
       "unitOptions": [
         {
           "id": "hb53499-u1",
@@ -23269,6 +23267,7 @@
       "name": "Miếng dán giảm đau TIKA-PATCH(Tiger Plaster-Con Hổ)",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-thiet-bi-vtyt",
         "nhom-thuoc-nhap-khau",
         "nhom-thuoc-khong-ke-don"
       ],
@@ -23324,6 +23323,7 @@
       "name": "Miếng dán giảm đau TIKA-PATCH(Capsium Plaster-Trái ớt)",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-thiet-bi-vtyt",
         "nhom-thuoc-nhap-khau",
         "nhom-thuoc-khong-ke-don"
       ],
@@ -23487,7 +23487,7 @@
       "name": "Miếng dán giảm đau thảo dược Danasip",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-thuoc-khong-ke-don"
+        "nhom-thiet-bi-vtyt"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 tặng 2 · Mua 18 tặng 4",
@@ -23595,8 +23595,8 @@
       "name": "Khẩu trang Danasa 3D Maks Kis(Xanh/trắng/hồng)",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-nhi-khoa",
-        "nhom-thuoc-khong-ke-don"
+        "nhom-thiet-bi-vtyt",
+        "nhom-nhi-khoa"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 tặng 2 · Mua 18 tặng 4",
@@ -23812,8 +23812,8 @@
       "name": "Miếng dán hạ sốt Danasip Baby",
       "categoryId": "cty-dapharco",
       "tags": [
-        "nhom-nhi-khoa",
-        "nhom-thuoc-khong-ke-don"
+        "nhom-thiet-bi-vtyt",
+        "nhom-nhi-khoa"
       ],
       "isPrescription": false,
       "promoBadge": "Mua 10 tặng 2 · Mua 18 tặng 4",
@@ -23867,6 +23867,7 @@
       "name": "Miếng dán say xe Kosa Patch",
       "categoryId": "cty-dapharco",
       "tags": [
+        "nhom-thiet-bi-vtyt",
         "nhom-thuoc-nhap-khau",
         "nhom-thuoc-khong-ke-don"
       ],

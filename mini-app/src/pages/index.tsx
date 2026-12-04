@@ -22,7 +22,12 @@ import {
   productTagsAtom,
   userProfileAtom,
 } from "@/state/store";
-import { CUSTOMER_TIERS, formatVnd, isPrescriptionProduct } from "@/utils/format";
+import {
+  CUSTOMER_TIERS,
+  formatVnd,
+  getProductRegulatoryMeta,
+  isPrescriptionProduct,
+} from "@/utils/format";
 import { BrandLogo } from "@/components/BrandLogo";
 import {
   CategoryIcon,
@@ -88,7 +93,11 @@ const HomePage: React.FC = () => {
   const dapharcoPromoProducts = useMemo(
     () =>
       products
-        .filter((p) => p.categoryId === "cty-dapharco" && !isPrescriptionProduct(p))
+        .filter(
+          (p) =>
+            p.categoryId === "cty-dapharco" &&
+            getProductRegulatoryMeta(p).canPurchaseOnline
+        )
         .slice(0, 10),
     [products]
   );
@@ -489,7 +498,7 @@ const HomePage: React.FC = () => {
                 Công ty BioCare · Nhập khẩu
               </h2>
               <p className="text-[12.5px] font-medium text-[#4B5678]">
-                Ưu đãi giá bậc thang: 1–5 · 6–20 · 21+ hộp
+                Thực phẩm bảo vệ sức khỏe (TPBVSK) · Ưu đãi giá 1–5 · 6–20 · 21+ hộp
               </p>
             </div>
             <button
@@ -547,7 +556,7 @@ const HomePage: React.FC = () => {
                 Dược phẩm Công ty An Thiên
               </h2>
               <p className="text-[12.5px] font-medium text-[#4B5678]">
-                Thuốc không kê đơn & Ống uống / Siro Nhi khoa GMP-WHO
+                Danh mục Thuốc GMP-WHO · Chỉ tra cứu &amp; nhấn Liên hệ Dược sĩ
               </p>
             </div>
             <button

@@ -110,27 +110,170 @@ const VTYT_KEYWORDS = [
   "xịt mũi",
 ];
 
+const DAPHARCO_OTC_MEDICINE_IDS = new Set([
+  "dp-013",
+  "dp-015",
+  "dp-016",
+  "dp-017",
+  "dp-115",
+  "dp-132",
+  "dp-133",
+  "dp-137",
+  "dp-139",
+  "dp-143",
+]);
+
+const DAPHARCO_TPBVSK_IDS = new Set([
+  "dp-001",
+  "dp-002",
+  "dp-003",
+  "dp-129",
+  "dp-130",
+]);
+
+export type ProductRegulatoryKind =
+  | "medicine_rx"
+  | "medicine_otc"
+  | "supplement"
+  | "medical_device"
+  | "cosmetic_care";
+
+export interface ProductRegulatoryMeta {
+  kind: ProductRegulatoryKind;
+  badgeLabel: string;
+  detailLabel: string;
+  badgeBg: string;
+  badgeText: string;
+  canPurchaseOnline: boolean;
+  legalNotice?: string;
+}
+
+export function getProductRegulatoryMeta(product: Product): ProductRegulatoryMeta {
+  const tags = Array.isArray(product.tags) ? product.tags : [];
+  const textBlob = `${product.name} ${product.shortSummary || ""} ${
+    product.disclaimer || ""
+  }`.toLowerCase();
+
+  const isTpbvsk =
+    product.categoryId === "cty-biocare" ||
+    DAPHARCO_TPBVSK_IDS.has(product.id) ||
+    tags.includes("nhom-tpbvsk-nhap-khau") ||
+    textBlob.includes("thực phẩm bảo vệ sức khỏe") ||
+    textBlob.includes("tpbvsk");
+
+  if (isTpbvsk) {
+    return {
+      kind: "supplement",
+      badgeLabel: "Thực phẩm BVSK",
+      detailLabel: "Thực phẩm bảo vệ sức khỏe (TPBVSK)",
+      badgeBg: "bg-[#DCFCE7]",
+      badgeText: "text-[#166534]",
+      canPurchaseOnline: true,
+      legalNotice:
+        "Thực phẩm này không phải là thuốc và không có tác dụng thay thế thuốc chữa bệnh.",
+    };
+  }
+
+  const isRx =
+    Boolean(product.isPrescription) || tags.includes("nhom-thuoc-ke-don");
+  if (isRx) {
+    return {
+      kind: "medicine_rx",
+      badgeLabel: "Thuốc kê đơn",
+      detailLabel: "Thuốc kê đơn (Dược phẩm điều trị)",
+      badgeBg: "bg-[#FFEDEA]",
+      badgeText: "text-[#B42318]",
+      canPurchaseOnline: false,
+      legalNotice:
+        "Sản phẩm thuộc nhóm Thuốc chữa bệnh: Ứng dụng không phát triển chức năng mua bán thuốc trực tuyến. Quý khách vui lòng nhấn nút Liên hệ để được Dược sĩ chuyên môn tư vấn.",
+    };
+  }
+
+  const isVtytKeyword = VTYT_KEYWORDS.some((kw) => textBlob.includes(kw));
+  const isCosmeticKeyword = COSMETIC_KEYWORDS.some((kw) => textBlob.includes(kw));
+
+  const isOtcMed =
+    product.categoryId === "cty-an-thien" ||
+    DAPHARCO_OTC_MEDICINE_IDS.has(product.id) ||
+    (tags.includes("nhom-thuoc-khong-ke-don") &&
+      !tags.includes("nhom-thiet-bi-vtyt") &&
+      !tags.includes("nhom-my-pham") &&
+      !isVtytKeyword &&
+      !isCosmeticKeyword &&
+      (textBlob.includes("hoạt chất:") ||
+        textBlob.includes("thuốc ") ||
+        textBlob.includes("điều trị")));
+
+  if (isOtcMed) {
+    return {
+      kind: "medicine_otc",
+      badgeLabel: "Thuốc / Dược phẩm",
+      detailLabel: "Thuốc không kê đơn (Dược phẩm)",
+      badgeBg: "bg-[#FEF3C7]",
+      badgeText: "text-[#92400E]",
+      canPurchaseOnline: false,
+      legalNotice:
+        "Sản phẩm thuộc nhóm Thuốc / Dược phẩm: Ứng dụng không phát triển chức năng mua bán thuốc trực tuyến. Quý khách vui lòng nhấn nút Liên hệ để được Dược sĩ tư vấn.",
+    };
+  }
+
+  if (tags.includes("nhom-thiet-bi-vtyt") || isVtytKeyword) {
+    return {
+      kind: "medical_device",
+      badgeLabel: "Thiết bị & VTYT",
+      detailLabel: "Thiết bị & Vật tư y tế",
+      badgeBg: "bg-[#EDF2FF]",
+      badgeText: "text-[#0201FD]",
+      canPurchaseOnline: true,
+    };
+  }
+
+  return {
+    kind: "cosmetic_care",
+    badgeLabel: "Mỹ phẩm & Chăm sóc",
+    detailLabel: "Mỹ phẩm & Chăm sóc sức khỏe",
+    badgeBg: "bg-[#EDF2FF]",
+    badgeText: "text-[#0201FD]",
+    canPurchaseOnline: true,
+  };
+}
+
+export function isMedicineProduct(product: Product): boolean {
+  return !getProductRegulatoryMeta(product).canPurchaseOnline;
+}
+
 export function matchesProductTag(product: Product, tagId: string): boolean {
   if (!tagId || tagId === "all") return true;
+  const reg = getProductRegulatoryMeta(product);
+
+  if (tagId === "nhom-thuoc-ke-don") {
+    return reg.kind === "medicine_rx";
+  }
+  if (tagId === "nhom-thuoc-khong-ke-don") {
+    return reg.kind === "medicine_otc";
+  }
+  if (tagId === "nhom-tpbvsk-nhap-khau") {
+    return reg.kind === "supplement";
+  }
+
   const tags = Array.isArray(product.tags) ? product.tags : [];
   if (tags.includes(tagId)) return true;
 
   if (tagId === "nhom-thiet-bi-vtyt") {
-    const blob = `${product.name} ${product.shortSummary || ""} ${(
-      product.benefits || []
-    ).join(" ")}`.toLowerCase();
-    return VTYT_KEYWORDS.some((kw) => blob.includes(kw));
+    return reg.kind === "medical_device";
   }
 
   if (tagId === "nhom-my-pham") {
     const blob = `${product.name} ${product.shortSummary || ""} ${(
       product.benefits || []
     ).join(" ")}`.toLowerCase();
-    return COSMETIC_KEYWORDS.some((kw) => blob.includes(kw));
+    return reg.kind === "cosmetic_care" || COSMETIC_KEYWORDS.some((kw) => blob.includes(kw));
   }
 
   if (tagId === "nhom-thuoc-nhap-khau") {
-    if (tags.includes("nhom-tpbvsk-nhap-khau")) return true;
+    if (tags.includes("nhom-tpbvsk-nhap-khau") && product.categoryId === "cty-biocare") {
+      return true;
+    }
     const origin = (product.origin || "").toLowerCase();
     return Boolean(
       origin &&

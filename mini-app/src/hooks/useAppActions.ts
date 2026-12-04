@@ -18,7 +18,7 @@ import {
   zaloLoginModalAtom,
 } from "@/state/store";
 import { Product } from "@/types";
-import { isPrescriptionProduct } from "@/utils/format";
+import { isPrescriptionProduct, getProductRegulatoryMeta } from "@/utils/format";
 import { loginWithZaloApi, syncMiniAppPhoneApi } from "@/services/api";
 import {
   authorize,
@@ -71,15 +71,16 @@ export function useAppActions() {
     qty = 1,
     silent = false
   ) => {
-    if (!product.inStock) {
-      showToast("Sản phẩm hiện tạm hết hàng, vui lòng liên hệ Dược sĩ!");
+    const regMeta = getProductRegulatoryMeta(product);
+    if (!regMeta.canPurchaseOnline) {
+      showToast("Sản phẩm thuộc nhóm Thuốc — Chuyển sang Liên hệ Dược sĩ NESPHAR");
+      void chatZaloOA(
+        `Chào Dược sĩ NESPHAR, tôi cần liên hệ tư vấn sản phẩm ${product.sku} - ${product.name}`
+      );
       return false;
     }
-    if (isPrescriptionProduct(product) && user.customerTier === "retail") {
-      showToast("Thuốc kê đơn (Rx) — Chuyển sang tư vấn Dược sĩ NESPHAR");
-      void chatZaloOA(
-        `Chào Dược sĩ NESPHAR, tôi cần tư vấn đơn thuốc sản phẩm ${product.sku} - ${product.name}`
-      );
+    if (!product.inStock) {
+      showToast("Sản phẩm hiện tạm hết hàng, vui lòng liên hệ Dược sĩ!");
       return false;
     }
     const targetUnitId = unitOptionId || product.unitOptions[0].id;

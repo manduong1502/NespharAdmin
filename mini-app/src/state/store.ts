@@ -23,7 +23,11 @@ import {
   PRODUCTS,
   VOUCHERS,
 } from "@/data/mockData";
-import { CUSTOMER_TIERS, getUnitPriceForTier } from "@/utils/format";
+import {
+  CUSTOMER_TIERS,
+  getProductRegulatoryMeta,
+  getUnitPriceForTier,
+} from "@/utils/format";
 
 function loadStorage<T>(key: string, fallback: T): T {
   if (typeof window === "undefined") return fallback;
@@ -165,18 +169,25 @@ export const backendSyncedAtom = atom<boolean>(false);
 
 const DEFAULT_CART: CartItem[] = [];
 
-const baseCartAtom = atom<CartItem[]>(loadStorage("nesphar_cart_live_v1", DEFAULT_CART));
+const baseCartAtom = atom<CartItem[]>(loadStorage("nesphar_cart_live_v2", DEFAULT_CART));
 export const cartAtom = atom(
   (get) => get(baseCartAtom),
   (_get, set, next: CartItem[]) => {
     set(baseCartAtom, next);
-    saveStorage("nesphar_cart_live_v1", next);
+    saveStorage("nesphar_cart_live_v2", next);
   }
 );
 
-export const cartTotalCountAtom = atom((get) =>
-  get(cartAtom).reduce((sum, item) => sum + item.quantity, 0)
-);
+export const cartTotalCountAtom = atom((get) => {
+  const products = get(productsAtom);
+  return get(cartAtom).reduce((sum, item) => {
+    const product = products.find((p) => p.id === item.productId);
+    if (!product || !getProductRegulatoryMeta(product).canPurchaseOnline) {
+      return sum;
+    }
+    return sum + item.quantity;
+  }, 0);
+});
 
 export const selectedVoucherCodeAtom = atom<string | null>(null);
 
@@ -192,7 +203,9 @@ export const cartSummaryAtom = atom((get) => {
   const detailedItems = cart
     .map((item) => {
       const product = products.find((p) => p.id === item.productId);
-      if (!product) return null;
+      if (!product || !getProductRegulatoryMeta(product).canPurchaseOnline) {
+        return null;
+      }
       const unitOpt =
         product.unitOptions.find((u) => u.id === item.unitOptionId) ||
         product.unitOptions[0];

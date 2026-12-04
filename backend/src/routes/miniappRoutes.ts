@@ -958,10 +958,17 @@ miniappRouter.post("/orders", miniappWriteLimiter, (req, res) => {
       }
 
       const prodTags = safeJsonParse<string[]>(String(prod.tags_json || "[]"), []);
-      const isRxProd = Boolean(prod.is_prescription) || prodTags.includes("nhom-thuoc-ke-don");
-      if (isRxProd && effectiveTier === "retail") {
+      const isMedicineProd =
+        Boolean(prod.is_prescription) ||
+        String(prod.category_id || "") === "cty-an-thien" ||
+        prodTags.includes("nhom-thuoc-ke-don") ||
+        (prodTags.includes("nhom-thuoc-khong-ke-don") &&
+          !prodTags.includes("nhom-tpbvsk-nhap-khau") &&
+          !prodTags.includes("nhom-thiet-bi-vtyt") &&
+          !prodTags.includes("nhom-my-pham"));
+      if (isMedicineProd) {
         throw new Error(
-          `"${prod.name}" là Thuốc kê đơn (Rx) — khách hàng cá nhân vui lòng bấm Tư vấn Dược sĩ để gửi đơn thuốc. Đặt sỉ trực tuyến chỉ áp dụng cho Nhà thuốc / Phòng khám có giấy phép GPP.`
+          `"${prod.name}" thuộc nhóm Thuốc / Dược phẩm không hỗ trợ mua bán trực tuyến trên Mini App. Quý khách vui lòng nhấn nút Liên hệ để được Dược sĩ tư vấn.`
         );
       }
 
