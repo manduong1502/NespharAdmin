@@ -129,7 +129,7 @@
     {
       "id": "bio-001",
       "sku": "BC001",
-      "name": "5-MTHF Pregnancy & Breastfeeding Care",
+      "name": "TPBVSK MS MOM PLUS",
       "categoryId": "cty-biocare",
       "tags": [
         "nhom-tpbvsk-nhap-khau"
@@ -157,40 +157,40 @@
         }
       ],
       "brand": "BioCare Import",
-      "manufacturer": "Nhà máy đạt chuẩn cGMP (Mỹ (USA))",
+      "manufacturer": "PHIL INTER PHARMA USA, INC (Hoa Kỳ)",
       "supplier": "Công ty BioCare",
       "origin": "Mỹ (USA)",
-      "registrationNo": "2401/2025/ĐKSP",
-      "baseUnit": "Lọ",
-      "specification": "Lọ 60viên",
+      "registrationNo": "7785/2019/ĐKSP",
+      "baseUnit": "Chai",
+      "specification": "Chai 30 viên",
       "costPrice": 363000,
       "retailPrice": 492000,
       "originalPrice": 590000,
-      "imageFile": "p-d526d0922ccb.jpg",
+      "imageFile": "p-bc001-msmomplus.jpg",
       "isNew": true,
       "isBestSeller": true,
       "isFlashPromo": true,
       "soldCount": 296,
-      "shortSummary": "Bổ sung acid folic, canxi, các vitamin và kháng chất. Dùng cho phụ nữ chuẩn bị mang thai, có thai và đang cho con bú.",
-      "ingredients": "Hoạt chất chuẩn hóa nhập khẩu (5-MTHF Pregnancy & Breastfeeding Care) theo hồ sơ công bố BioCare.",
+      "shortSummary": "Giúp bổ sung vitamin, acid folic, sắt, canxi, DHA và khoáng chất cần thiết cho phụ nữ mang thai và cho con bú.",
+      "ingredients": "Mỗi viên nang mềm chứa: Acid folic 600mcg, Sắt fumarat 30mg, Calci carbonat 40mg, Dầu cá tự nhiên 450mg (DHA 110mg, EPA 20mg), Vitamin A, D3, E, C, B1, B2, B6, B12, Biotin, Kẽm, Iod.",
       "benefits": [
-        "Bổ sung acid folic, canxi, các vitamin và kháng chất.",
-        "Dùng cho phụ nữ chuẩn bị mang thai, có thai và đang cho con bú."
+        "Giúp bổ sung vitamin, khoáng chất cần thiết cho phụ nữ mang thai và cho con bú",
+        "Hỗ trợ nâng cao sức khỏe cho mẹ bầu và sau sinh"
       ],
-      "dosage": "Sử dụng hàng ngày sau bữa ăn theo hướng dẫn trên nhãn phụ tiếng Việt hoặc tư vấn của Dược sĩ NESPHAR.",
-      "targetUsers": "Dùng cho phụ nữ chuẩn bị mang thai, có thai và đang cho con bú.",
+      "dosage": "Dùng 1 viên/ngày, cùng với bữa ăn hoặc theo chỉ dẫn của bác sĩ.",
+      "targetUsers": "Phụ nữ mang thai và phụ nữ cho con bú.",
       "storageNote": "Bảo quản nơi khô mát dưới 30°C, đậy kín nắp sau khi mở, tránh ánh nắng trực tiếp.",
       "disclaimer": "Thực phẩm này không phải là thuốc và không có tác dụng thay thế thuốc chữa bệnh.",
       "unitOptions": [
         {
           "id": "bc001-u1",
-          "unitName": "Lọ",
-          "specificationLabel": "Lọ 60viên",
+          "unitName": "Chai",
+          "specificationLabel": "Chai 30 viên",
           "multiplier": 1
         },
         {
           "id": "bc001-u6",
-          "unitName": "Combo 6 Lọ",
+          "unitName": "Combo 6 Chai",
           "specificationLabel": "Mức sỉ 6 lọ (454.000đ/lọ)",
           "multiplier": 6,
           "extraSavePercent": 8
@@ -210,7 +210,7 @@
     {
       "id": "bio-002",
       "sku": "BC002",
-      "name": "Drlife VITAMIN E",
+      "name": "TPBVSK Dr life Vitamin E",
       "categoryId": "cty-biocare",
       "tags": [
         "nhom-my-pham",
@@ -292,7 +292,7 @@
     {
       "id": "bio-003",
       "sku": "BC003",
-      "name": "Cysderm for stronger, healthier hair",
+      "name": "TPBVSK CYSDERM",
       "categoryId": "cty-biocare",
       "tags": [
         "nhom-my-pham",
@@ -373,7 +373,7 @@
     {
       "id": "bio-004",
       "sku": "BC004",
-      "name": "DailyCare VCare White Glutathione 1000mg+",
+      "name": "TPBVSK WHITE - RX GLUTATHIONE PLUS 1000MG",
       "categoryId": "cty-biocare",
       "tags": [
         "nhom-my-pham",
@@ -402,39 +402,39 @@
         }
       ],
       "brand": "BioCare Import",
-      "manufacturer": "Nhà máy đạt chuẩn cGMP (Ý (Italy))",
+      "manufacturer": "Gricar Chemical Srl (Ý - Italy)",
       "supplier": "Công ty BioCare",
       "origin": "Ý (Italy)",
-      "registrationNo": "2404/2025/ĐKSP",
-      "baseUnit": "Lọ",
-      "specification": "Lọ 60viên",
+      "registrationNo": "4181/2023/ĐKSP",
+      "baseUnit": "Hộp",
+      "specification": "Hộp 60 viên",
       "costPrice": 277000,
       "retailPrice": 375000,
       "originalPrice": 450000,
-      "imageFile": "p-6e3b8a9a983b.jpg",
+      "imageFile": "p-bc004-whiterx.jpg",
       "isNew": true,
       "isBestSeller": true,
       "isFlashPromo": true,
       "soldCount": 275,
-      "shortSummary": "Hỗ trợ chống Oxy hóa, giúp làm sáng da",
-      "ingredients": "Hoạt chất chuẩn hóa nhập khẩu (DailyCare VCare White Glutathione 1000mg+) theo hồ sơ công bố BioCare.",
+      "shortSummary": "Hỗ trợ chống oxy hóa, giúp làm sáng da.",
+      "ingredients": "Trong 2 viên nén chứa: Glutathione 30% 1000mg, Vitamin C (L-Ascorbic acid) 200mg, Collagen peptides thủy phân từ cá 50% 100mg, Bột vỏ thông 50mg, Bột cà chua 50mg.",
       "benefits": [
-        "Hỗ trợ chống Oxy hóa, giúp làm sáng da"
+        "Hỗ trợ chống oxy hóa, giúp làm sáng da"
       ],
-      "dosage": "Sử dụng hàng ngày sau bữa ăn theo hướng dẫn trên nhãn phụ tiếng Việt hoặc tư vấn của Dược sĩ NESPHAR.",
-      "targetUsers": "Người trưởng thành hoặc đối tượng có nhu cầu bổ sung vi chất.",
+      "dosage": "Uống 2 viên mỗi ngày cùng với nước.",
+      "targetUsers": "Người trưởng thành có nhu cầu chống oxy hóa và làm sáng da.",
       "storageNote": "Bảo quản nơi khô mát dưới 30°C, đậy kín nắp sau khi mở, tránh ánh nắng trực tiếp.",
       "disclaimer": "Thực phẩm này không phải là thuốc và không có tác dụng thay thế thuốc chữa bệnh.",
       "unitOptions": [
         {
           "id": "bc004-u1",
-          "unitName": "Lọ",
-          "specificationLabel": "Lọ 60viên",
+          "unitName": "Hộp",
+          "specificationLabel": "Hộp 60 viên",
           "multiplier": 1
         },
         {
           "id": "bc004-u6",
-          "unitName": "Combo 6 Lọ",
+          "unitName": "Combo 6 Hộp",
           "specificationLabel": "Mức sỉ 6 lọ (346.000đ/lọ)",
           "multiplier": 6,
           "extraSavePercent": 8
@@ -454,7 +454,7 @@
     {
       "id": "bio-005",
       "sku": "BC005",
-      "name": "Dr.life Multivitas Syrup (Siro ăn ngon, tăng đề kháng)",
+      "name": "TPBVSK Dr.life Multivitas Syrup",
       "categoryId": "cty-biocare",
       "tags": [
         "nhom-nhi-khoa",
@@ -535,7 +535,7 @@
     {
       "id": "bio-006",
       "sku": "BC006",
-      "name": "Daily Multi",
+      "name": "TPBVSK EFFEMED DAILY MULTI",
       "categoryId": "cty-biocare",
       "tags": [
         "nhom-tpbvsk-nhap-khau"
@@ -615,7 +615,7 @@
     {
       "id": "bio-007",
       "sku": "BC007",
-      "name": "LIVER CARE",
+      "name": "TPBVSK Dr.Life Liver Care",
       "categoryId": "cty-biocare",
       "tags": [
         "nhom-tpbvsk-nhap-khau"
@@ -695,7 +695,7 @@
     {
       "id": "bio-008",
       "sku": "BC008",
-      "name": "EXTRA BONE",
+      "name": "TPBVSK Labwell Extra Bone New Formula",
       "categoryId": "cty-biocare",
       "tags": [
         "nhom-tpbvsk-nhap-khau"
@@ -856,7 +856,7 @@
     {
       "id": "bio-010",
       "sku": "BC010",
-      "name": "EffeMED Bone Care",
+      "name": "TPBVSK EFFMED BONE CARE",
       "categoryId": "cty-biocare",
       "tags": [
         "nhom-tpbvsk-nhap-khau"
@@ -936,7 +936,7 @@
     {
       "id": "bio-011",
       "sku": "BC011",
-      "name": "Viên xương khớp FLEX JOINT",
+      "name": "TPBVSK Labwell Flex Joint New Formula",
       "categoryId": "cty-biocare",
       "tags": [
         "nhom-tpbvsk-nhap-khau"
@@ -1017,7 +1017,7 @@
     {
       "id": "bio-012",
       "sku": "BC012",
-      "name": "Bổ mắt EYE Care",
+      "name": "TPBVSK EYE CARE",
       "categoryId": "cty-biocare",
       "tags": [
         "nhom-tpbvsk-nhap-khau"
@@ -1097,7 +1097,7 @@
     {
       "id": "bio-013",
       "sku": "BC013",
-      "name": "ULTRA BRAIN",
+      "name": "TPBVSK DRLIFE ULTRA BRAIN",
       "categoryId": "cty-biocare",
       "tags": [
         "nhom-tpbvsk-nhap-khau"
@@ -1177,7 +1177,7 @@
     {
       "id": "bio-014",
       "sku": "BC014",
-      "name": "ULTRA OMEGA 3-6-9",
+      "name": "TPBVSK Dr.Life Ultra Omega 369",
       "categoryId": "cty-biocare",
       "tags": [
         "nhom-tpbvsk-nhap-khau"
@@ -1340,7 +1340,7 @@
     {
       "id": "bio-016",
       "sku": "BC016",
-      "name": "Young Care",
+      "name": "TPBVSK LAB WELL ANTI AGING",
       "categoryId": "cty-biocare",
       "tags": [
         "nhom-my-pham",
@@ -1369,39 +1369,40 @@
         }
       ],
       "brand": "BioCare Import",
-      "manufacturer": "Nhà máy đạt chuẩn cGMP (Mỹ (USA))",
+      "manufacturer": "Arnet Pharmaceutical Corp. (Mỹ - USA)",
       "supplier": "Công ty BioCare",
       "origin": "Mỹ (USA)",
-      "registrationNo": "2416/2025/ĐKSP",
-      "baseUnit": "Lọ",
-      "specification": "Lọ 60viên",
+      "registrationNo": "4887/2020/ĐKSP",
+      "baseUnit": "Hộp",
+      "specification": "Hộp 40 viên",
       "costPrice": 363000,
       "retailPrice": 492000,
       "originalPrice": 590000,
-      "imageFile": "p-9313000c3b07.jpg",
+      "imageFile": "p-bc016-antiaging.jpg",
       "isNew": false,
       "isBestSeller": true,
       "isFlashPromo": true,
       "soldCount": 191,
-      "shortSummary": "Bổ sung collagen, hỗ trợ tăng độ ẩm và đàn hồi cho da, giúp giảm nguy cơ lão hóa da.Tốt cho tóc, móng",
-      "ingredients": "Collagen thủy phân 1000mg, bột quả Acai 100mg",
+      "shortSummary": "Hỗ trợ tăng sự đàn hồi của da, làm chậm quá trình lão hóa da, giúp tóc và móng chắc khỏe.",
+      "ingredients": "Trong 2 viên nén chứa: Canxi 400mg, Chiết xuất Hà Thủ Ô (Fo-ti) 300mg, Collagen 300mg, Vitamin C 90mg, Nghệ Curcumin 30mg, Chiết xuất Isoflavon đậu nành, Biotin 55.6mcg, Kẽm, Selen, Vitamin D.",
       "benefits": [
-        "Bổ sung collagen, hỗ trợ tăng độ ẩm và đàn hồi cho da, giúp giảm nguy cơ lão hóa da.Tốt cho tóc, móng"
+        "Hỗ trợ tăng sự đàn hồi của da, cho da mịn màng",
+        "Hỗ trợ làm chậm quá trình lão hóa da, giúp tóc, móng tay chắc khỏe và giảm gãy rụng"
       ],
-      "dosage": "Sử dụng hàng ngày sau bữa ăn theo hướng dẫn trên nhãn phụ tiếng Việt hoặc tư vấn của Dược sĩ NESPHAR.",
-      "targetUsers": "Người trưởng thành hoặc đối tượng có nhu cầu bổ sung vi chất.",
+      "dosage": "Người lớn uống 2 viên nén hàng ngày tốt nhất với bữa ăn hoặc theo khuyến cáo của bác sĩ.",
+      "targetUsers": "Người trưởng thành, người muốn làm đẹp da, tóc, móng.",
       "storageNote": "Bảo quản nơi khô mát dưới 30°C, đậy kín nắp sau khi mở, tránh ánh nắng trực tiếp.",
       "disclaimer": "Thực phẩm này không phải là thuốc và không có tác dụng thay thế thuốc chữa bệnh.",
       "unitOptions": [
         {
           "id": "bc016-u1",
-          "unitName": "Lọ",
-          "specificationLabel": "Lọ 60viên",
+          "unitName": "Hộp",
+          "specificationLabel": "Hộp 40 viên",
           "multiplier": 1
         },
         {
           "id": "bc016-u6",
-          "unitName": "Combo 6 Lọ",
+          "unitName": "Combo 6 Hộp",
           "specificationLabel": "Mức sỉ 6 lọ (454.000đ/lọ)",
           "multiplier": 6,
           "extraSavePercent": 8
@@ -1421,7 +1422,7 @@
     {
       "id": "bio-017",
       "sku": "BC017",
-      "name": "Sinh lý nữ ESTRO HER",
+      "name": "TPBVSK LAB WELL ESTRO HER",
       "categoryId": "cty-biocare",
       "tags": [
         "nhom-tpbvsk-nhap-khau"
@@ -1502,7 +1503,7 @@
     {
       "id": "bio-018",
       "sku": "BC018",
-      "name": "Sinh lý nam VIA HIM",
+      "name": "TPBVSK LAB WELL VIA HIM",
       "categoryId": "cty-biocare",
       "tags": [
         "nhom-tpbvsk-nhap-khau"
@@ -1582,7 +1583,7 @@
     {
       "id": "bio-019",
       "sku": "BC019",
-      "name": "Dr.life Immune Booster Syrup (Siro tăng đề kháng)",
+      "name": "TPBVSK DRLIFE IMMUNE BOOSTER SYRUP",
       "categoryId": "cty-biocare",
       "tags": [
         "nhom-nhi-khoa",
@@ -1663,7 +1664,7 @@
     {
       "id": "bio-021",
       "sku": "BC021",
-      "name": "Drlife Multivitamin",
+      "name": "TPBVSK Drlife Multi Vitamin",
       "categoryId": "cty-biocare",
       "tags": [
         "nhom-tpbvsk-nhap-khau"
@@ -1743,7 +1744,7 @@
     {
       "id": "bio-022",
       "sku": "BC022",
-      "name": "LIVER WELL",
+      "name": "TPBVSK EFFEMED LIVER WELL",
       "categoryId": "cty-biocare",
       "tags": [
         "nhom-tpbvsk-nhap-khau"
@@ -1823,7 +1824,7 @@
     {
       "id": "bio-023",
       "sku": "BC023",
-      "name": "Drlife CORDYCEPS",
+      "name": "TPBVSK DR LIFE CORDYCEPS",
       "categoryId": "cty-biocare",
       "tags": [
         "nhom-tpbvsk-nhap-khau"
@@ -1903,7 +1904,7 @@
     {
       "id": "bio-024",
       "sku": "BC024",
-      "name": "Biocare NextG Plus",
+      "name": "TPBVSK Biocare NextG Plus",
       "categoryId": "cty-biocare",
       "tags": [
         "nhom-tpbvsk-nhap-khau"
@@ -1983,7 +1984,7 @@
     {
       "id": "bio-025",
       "sku": "BC025",
-      "name": "Biocare Bone Builder",
+      "name": "TPBVSK BIOCARE BONE BUILDER MK-7",
       "categoryId": "cty-biocare",
       "tags": [
         "nhom-tpbvsk-nhap-khau"
@@ -2063,7 +2064,7 @@
     {
       "id": "bio-026",
       "sku": "BC026",
-      "name": "Viên xương khớp BioCare BONLUTIN Plus",
+      "name": "TPBVSK BIOCARE BONLUTIN PLUS",
       "categoryId": "cty-biocare",
       "tags": [
         "nhom-tpbvsk-nhap-khau"
@@ -2143,7 +2144,7 @@
     {
       "id": "bio-027",
       "sku": "BC027",
-      "name": "Biocare Ultra Omega3",
+      "name": "TPBVSK BIOCARE ULTRA OMEGA 3",
       "categoryId": "cty-biocare",
       "tags": [
         "nhom-tpbvsk-nhap-khau"
@@ -2223,7 +2224,7 @@
     {
       "id": "bio-028",
       "sku": "BC028",
-      "name": "BRAIN AID",
+      "name": "TPBVSK LAB WELL BRAIN AID",
       "categoryId": "cty-biocare",
       "tags": [
         "nhom-tpbvsk-nhap-khau"
@@ -2384,7 +2385,7 @@
     {
       "id": "bio-030",
       "sku": "BC030",
-      "name": "Dr.life Pure Vitamin Cplus",
+      "name": "TPBVSK Bio Life Natural VitC plus",
       "categoryId": "cty-biocare",
       "tags": [
         "nhom-tpbvsk-nhap-khau"
@@ -2412,34 +2413,35 @@
         }
       ],
       "brand": "BioCare Import",
-      "manufacturer": "Nhà máy đạt chuẩn cGMP (Mỹ (USA))",
+      "manufacturer": "Arnet Pharmaceutical Corp. (Mỹ - USA)",
       "supplier": "Công ty BioCare",
       "origin": "Mỹ (USA)",
-      "registrationNo": "2430/2025/ĐKSP",
+      "registrationNo": "9004/2020/ĐKSP",
       "baseUnit": "Lọ",
-      "specification": "Lọ 60viên",
+      "specification": "Lọ 60 viên",
       "costPrice": 243000,
       "retailPrice": 329000,
       "originalPrice": 395000,
-      "imageFile": "p-87c099749bf6.jpg",
+      "imageFile": "p-bc030-biolifevitc.jpg",
       "isNew": false,
       "isBestSeller": false,
       "isFlashPromo": true,
       "soldCount": 93,
-      "shortSummary": "Chống oxy hóa, tăng đề kháng",
-      "ingredients": "Hoạt chất chuẩn hóa nhập khẩu (Dr.life Pure Vitamin Cplus) theo hồ sơ công bố BioCare.",
+      "shortSummary": "Chống oxy hóa, hỗ trợ tăng cường sức đề kháng, giúp tăng cường sức khỏe cho da, giúp sáng da.",
+      "ingredients": "Trong 1 viên nén chứa: Vitamin C (từ axit ascorbic) 1000mg, Phức hợp Bioflavonoid cam quýt 25mg, Quả tầm xuân (Rosa canina) 20mg.",
       "benefits": [
-        "Chống oxy hóa, tăng đề kháng"
+        "Chống oxy hóa, hỗ trợ tăng cường sức đề kháng",
+        "Giúp tăng cường sức khỏe cho da, giúp sáng da"
       ],
-      "dosage": "Sử dụng hàng ngày sau bữa ăn theo hướng dẫn trên nhãn phụ tiếng Việt hoặc tư vấn của Dược sĩ NESPHAR.",
-      "targetUsers": "Người trưởng thành hoặc đối tượng có nhu cầu bổ sung vi chất.",
+      "dosage": "Người lớn uống 1 viên nén hàng ngày với bữa ăn hoặc theo khuyến cáo của bác sĩ.",
+      "targetUsers": "Người trưởng thành cần bổ sung Vitamin C, người muốn làm đẹp da.",
       "storageNote": "Bảo quản nơi khô mát dưới 30°C, đậy kín nắp sau khi mở, tránh ánh nắng trực tiếp.",
       "disclaimer": "Thực phẩm này không phải là thuốc và không có tác dụng thay thế thuốc chữa bệnh.",
       "unitOptions": [
         {
           "id": "bc030-u1",
           "unitName": "Lọ",
-          "specificationLabel": "Lọ 60viên",
+          "specificationLabel": "Lọ 60 viên",
           "multiplier": 1
         },
         {
@@ -2464,7 +2466,7 @@
     {
       "id": "bio-031",
       "sku": "BC031",
-      "name": "Blood Sugar Support",
+      "name": "TPBVSK DR LIFE BLOOD SUGAR SUPPORT",
       "categoryId": "cty-biocare",
       "tags": [
         "nhom-tpbvsk-nhap-khau"
@@ -2625,7 +2627,7 @@
     {
       "id": "bio-033",
       "sku": "BC033",
-      "name": "Healthy Life Prostate",
+      "name": "TPBVSK PROSTATE",
       "categoryId": "cty-biocare",
       "tags": [
         "nhom-tpbvsk-nhap-khau"

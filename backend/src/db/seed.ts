@@ -738,6 +738,94 @@ export function seedInitialData(): void {
         throw err;
       }
     }
+
+    // One-time BioCare official name, image & ĐKSP sync (v25): sync all 28 verified BioCare TPBVSK items to exact certificate titles & matching packshots
+    const alreadyDkspV25 = db
+      .prepare(`SELECT COUNT(*) AS cnt FROM system_settings WHERE key = 'zalo_regulated_v25'`)
+      .get() as { cnt: number };
+
+    if (alreadyDkspV25.cnt === 0) {
+      db.exec("BEGIN;");
+      try {
+        const verifiedIdsV25 = new Set([
+          "bio-001",
+          "bio-002",
+          "bio-003",
+          "bio-004",
+          "bio-005",
+          "bio-006",
+          "bio-007",
+          "bio-008",
+          "bio-010",
+          "bio-011",
+          "bio-012",
+          "bio-013",
+          "bio-014",
+          "bio-016",
+          "bio-017",
+          "bio-018",
+          "bio-019",
+          "bio-021",
+          "bio-022",
+          "bio-023",
+          "bio-024",
+          "bio-025",
+          "bio-026",
+          "bio-027",
+          "bio-028",
+          "bio-030",
+          "bio-031",
+          "bio-033",
+        ]);
+        const updateProdV25 = db.prepare(`
+          UPDATE products
+          SET name = ?,
+              registration_no = ?,
+              base_unit = ?,
+              specification = ?,
+              manufacturer = ?,
+              image_url = ?,
+              gallery_json = ?,
+              unit_options_json = ?,
+              short_summary = ?,
+              ingredients = ?,
+              benefits_json = ?,
+              dosage = ?,
+              target_users = ?
+          WHERE id = ?
+        `);
+        for (const p of dataset.products) {
+          if (verifiedIdsV25.has(p.id)) {
+            const imgUrl = p.imageFile
+              ? `/uploads/media/catalog/${p.imageFile}`
+              : resolveFallbackImageForCategory(p.categoryId);
+            updateProdV25.run(
+              p.name,
+              p.registrationNo,
+              p.baseUnit,
+              p.specification,
+              p.manufacturer,
+              imgUrl,
+              JSON.stringify([imgUrl]),
+              JSON.stringify(p.unitOptions),
+              p.shortSummary,
+              p.ingredients,
+              JSON.stringify(p.benefits || []),
+              p.dosage,
+              p.targetUsers,
+              p.id
+            );
+          }
+        }
+        db.prepare(
+          `INSERT INTO system_settings (key, value_json) VALUES ('zalo_regulated_v25', '"done"')`
+        ).run();
+        db.exec("COMMIT;");
+      } catch (err) {
+        db.exec("ROLLBACK;");
+        throw err;
+      }
+    }
     return;
   }
 
@@ -763,6 +851,7 @@ export function seedInitialData(): void {
       ["zalo_regulated_v22", "done"],
       ["zalo_regulated_v23", "done"],
       ["zalo_regulated_v24", "done"],
+      ["zalo_regulated_v25", "done"],
     ];
     const insertSetting = db.prepare(
       `INSERT INTO system_settings (key, value_json) VALUES (?, ?)`
