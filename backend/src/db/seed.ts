@@ -384,7 +384,7 @@ function populateCatalogOnly(dataset: RealCatalogDataset, createdNow: string): v
     "BIOCARE NHẬP KHẨU MỸ · Ý",
     "TPBVSK Nhập khẩu — Giá sỉ bậc thang",
     JSON.stringify([
-      "33 mã BioCare nhập khẩu Mỹ, Ý, Thổ Nhĩ Kỳ",
+      "32 mã BioCare nhập khẩu Mỹ, Ý phân phối chính hãng",
       "Giá sỉ tự động: 1–5 · 6–20 · 21+ hộp",
       "Đầy đủ công bố BYT & tư vấn Dược sĩ",
     ]),
@@ -397,7 +397,7 @@ function populateCatalogOnly(dataset: RealCatalogDataset, createdNow: string): v
     "CTKM DAPHARCO THÁNG 10",
     "Ưu đãi Mua X Tặng Y cho Nhà thuốc & Gia đình",
     JSON.stringify([
-      "143 mã Vật tư y tế, Sát khuẩn, Tinh dầu & TPBVSK Dapharco",
+      "135 mã Vật tư y tế, Sát khuẩn, Tinh dầu & TPBVSK Dapharco",
       "Khuyến mãi Mua 6 tặng 2, Mua 10 tặng 4 áp dụng toàn tỉnh",
       "Kiểm soát chặt chẽ Số lô & Hạn dùng chuẩn GSP/FEFO",
     ]),
@@ -688,6 +688,56 @@ export function seedInitialData(): void {
         throw err;
       }
     }
+
+    // One-time BioCare official Số ĐKSP sync Round 2 (v24): sync all 24 verified BioCare TPBVSK registration_no from CBSP BioCare - Mini App
+    const alreadyDkspV24 = db
+      .prepare(`SELECT COUNT(*) AS cnt FROM system_settings WHERE key = 'zalo_regulated_v24'`)
+      .get() as { cnt: number };
+
+    if (alreadyDkspV24.cnt === 0) {
+      db.exec("BEGIN;");
+      try {
+        const verifiedIdsV24 = new Set([
+          "bio-002",
+          "bio-003",
+          "bio-005",
+          "bio-006",
+          "bio-007",
+          "bio-008",
+          "bio-010",
+          "bio-011",
+          "bio-012",
+          "bio-013",
+          "bio-014",
+          "bio-017",
+          "bio-018",
+          "bio-019",
+          "bio-021",
+          "bio-022",
+          "bio-023",
+          "bio-024",
+          "bio-025",
+          "bio-026",
+          "bio-027",
+          "bio-028",
+          "bio-031",
+          "bio-033",
+        ]);
+        const updateDkspV24 = db.prepare(`UPDATE products SET registration_no = ? WHERE id = ?`);
+        for (const p of dataset.products) {
+          if (verifiedIdsV24.has(p.id)) {
+            updateDkspV24.run(p.registrationNo, p.id);
+          }
+        }
+        db.prepare(
+          `INSERT INTO system_settings (key, value_json) VALUES ('zalo_regulated_v24', '"done"')`
+        ).run();
+        db.exec("COMMIT;");
+      } catch (err) {
+        db.exec("ROLLBACK;");
+        throw err;
+      }
+    }
     return;
   }
 
@@ -712,6 +762,7 @@ export function seedInitialData(): void {
       ["zalo_regulated_v21", "done"],
       ["zalo_regulated_v22", "done"],
       ["zalo_regulated_v23", "done"],
+      ["zalo_regulated_v24", "done"],
     ];
     const insertSetting = db.prepare(
       `INSERT INTO system_settings (key, value_json) VALUES (?, ?)`
