@@ -600,6 +600,48 @@ export function seedInitialData(): void {
         throw err;
       }
     }
+
+    // One-time BioCare official Số ĐKSP sync (v22): sync verified Ministry of Health registration_no for 16 BioCare TPBVSK products
+    const alreadyDkspV22 = db
+      .prepare(`SELECT COUNT(*) AS cnt FROM system_settings WHERE key = 'zalo_regulated_v22'`)
+      .get() as { cnt: number };
+
+    if (alreadyDkspV22.cnt === 0) {
+      db.exec("BEGIN;");
+      try {
+        const verifiedIds = new Set([
+          "bio-002",
+          "bio-003",
+          "bio-005",
+          "bio-010",
+          "bio-011",
+          "bio-013",
+          "bio-014",
+          "bio-018",
+          "bio-019",
+          "bio-021",
+          "bio-023",
+          "bio-024",
+          "bio-026",
+          "bio-027",
+          "bio-028",
+          "bio-033",
+        ]);
+        const updateDksp = db.prepare(`UPDATE products SET registration_no = ? WHERE id = ?`);
+        for (const p of dataset.products) {
+          if (verifiedIds.has(p.id)) {
+            updateDksp.run(p.registrationNo, p.id);
+          }
+        }
+        db.prepare(
+          `INSERT INTO system_settings (key, value_json) VALUES ('zalo_regulated_v22', '"done"')`
+        ).run();
+        db.exec("COMMIT;");
+      } catch (err) {
+        db.exec("ROLLBACK;");
+        throw err;
+      }
+    }
     return;
   }
 
