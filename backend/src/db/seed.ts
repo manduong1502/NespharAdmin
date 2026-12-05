@@ -826,6 +826,68 @@ export function seedInitialData(): void {
         throw err;
       }
     }
+
+    // One-time complete 37/37 TPBVSK official name, origin, manufacturer & ĐKSP sync (v26): final 4 BioCare + 5 Dapharco + full 37-item alignment
+    const alreadyDkspV26 = db
+      .prepare(`SELECT COUNT(*) AS cnt FROM system_settings WHERE key = 'zalo_regulated_v26'`)
+      .get() as { cnt: number };
+
+    if (alreadyDkspV26.cnt === 0) {
+      db.exec("BEGIN;");
+      try {
+        const updateProdV26 = db.prepare(`
+          UPDATE products
+          SET name = ?,
+              registration_no = ?,
+              origin = ?,
+              base_unit = ?,
+              specification = ?,
+              manufacturer = ?,
+              image_url = ?,
+              gallery_json = ?,
+              unit_options_json = ?,
+              tags_json = ?,
+              short_summary = ?,
+              ingredients = ?,
+              benefits_json = ?,
+              dosage = ?,
+              target_users = ?
+          WHERE id = ?
+        `);
+        for (const p of dataset.products) {
+          if ((p.tags || []).includes("nhom-tpbvsk-nhap-khau")) {
+            const imgUrl = p.imageFile
+              ? `/uploads/media/catalog/${p.imageFile}`
+              : resolveFallbackImageForCategory(p.categoryId);
+            updateProdV26.run(
+              p.name,
+              p.registrationNo,
+              p.origin,
+              p.baseUnit,
+              p.specification,
+              p.manufacturer,
+              imgUrl,
+              JSON.stringify([imgUrl]),
+              JSON.stringify(p.unitOptions),
+              JSON.stringify(p.tags || []),
+              p.shortSummary,
+              p.ingredients,
+              JSON.stringify(p.benefits || []),
+              p.dosage,
+              p.targetUsers,
+              p.id
+            );
+          }
+        }
+        db.prepare(
+          `INSERT INTO system_settings (key, value_json) VALUES ('zalo_regulated_v26', '"done"')`
+        ).run();
+        db.exec("COMMIT;");
+      } catch (err) {
+        db.exec("ROLLBACK;");
+        throw err;
+      }
+    }
     return;
   }
 
@@ -852,6 +914,7 @@ export function seedInitialData(): void {
       ["zalo_regulated_v23", "done"],
       ["zalo_regulated_v24", "done"],
       ["zalo_regulated_v25", "done"],
+      ["zalo_regulated_v26", "done"],
     ];
     const insertSetting = db.prepare(
       `INSERT INTO system_settings (key, value_json) VALUES (?, ?)`

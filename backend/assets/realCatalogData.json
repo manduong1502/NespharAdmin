@@ -776,7 +776,7 @@
     {
       "id": "bio-009",
       "sku": "BC009",
-      "name": "Drlife Bone Builder",
+      "name": "TPBVSK Dr Life Bone Builder",
       "categoryId": "cty-biocare",
       "tags": [
         "nhom-tpbvsk-nhap-khau"
@@ -804,10 +804,10 @@
         }
       ],
       "brand": "BioCare Import",
-      "manufacturer": "Nhà máy đạt chuẩn cGMP (Mỹ (USA))",
+      "manufacturer": "Arnet Pharmaceutical Corp. (Mỹ - USA)",
       "supplier": "Công ty BioCare",
       "origin": "Mỹ (USA)",
-      "registrationNo": "2409/2025/ĐKSP",
+      "registrationNo": "2129/2018/ĐKSP",
       "baseUnit": "Lọ",
       "specification": "Lọ 60viên",
       "costPrice": 221000,
@@ -1258,11 +1258,10 @@
     {
       "id": "bio-015",
       "sku": "BC015",
-      "name": "BioCare VITAMIN E",
+      "name": "TPBVSK BIOCARE VITAMIN E 400 IU",
       "categoryId": "cty-biocare",
       "tags": [
         "nhom-my-pham",
-        "nhom-nhi-khoa",
         "nhom-tpbvsk-nhap-khau"
       ],
       "isPrescription": false,
@@ -1288,10 +1287,10 @@
         }
       ],
       "brand": "BioCare Import",
-      "manufacturer": "Nhà máy đạt chuẩn cGMP (Mỹ (USA))",
+      "manufacturer": "Arnet Pharmaceutical Corp. (Mỹ - USA)",
       "supplier": "Công ty BioCare",
       "origin": "Mỹ (USA)",
-      "registrationNo": "2415/2025/ĐKSP",
+      "registrationNo": "7547/2024/ĐKSP",
       "baseUnit": "Lọ",
       "specification": "Lọ 60viên",
       "costPrice": 197000,
@@ -1303,7 +1302,7 @@
       "isFlashPromo": true,
       "soldCount": 198,
       "shortSummary": "Bổ sung Vitamin E tự nhiên cho cơ thể, chống Oxy hóa, hạn chế lão hóa, giúp làm đẹp da.",
-      "ingredients": "Hoạt chất chuẩn hóa nhập khẩu (BioCare VITAMIN E) theo hồ sơ công bố BioCare.",
+      "ingredients": "Mỗi viên nang mềm chứa: Vitamin E (dl-Alpha Tocopheryl Acetate) 400 IU.",
       "benefits": [
         "Bổ sung Vitamin E tự nhiên cho cơ thể, chống Oxy hóa, hạn chế lão hóa, giúp làm đẹp da."
       ],
@@ -2305,7 +2304,7 @@
     {
       "id": "bio-029",
       "sku": "BC029",
-      "name": "Sleep Aid Advanced Formyla",
+      "name": "TPBVSK HEALTHY LIFE SLEEP AID",
       "categoryId": "cty-biocare",
       "tags": [
         "nhom-tpbvsk-nhap-khau"
@@ -2333,10 +2332,10 @@
         }
       ],
       "brand": "BioCare Import",
-      "manufacturer": "Nhà máy đạt chuẩn cGMP (Mỹ (USA))",
+      "manufacturer": "AMF PHARMA LLC (Mỹ - USA)",
       "supplier": "Công ty BioCare",
       "origin": "Mỹ (USA)",
-      "registrationNo": "2429/2025/ĐKSP",
+      "registrationNo": "9656/2021/ĐKSP",
       "baseUnit": "Lọ",
       "specification": "Lọ 60viên",
       "costPrice": 262000,
@@ -2348,7 +2347,7 @@
       "isFlashPromo": true,
       "soldCount": 100,
       "shortSummary": "Giúp ngủ ngon, hỗ trợ cải thiện tình trạng căng thẳng, mệt mỏi do mất ngủ.",
-      "ingredients": "Hoạt chất chuẩn hóa nhập khẩu (Sleep Aid Advanced Formyla) theo hồ sơ công bố BioCare.",
+      "ingredients": "Melatonin, L-Theanine, Chiết xuất Rễ Nữ lang (Valerian Root), Hoa Lạc tiên, Hoa Bia (Hops), Cúc La Mã (Chamomile).",
       "benefits": [
         "Giúp ngủ ngon, hỗ trợ cải thiện tình trạng căng thẳng, mệt mỏi do mất ngủ."
       ],
@@ -2547,7 +2546,7 @@
     {
       "id": "bio-032",
       "sku": "BC032",
-      "name": "CELERY Guot Relief",
+      "name": "TPBVSK Healthy life - Celery",
       "categoryId": "cty-biocare",
       "tags": [
         "nhom-tpbvsk-nhap-khau"
@@ -2575,10 +2574,10 @@
         }
       ],
       "brand": "BioCare Import",
-      "manufacturer": "Nhà máy đạt chuẩn cGMP (Mỹ (USA))",
+      "manufacturer": "AMF PHARMA LLC (Mỹ - USA)",
       "supplier": "Công ty BioCare",
       "origin": "Mỹ (USA)",
-      "registrationNo": "2432/2025/ĐKSP",
+      "registrationNo": "11296/2019/ĐKSP",
       "baseUnit": "Lọ",
       "specification": "Lọ 60viên",
       "costPrice": 287000,
@@ -2590,7 +2589,7 @@
       "isFlashPromo": true,
       "soldCount": 79,
       "shortSummary": "Hỗ trợ cải thiện chỉ số Acid Uric, hỗ trợ giảm đau nhức xương khớp do gout.",
-      "ingredients": "Hoạt chất chuẩn hóa nhập khẩu (CELERY Guot Relief) theo hồ sơ công bố BioCare.",
+      "ingredients": "Chiết xuất hạt Cần tây chuẩn hóa (Celery Seed Extract - Apium graveolens).",
       "benefits": [
         "Hỗ trợ cải thiện chỉ số Acid Uric, hỗ trợ giảm đau nhức xương khớp do gout."
       ],
@@ -15083,7 +15082,7 @@
     {
       "id": "dp-001",
       "sku": "DP001",
-      "name": "Omega 3 Fish Oil 1000mg ( Dầu cá)",
+      "name": "TPBVSK Omega 3 Fish Oil 1000mg",
       "categoryId": "cty-dapharco",
       "tags": [
         "nhom-nhi-khoa",
@@ -15118,10 +15117,10 @@
         }
       ],
       "brand": "DAPHARCO",
-      "manufacturer": "Công ty CP Dược - Thiết bị Y tế Đà Nẵng (Dapharco)",
+      "manufacturer": "Good Health Products Ltd. (New Zealand)",
       "supplier": "Công ty Dapharco",
-      "origin": "Úc / Mỹ (Nhập khẩu)",
-      "registrationNo": "DPC-202601/BYT",
+      "origin": "New Zealand",
+      "registrationNo": "3179/2019/ĐKSP",
       "baseUnit": "Hộp",
       "specification": "Hộp 150 viên (Thùng 36 hộp)",
       "costPrice": 346000,
@@ -15137,8 +15136,8 @@
       "benefits": [
         "Bổ sung EPA và DHA giúp phát triển não bộ , tốt cho mắt và tim mạch."
       ],
-      "dosage": "Sử dụng theo hướng dẫn in trên bao bì hoặc tư vấn trực tiếp của Dược sĩ NESPHAR.",
-      "targetUsers": "Nhà thuốc, Quầy thuốc và người tiêu dùng gia đình theo chỉ dẫn trên nhãn.",
+      "dosage": "Người lớn: Uống 1-3 viên/ngày cùng bữa ăn. Trẻ em từ 2 tuổi trở lên: Uống 1-2 viên/ngày cùng bữa ăn hoặc theo tư vấn của chuyên gia y tế.",
+      "targetUsers": "Trẻ em từ 2 tuổi trở lên và người lớn cần bổ sung EPA, DHA tốt cho não bộ, mắt và tim mạch.",
       "storageNote": "Bảo quản nơi khô thoáng, tránh nhiệt độ cao và ánh nắng trực tiếp.",
       "disclaimer": "Thực phẩm này không phải là thuốc và không có tác dụng thay thế thuốc chữa bệnh.",
       "unitOptions": [
@@ -15170,7 +15169,7 @@
     {
       "id": "dp-002",
       "sku": "DP002",
-      "name": "Celery 12,000 Viên Gout",
+      "name": "TPBVSK Celery 12000",
       "categoryId": "cty-dapharco",
       "tags": [
         "nhom-tpbvsk-nhap-khau"
@@ -15204,10 +15203,10 @@
         }
       ],
       "brand": "DAPHARCO",
-      "manufacturer": "Công ty CP Dược - Thiết bị Y tế Đà Nẵng (Dapharco)",
+      "manufacturer": "Good Health Products Limited (New Zealand)",
       "supplier": "Công ty Dapharco",
-      "origin": "Úc / Mỹ (Nhập khẩu)",
-      "registrationNo": "DPC-202602/BYT",
+      "origin": "New Zealand",
+      "registrationNo": "3050/2022/ĐKSP",
       "baseUnit": "Hộp",
       "specification": "Hộp 60 viên (Thùng 108 hộp)",
       "costPrice": 467500,
@@ -15224,8 +15223,8 @@
         "Hỗ trợ giảm Acid Uric, giúp giảm ảnh hưởng đến khớp do lắng đọng Acid Uric.",
         "Dùng cho người bị Gout, người có Acid Uric trong máu tăng cao."
       ],
-      "dosage": "Sử dụng theo hướng dẫn in trên bao bì hoặc tư vấn trực tiếp của Dược sĩ NESPHAR.",
-      "targetUsers": "Nhà thuốc, Quầy thuốc và người tiêu dùng gia đình theo chỉ dẫn trên nhãn.",
+      "dosage": "Người lớn: Dùng 1 viên/ngày cùng bữa ăn hoặc theo ý kiến tư vấn của chuyên gia y tế.",
+      "targetUsers": "Người bị gout, người có chỉ số acid uric máu tăng cao.",
       "storageNote": "Bảo quản nơi khô thoáng, tránh nhiệt độ cao và ánh nắng trực tiếp.",
       "disclaimer": "Thực phẩm này không phải là thuốc và không có tác dụng thay thế thuốc chữa bệnh.",
       "unitOptions": [
@@ -15257,7 +15256,7 @@
     {
       "id": "dp-003",
       "sku": "DP003",
-      "name": "OYSTER PRIME",
+      "name": "TPBVSK Oyster Prime",
       "categoryId": "cty-dapharco",
       "tags": [
         "nhom-tpbvsk-nhap-khau"
@@ -15291,10 +15290,10 @@
         }
       ],
       "brand": "DAPHARCO",
-      "manufacturer": "Công ty CP Dược - Thiết bị Y tế Đà Nẵng (Dapharco)",
+      "manufacturer": "Alpha Laboratories (NZ) Limited (New Zealand)",
       "supplier": "Công ty Dapharco",
-      "origin": "Úc / Mỹ (Nhập khẩu)",
-      "registrationNo": "DPC-202603/BYT",
+      "origin": "New Zealand",
+      "registrationNo": "196/2025/ĐKSP",
       "baseUnit": "Hộp",
       "specification": "Hộp 90 viên nang cứng (Thùng 108 hộp)",
       "costPrice": 448500,
@@ -15311,8 +15310,8 @@
         "Hỗ trợ tăng cường sức khỏe và hỗ trợ tăng cường sức đề kháng.",
         "Đối tượng sử dụng : Nam giới trưởng thành trong độ tuổi sinh sản."
       ],
-      "dosage": "Sử dụng theo hướng dẫn in trên bao bì hoặc tư vấn trực tiếp của Dược sĩ NESPHAR.",
-      "targetUsers": "Nhà thuốc, Quầy thuốc và người tiêu dùng gia đình theo chỉ dẫn trên nhãn.",
+      "dosage": "Người lớn: Uống 2 viên/lần x 1-2 lần/ngày hoặc theo hướng dẫn của chuyên gia y tế.",
+      "targetUsers": "Nam giới trưởng thành cần hỗ trợ tăng cường sức khỏe và sức đề kháng.",
       "storageNote": "Bảo quản nơi khô thoáng, tránh nhiệt độ cao và ánh nắng trực tiếp.",
       "disclaimer": "Thực phẩm này không phải là thuốc và không có tác dụng thay thế thuốc chữa bệnh.",
       "unitOptions": [
@@ -22547,7 +22546,7 @@
     {
       "id": "dp-129",
       "sku": "HB53405",
-      "name": "TPBVSK Ống uống Actiso ĐDV",
+      "name": "TPBVSK ỐNG UỐNG ACTISÔ ĐDV",
       "categoryId": "cty-dapharco",
       "tags": [
         "nhom-tpbvsk-nhap-khau"
@@ -22556,10 +22555,10 @@
       "promoBadge": "Mua 10 tặng 2",
       "volumeTiers": [],
       "brand": "DAPHARCO",
-      "manufacturer": "Công ty CP Dược - Thiết bị Y tế Đà Nẵng (Dapharco)",
+      "manufacturer": "Công ty Cổ phần Dược phẩm Việt (Đông Dược Việt)",
       "supplier": "Công ty Dapharco",
       "origin": "Việt Nam",
-      "registrationNo": "DPC-202729/BYT",
+      "registrationNo": "11733/2019/ĐKSP",
       "baseUnit": "Hộp",
       "specification": "H/10 gói",
       "costPrice": 78500,
@@ -22570,13 +22569,14 @@
       "isBestSeller": false,
       "isFlashPromo": true,
       "soldCount": 76,
-      "shortSummary": "Sản phẩm phân phối chính hãng từ Dapharco (5. NHÓM TỰ DOANH).",
+      "shortSummary": "Hỗ trợ thanh nhiệt, mát gan, lợi mật, hỗ trợ tăng cường chức năng gan.",
       "ingredients": "Actisô 1,2g/gói 15ml",
       "benefits": [
-        "Thuộc nhóm hàng 5. NHÓM TỰ DOANH phân phối chính hãng bởi NESPHAR."
+        "Hỗ trợ thanh nhiệt, mát gan, lợi mật",
+        "Hỗ trợ tăng cường chức năng gan"
       ],
       "dosage": "Sử dụng theo hướng dẫn in trên bao bì hoặc tư vấn trực tiếp của Dược sĩ NESPHAR.",
-      "targetUsers": "Nhà thuốc, Quầy thuốc và người tiêu dùng gia đình theo chỉ dẫn trên nhãn.",
+      "targetUsers": "Người trưởng thành và trẻ em có biểu hiện nóng trong, suy giảm chức năng gan.",
       "storageNote": "Bảo quản nơi khô thoáng, tránh nhiệt độ cao và ánh nắng trực tiếp.",
       "disclaimer": "Thực phẩm này không phải là thuốc và không có tác dụng thay thế thuốc chữa bệnh.",
       "unitOptions": [
@@ -22601,7 +22601,7 @@
     {
       "id": "dp-130",
       "sku": "HB53499",
-      "name": "Ống uống Actisô Premium-BMT",
+      "name": "TPBVSK ỐNG UỐNG ACTISO BMTPREMIUM",
       "categoryId": "cty-dapharco",
       "tags": [
         "nhom-tpbvsk-nhap-khau"
@@ -22610,10 +22610,10 @@
       "promoBadge": "Mua 10 tặng 2",
       "volumeTiers": [],
       "brand": "DAPHARCO",
-      "manufacturer": "Công ty CP Dược - Thiết bị Y tế Đà Nẵng (Dapharco)",
+      "manufacturer": "Công ty Cổ phần Dược phẩm Việt (Đông Dược Việt)",
       "supplier": "Công ty Dapharco",
       "origin": "Việt Nam",
-      "registrationNo": "DPC-202730/BYT",
+      "registrationNo": "438/2024/ĐKSP",
       "baseUnit": "Hộp",
       "specification": "H/10 ống",
       "costPrice": 76500,
@@ -22624,13 +22624,14 @@
       "isBestSeller": false,
       "isFlashPromo": true,
       "soldCount": 75,
-      "shortSummary": "Sản phẩm phân phối chính hãng từ Dapharco (5. NHÓM TỰ DOANH).",
+      "shortSummary": "Hỗ trợ thanh nhiệt, mát gan, giải độc gan, hỗ trợ tăng cường chức năng gan.",
       "ingredients": "Hàm lượng Actisô 200mg/ống 10ml)",
       "benefits": [
-        "Thuộc nhóm hàng 5. NHÓM TỰ DOANH phân phối chính hãng bởi NESPHAR."
+        "Hỗ trợ thanh nhiệt, mát gan, giải độc gan",
+        "Hỗ trợ tăng cường chức năng gan"
       ],
       "dosage": "Sử dụng theo hướng dẫn in trên bao bì hoặc tư vấn trực tiếp của Dược sĩ NESPHAR.",
-      "targetUsers": "Nhà thuốc, Quầy thuốc và người tiêu dùng gia đình theo chỉ dẫn trên nhãn.",
+      "targetUsers": "Người trưởng thành và trẻ em có biểu hiện nóng trong, suy giảm chức năng gan.",
       "storageNote": "Bảo quản nơi khô thoáng, tránh nhiệt độ cao và ánh nắng trực tiếp.",
       "disclaimer": "Thực phẩm bảo vệ sức khỏe — Thực phẩm này không phải là thuốc và không có tác dụng thay thế thuốc chữa bệnh. Đọc kỹ hướng dẫn trước khi dùng.",
       "unitOptions": [
