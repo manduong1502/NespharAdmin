@@ -642,6 +642,52 @@ export function seedInitialData(): void {
         throw err;
       }
     }
+
+    // One-time catalog sync (v23): remove 9 discontinued items (1 BioCare FERROVEF + 8 Dapharco) & clear 4 expired Dapharco promo badges per updated supplier sheets
+    const alreadyCatalogV23 = db
+      .prepare(`SELECT COUNT(*) AS cnt FROM system_settings WHERE key = 'zalo_regulated_v23'`)
+      .get() as { cnt: number };
+
+    if (alreadyCatalogV23.cnt === 0) {
+      db.exec("BEGIN;");
+      try {
+        const removedIds = [
+          "bio-020",
+          "dp-009",
+          "dp-010",
+          "dp-013",
+          "dp-026",
+          "dp-027",
+          "dp-028",
+          "dp-037",
+          "dp-041",
+        ];
+        const delProd = db.prepare(`DELETE FROM products WHERE id = ?`);
+        for (const rid of removedIds) {
+          delProd.run(rid);
+        }
+
+        const clearPromoIds = ["dp-025", "dp-029", "dp-031", "dp-032"];
+        const clrPromo = db.prepare(`UPDATE products SET promo_badge = '' WHERE id = ?`);
+        for (const cid of clearPromoIds) {
+          clrPromo.run(cid);
+        }
+
+        db.prepare(`
+          UPDATE categories
+          SET description = 'Thực phẩm bảo vệ sức khỏe & Siro nhập khẩu Mỹ, Ý phân phối chính hãng.'
+          WHERE id = 'cty-biocare'
+        `).run();
+
+        db.prepare(
+          `INSERT INTO system_settings (key, value_json) VALUES ('zalo_regulated_v23', '"done"')`
+        ).run();
+        db.exec("COMMIT;");
+      } catch (err) {
+        db.exec("ROLLBACK;");
+        throw err;
+      }
+    }
     return;
   }
 
@@ -664,6 +710,8 @@ export function seedInitialData(): void {
       ],
       ["golive_clean_v1", "done"],
       ["zalo_regulated_v21", "done"],
+      ["zalo_regulated_v22", "done"],
+      ["zalo_regulated_v23", "done"],
     ];
     const insertSetting = db.prepare(
       `INSERT INTO system_settings (key, value_json) VALUES (?, ?)`

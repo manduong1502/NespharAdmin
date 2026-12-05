@@ -62,7 +62,7 @@
       "name": "Công ty BioCare",
       "shortName": "BioCare",
       "iconKey": "supplement",
-      "description": "Thực phẩm bảo vệ sức khỏe & Siro nhập khẩu Mỹ, Ý, Thổ Nhĩ Kỳ phân phối chính hãng.",
+      "description": "Thực phẩm bảo vệ sức khỏe & Siro nhập khẩu Mỹ, Ý phân phối chính hãng.",
       "sortOrder": 8
     },
     {
@@ -1657,87 +1657,6 @@
           "qty": 120,
           "costPrice": 175000,
           "shelfLocation": "Kệ A4-BioCare"
-        }
-      ]
-    },
-    {
-      "id": "bio-020",
-      "sku": "BC020",
-      "name": "FERROVEF (sắt hữu cơ)",
-      "categoryId": "cty-biocare",
-      "tags": [
-        "nhom-nhi-khoa",
-        "nhom-tpbvsk-nhap-khau"
-      ],
-      "isPrescription": false,
-      "promoBadge": "Giá sỉ từ 6 lọ: 208.000đ",
-      "volumeTiers": [
-        {
-          "minQty": 1,
-          "maxQty": 5,
-          "unitPrice": 225000,
-          "label": "1 – 5 lọ"
-        },
-        {
-          "minQty": 6,
-          "maxQty": 20,
-          "unitPrice": 208000,
-          "label": "6 – 20 lọ"
-        },
-        {
-          "minQty": 21,
-          "maxQty": null,
-          "unitPrice": 203000,
-          "label": "Từ 21 lọ"
-        }
-      ],
-      "brand": "BioCare Import",
-      "manufacturer": "Nhà máy đạt chuẩn cGMP (Thổ Nhĩ Kỳ (Turkey))",
-      "supplier": "Công ty BioCare",
-      "origin": "Thổ Nhĩ Kỳ (Turkey)",
-      "registrationNo": "2420/2025/ĐKSP",
-      "baseUnit": "Lọ",
-      "specification": "Lọ 30viên",
-      "costPrice": 166000,
-      "retailPrice": 225000,
-      "originalPrice": 270000,
-      "imageFile": "p-b7f5a99acc00.jpg",
-      "isNew": false,
-      "isBestSeller": false,
-      "isFlashPromo": true,
-      "soldCount": 163,
-      "shortSummary": "Hỗ trợ bổ sung và ngăn ngừa thiếu hụt sắt cho phụ nữ có thai, phụ nữ cho con bú và trẻ em từ 12 tuổi trở lên.",
-      "ingredients": "Hoạt chất chuẩn hóa nhập khẩu (FERROVEF (sắt hữu cơ)) theo hồ sơ công bố BioCare.",
-      "benefits": [
-        "Hỗ trợ bổ sung và ngăn ngừa thiếu hụt sắt cho phụ nữ có thai, phụ nữ cho con bú và trẻ em từ 12 tuổi trở lên."
-      ],
-      "dosage": "Sử dụng hàng ngày sau bữa ăn theo hướng dẫn trên nhãn phụ tiếng Việt hoặc tư vấn của Dược sĩ NESPHAR.",
-      "targetUsers": "Người trưởng thành hoặc đối tượng có nhu cầu bổ sung vi chất.",
-      "storageNote": "Bảo quản nơi khô mát dưới 30°C, đậy kín nắp sau khi mở, tránh ánh nắng trực tiếp.",
-      "disclaimer": "Thực phẩm này không phải là thuốc và không có tác dụng thay thế thuốc chữa bệnh.",
-      "unitOptions": [
-        {
-          "id": "bc020-u1",
-          "unitName": "Lọ",
-          "specificationLabel": "Lọ 30viên",
-          "multiplier": 1
-        },
-        {
-          "id": "bc020-u6",
-          "unitName": "Combo 6 Lọ",
-          "specificationLabel": "Mức sỉ 6 lọ (208.000đ/lọ)",
-          "multiplier": 6,
-          "extraSavePercent": 8
-        }
-      ],
-      "batches": [
-        {
-          "batchCode": "BC2620",
-          "mfgDate": "2026-02-15",
-          "expDate": "2029-02-14",
-          "qty": 120,
-          "costPrice": 166000,
-          "shelfLocation": "Kệ A1-BioCare"
         }
       ]
     },
@@ -15732,128 +15651,6 @@
       ]
     },
     {
-      "id": "dp-009",
-      "sku": "HB08721",
-      "name": "Sả Quế 1500ml",
-      "categoryId": "cty-dapharco",
-      "tags": [
-        "nhom-my-pham"
-      ],
-      "isPrescription": false,
-      "promoBadge": "Mua 9 tặng 1 · Mua 13 tặng 2",
-      "volumeTiers": [],
-      "brand": "DAPHARCO",
-      "manufacturer": "Công ty CP Dược - Thiết bị Y tế Đà Nẵng (Dapharco)",
-      "supplier": "Công ty Dapharco",
-      "origin": "Việt Nam",
-      "registrationNo": "DPC-202609/BYT",
-      "baseUnit": "Chai",
-      "specification": "Chai (Thùng/15 chai)",
-      "costPrice": 66500,
-      "retailPrice": 87550,
-      "originalPrice": 87550,
-      "imageFile": "",
-      "isNew": false,
-      "isBestSeller": false,
-      "isFlashPromo": true,
-      "soldCount": 111,
-      "shortSummary": "Lau sàn nhà, khử mùi phòng ở , xua đuổi muỗi và côn trùng",
-      "ingredients": "Tinh dầu Quế, menthol, ethanol",
-      "benefits": [
-        "Lau sàn nhà, khử mùi phòng ở , xua đuổi muỗi và côn trùng"
-      ],
-      "dosage": "Sử dụng theo hướng dẫn in trên bao bì hoặc tư vấn trực tiếp của Dược sĩ NESPHAR.",
-      "targetUsers": "Nhà thuốc, Quầy thuốc và người tiêu dùng gia đình theo chỉ dẫn trên nhãn.",
-      "storageNote": "Bảo quản nơi khô thoáng, tránh nhiệt độ cao và ánh nắng trực tiếp.",
-      "disclaimer": "Đọc kỹ hướng dẫn sử dụng trên nhãn bao bì sản phẩm trước khi dùng.",
-      "unitOptions": [
-        {
-          "id": "hb08721-u1",
-          "unitName": "Chai",
-          "specificationLabel": "Chai",
-          "multiplier": 1
-        },
-        {
-          "id": "hb08721-ucarton",
-          "unitName": "Thùng",
-          "specificationLabel": "Thùng/Kiện 15 chai",
-          "multiplier": 15,
-          "extraSavePercent": 6
-        }
-      ],
-      "batches": [
-        {
-          "batchCode": "DP26009",
-          "mfgDate": "2026-04-01",
-          "expDate": "2029-04-01",
-          "qty": 150,
-          "costPrice": 66500,
-          "shelfLocation": "Kệ C2-Dapharco"
-        }
-      ]
-    },
-    {
-      "id": "dp-010",
-      "sku": "HB01421",
-      "name": "Sả Chanh 1500ml",
-      "categoryId": "cty-dapharco",
-      "tags": [
-        "nhom-my-pham"
-      ],
-      "isPrescription": false,
-      "promoBadge": "Mua 9 tặng 1 · Mua 13 tặng 2",
-      "volumeTiers": [],
-      "brand": "DAPHARCO",
-      "manufacturer": "Công ty CP Dược - Thiết bị Y tế Đà Nẵng (Dapharco)",
-      "supplier": "Công ty Dapharco",
-      "origin": "Việt Nam",
-      "registrationNo": "DPC-202610/BYT",
-      "baseUnit": "Chai",
-      "specification": "Chai (Thùng/15 chai)",
-      "costPrice": 66500,
-      "retailPrice": 87550,
-      "originalPrice": 87550,
-      "imageFile": "p-5f7790fa32de.jpg",
-      "isNew": false,
-      "isBestSeller": false,
-      "isFlashPromo": true,
-      "soldCount": 110,
-      "shortSummary": "Sản phẩm phân phối chính hãng từ Dapharco (2. NHÓM VỆ SINH VÀ TẨY RỬA (Khách hàng tự trả cước vận chuyển)).",
-      "ingredients": "Tinh dầu Sả Chanh, menthol, ethanol",
-      "benefits": [
-        "Thuộc nhóm hàng 2. NHÓM VỆ SINH VÀ TẨY RỬA (Khách hàng tự trả cước vận chuyển) phân phối chính hãng bởi NESPHAR."
-      ],
-      "dosage": "Sử dụng theo hướng dẫn in trên bao bì hoặc tư vấn trực tiếp của Dược sĩ NESPHAR.",
-      "targetUsers": "Nhà thuốc, Quầy thuốc và người tiêu dùng gia đình theo chỉ dẫn trên nhãn.",
-      "storageNote": "Bảo quản nơi khô thoáng, tránh nhiệt độ cao và ánh nắng trực tiếp.",
-      "disclaimer": "Đọc kỹ hướng dẫn sử dụng trên nhãn bao bì sản phẩm trước khi dùng.",
-      "unitOptions": [
-        {
-          "id": "hb01421-u1",
-          "unitName": "Chai",
-          "specificationLabel": "Chai",
-          "multiplier": 1
-        },
-        {
-          "id": "hb01421-ucarton",
-          "unitName": "Thùng",
-          "specificationLabel": "Thùng/Kiện 15 chai",
-          "multiplier": 15,
-          "extraSavePercent": 6
-        }
-      ],
-      "batches": [
-        {
-          "batchCode": "DP26010",
-          "mfgDate": "2026-04-01",
-          "expDate": "2029-04-01",
-          "qty": 150,
-          "costPrice": 66500,
-          "shelfLocation": "Kệ C3-Dapharco"
-        }
-      ]
-    },
-    {
       "id": "dp-011",
       "sku": "HB56407",
       "name": "Rửa tay eco An 300ml",
@@ -15973,68 +15770,6 @@
           "qty": 150,
           "costPrice": 61000,
           "shelfLocation": "Kệ C1-Dapharco"
-        }
-      ]
-    },
-    {
-      "id": "dp-013",
-      "sku": "HB10582",
-      "name": "Oxy già 50ml",
-      "categoryId": "cty-dapharco",
-      "tags": [
-        "nhom-thiet-bi-vtyt",
-        "nhom-thuoc-khong-ke-don"
-      ],
-      "isPrescription": false,
-      "promoBadge": "Mua 15 tặng 1",
-      "volumeTiers": [],
-      "brand": "DAPHARCO",
-      "manufacturer": "Công ty CP Dược - Thiết bị Y tế Đà Nẵng (Dapharco)",
-      "supplier": "Công ty Dapharco",
-      "origin": "Việt Nam",
-      "registrationNo": "DPC-202613/BYT",
-      "baseUnit": "Lọ",
-      "specification": "Lọ (Thùng/360 Lọ)",
-      "costPrice": 1500,
-      "retailPrice": 1854,
-      "originalPrice": 1854,
-      "imageFile": "p-6aefd6665622.jpg",
-      "isNew": false,
-      "isBestSeller": true,
-      "isFlashPromo": true,
-      "soldCount": 107,
-      "shortSummary": "Dùng để sát trùng ngoài da, sát trùng vết thương hoặc rửa vết thương ngoài da",
-      "ingredients": "Hydrogen Peroxide 3% Acid Benzoic 0.1",
-      "benefits": [
-        "Dùng để sát trùng ngoài da, sát trùng vết thương hoặc rửa vết thương ngoài da"
-      ],
-      "dosage": "Sử dụng theo hướng dẫn in trên bao bì hoặc tư vấn trực tiếp của Dược sĩ NESPHAR.",
-      "targetUsers": "Nhà thuốc, Quầy thuốc và người tiêu dùng gia đình theo chỉ dẫn trên nhãn.",
-      "storageNote": "Bảo quản nơi khô thoáng, tránh nhiệt độ cao và ánh nắng trực tiếp.",
-      "disclaimer": "Đọc kỹ hướng dẫn sử dụng trên nhãn bao bì sản phẩm trước khi dùng.",
-      "unitOptions": [
-        {
-          "id": "hb10582-u1",
-          "unitName": "Lọ",
-          "specificationLabel": "Lọ",
-          "multiplier": 1
-        },
-        {
-          "id": "hb10582-ucarton",
-          "unitName": "Thùng",
-          "specificationLabel": "Thùng/Kiện 360 Lọ",
-          "multiplier": 360,
-          "extraSavePercent": 6
-        }
-      ],
-      "batches": [
-        {
-          "batchCode": "DP26013",
-          "mfgDate": "2026-04-01",
-          "expDate": "2029-04-01",
-          "qty": 150,
-          "costPrice": 1500,
-          "shelfLocation": "Kệ C2-Dapharco"
         }
       ]
     },
@@ -16673,7 +16408,7 @@
         "nhom-thiet-bi-vtyt"
       ],
       "isPrescription": false,
-      "promoBadge": "Mua 30 tặng 1",
+      "promoBadge": "",
       "volumeTiers": [],
       "brand": "DAPHARCO",
       "manufacturer": "Công ty CP Dược - Thiết bị Y tế Đà Nẵng (Dapharco)",
@@ -16727,175 +16462,6 @@
       ]
     },
     {
-      "id": "dp-026",
-      "sku": "HB56304",
-      "name": "Bông 8g KVT",
-      "categoryId": "cty-dapharco",
-      "tags": [
-        "nhom-thiet-bi-vtyt"
-      ],
-      "isPrescription": false,
-      "promoBadge": "",
-      "volumeTiers": [],
-      "brand": "DAPHARCO",
-      "manufacturer": "Công ty CP Dược - Thiết bị Y tế Đà Nẵng (Dapharco)",
-      "supplier": "Công ty Dapharco",
-      "origin": "Việt Nam",
-      "registrationNo": "DPC-202626/BYT",
-      "baseUnit": "Gói",
-      "specification": "Gói (Túi/ 60 gói)",
-      "costPrice": 2500,
-      "retailPrice": 3500,
-      "originalPrice": 3500,
-      "imageFile": "",
-      "isNew": false,
-      "isBestSeller": false,
-      "isFlashPromo": false,
-      "soldCount": 94,
-      "shortSummary": "Dùng lau chùi tùy theo nhu cầu",
-      "ingredients": "Bông không vô trùng",
-      "benefits": [
-        "Dùng lau chùi tùy theo nhu cầu"
-      ],
-      "dosage": "Sử dụng theo hướng dẫn in trên bao bì hoặc tư vấn trực tiếp của Dược sĩ NESPHAR.",
-      "targetUsers": "Nhà thuốc, Quầy thuốc và người tiêu dùng gia đình theo chỉ dẫn trên nhãn.",
-      "storageNote": "Bảo quản nơi khô thoáng, tránh nhiệt độ cao và ánh nắng trực tiếp.",
-      "disclaimer": "Đọc kỹ hướng dẫn sử dụng trên nhãn bao bì sản phẩm trước khi dùng.",
-      "unitOptions": [
-        {
-          "id": "hb56304-u1",
-          "unitName": "Gói",
-          "specificationLabel": "Gói",
-          "multiplier": 1
-        }
-      ],
-      "batches": [
-        {
-          "batchCode": "DP26026",
-          "mfgDate": "2026-04-01",
-          "expDate": "2029-04-01",
-          "qty": 150,
-          "costPrice": 2500,
-          "shelfLocation": "Kệ C3-Dapharco"
-        }
-      ]
-    },
-    {
-      "id": "dp-027",
-      "sku": "HB56305",
-      "name": "Bông 45g KVT",
-      "categoryId": "cty-dapharco",
-      "tags": [
-        "nhom-thiet-bi-vtyt"
-      ],
-      "isPrescription": false,
-      "promoBadge": "Mua 30 tặng 1",
-      "volumeTiers": [],
-      "brand": "DAPHARCO",
-      "manufacturer": "Công ty CP Dược - Thiết bị Y tế Đà Nẵng (Dapharco)",
-      "supplier": "Công ty Dapharco",
-      "origin": "Việt Nam",
-      "registrationNo": "DPC-202627/BYT",
-      "baseUnit": "Gói",
-      "specification": "Gói (Thùng/140 gói)",
-      "costPrice": 4500,
-      "retailPrice": 6000,
-      "originalPrice": 9600,
-      "imageFile": "p-2d98c9252cd3.jpg",
-      "isNew": false,
-      "isBestSeller": false,
-      "isFlashPromo": true,
-      "soldCount": 93,
-      "shortSummary": "Dùng lau chùi tùy theo nhu cầu",
-      "ingredients": "Bông không vô trùng",
-      "benefits": [
-        "Dùng lau chùi tùy theo nhu cầu"
-      ],
-      "dosage": "Sử dụng theo hướng dẫn in trên bao bì hoặc tư vấn trực tiếp của Dược sĩ NESPHAR.",
-      "targetUsers": "Nhà thuốc, Quầy thuốc và người tiêu dùng gia đình theo chỉ dẫn trên nhãn.",
-      "storageNote": "Bảo quản nơi khô thoáng, tránh nhiệt độ cao và ánh nắng trực tiếp.",
-      "disclaimer": "Đọc kỹ hướng dẫn sử dụng trên nhãn bao bì sản phẩm trước khi dùng.",
-      "unitOptions": [
-        {
-          "id": "hb56305-u1",
-          "unitName": "Gói",
-          "specificationLabel": "Gói",
-          "multiplier": 1
-        },
-        {
-          "id": "hb56305-ucarton",
-          "unitName": "Thùng",
-          "specificationLabel": "Thùng/Kiện 140 gói",
-          "multiplier": 140,
-          "extraSavePercent": 6
-        }
-      ],
-      "batches": [
-        {
-          "batchCode": "DP26027",
-          "mfgDate": "2026-04-01",
-          "expDate": "2029-04-01",
-          "qty": 150,
-          "costPrice": 4500,
-          "shelfLocation": "Kệ C4-Dapharco"
-        }
-      ]
-    },
-    {
-      "id": "dp-028",
-      "sku": "HB56305-2",
-      "name": "Bông 16g KVT",
-      "categoryId": "cty-dapharco",
-      "tags": [
-        "nhom-thiet-bi-vtyt"
-      ],
-      "isPrescription": false,
-      "promoBadge": "Mua 30 tặng 1",
-      "volumeTiers": [],
-      "brand": "DAPHARCO",
-      "manufacturer": "Công ty CP Dược - Thiết bị Y tế Đà Nẵng (Dapharco)",
-      "supplier": "Công ty Dapharco",
-      "origin": "Việt Nam",
-      "registrationNo": "DPC-202628/BYT",
-      "baseUnit": "Gói",
-      "specification": "Gói (Túi / 40 gói)",
-      "costPrice": 4500,
-      "retailPrice": 6000,
-      "originalPrice": 6000,
-      "imageFile": "p-c5ed495fba9d.jpg",
-      "isNew": false,
-      "isBestSeller": false,
-      "isFlashPromo": true,
-      "soldCount": 92,
-      "shortSummary": "Dùng lau chùi tùy theo nhu cầu",
-      "ingredients": "Bông không vô trùng",
-      "benefits": [
-        "Dùng lau chùi tùy theo nhu cầu"
-      ],
-      "dosage": "Sử dụng theo hướng dẫn in trên bao bì hoặc tư vấn trực tiếp của Dược sĩ NESPHAR.",
-      "targetUsers": "Nhà thuốc, Quầy thuốc và người tiêu dùng gia đình theo chỉ dẫn trên nhãn.",
-      "storageNote": "Bảo quản nơi khô thoáng, tránh nhiệt độ cao và ánh nắng trực tiếp.",
-      "disclaimer": "Đọc kỹ hướng dẫn sử dụng trên nhãn bao bì sản phẩm trước khi dùng.",
-      "unitOptions": [
-        {
-          "id": "hb56305-2-u1",
-          "unitName": "Gói",
-          "specificationLabel": "Gói",
-          "multiplier": 1
-        }
-      ],
-      "batches": [
-        {
-          "batchCode": "DP26028",
-          "mfgDate": "2026-04-01",
-          "expDate": "2029-04-01",
-          "qty": 150,
-          "costPrice": 4500,
-          "shelfLocation": "Kệ C1-Dapharco"
-        }
-      ]
-    },
-    {
       "id": "dp-029",
       "sku": "HB01475",
       "name": "Bông 100g KVT",
@@ -16904,7 +16470,7 @@
         "nhom-thiet-bi-vtyt"
       ],
       "isPrescription": false,
-      "promoBadge": "Mua 30 tặng 1",
+      "promoBadge": "",
       "volumeTiers": [],
       "brand": "DAPHARCO",
       "manufacturer": "Công ty CP Dược - Thiết bị Y tế Đà Nẵng (Dapharco)",
@@ -17026,7 +16592,7 @@
         "nhom-thiet-bi-vtyt"
       ],
       "isPrescription": false,
-      "promoBadge": "Mua 10 tặng 1",
+      "promoBadge": "",
       "volumeTiers": [],
       "brand": "DAPHARCO",
       "manufacturer": "Công ty CP Dược - Thiết bị Y tế Đà Nẵng (Dapharco)",
@@ -17080,7 +16646,7 @@
         "nhom-thiet-bi-vtyt"
       ],
       "isPrescription": false,
-      "promoBadge": "Mua 20 tặng 1",
+      "promoBadge": "",
       "volumeTiers": [],
       "brand": "DAPHARCO",
       "manufacturer": "Công ty CP Dược - Thiết bị Y tế Đà Nẵng (Dapharco)",
@@ -17378,67 +16944,6 @@
       ]
     },
     {
-      "id": "dp-037",
-      "sku": "HB53673",
-      "name": "Combo 4 chai - 4 mùi",
-      "categoryId": "cty-dapharco",
-      "tags": [
-        "nhom-my-pham"
-      ],
-      "isPrescription": false,
-      "promoBadge": "Mua 10 tặng 5",
-      "volumeTiers": [],
-      "brand": "DAPHARCO",
-      "manufacturer": "Công ty CP Dược - Thiết bị Y tế Đà Nẵng (Dapharco)",
-      "supplier": "Công ty Dapharco",
-      "origin": "Việt Nam",
-      "registrationNo": "DPC-202637/BYT",
-      "baseUnit": "Hộp",
-      "specification": "Hộp/4 lọ 9ml (Thùng/72 Hộp)",
-      "costPrice": 117500,
-      "retailPrice": 154500,
-      "originalPrice": 154500,
-      "imageFile": "p-881cfe38b127.jpg",
-      "isNew": false,
-      "isBestSeller": false,
-      "isFlashPromo": true,
-      "soldCount": 83,
-      "shortSummary": "Sản phẩm phân phối chính hãng từ Dapharco (4. NHÓM TINH DẦU).",
-      "ingredients": "Theo tiêu chuẩn công bố chất lượng của Công ty CP Dược - TBYT Đà Nẵng (Dapharco).",
-      "benefits": [
-        "Thuộc nhóm hàng 4. NHÓM TINH DẦU phân phối chính hãng bởi NESPHAR."
-      ],
-      "dosage": "Sử dụng theo hướng dẫn in trên bao bì hoặc tư vấn trực tiếp của Dược sĩ NESPHAR.",
-      "targetUsers": "Nhà thuốc, Quầy thuốc và người tiêu dùng gia đình theo chỉ dẫn trên nhãn.",
-      "storageNote": "Bảo quản nơi khô thoáng, tránh nhiệt độ cao và ánh nắng trực tiếp.",
-      "disclaimer": "Đọc kỹ hướng dẫn sử dụng trên nhãn bao bì sản phẩm trước khi dùng.",
-      "unitOptions": [
-        {
-          "id": "hb53673-u1",
-          "unitName": "Hộp",
-          "specificationLabel": "Hộp/4 lọ 9ml",
-          "multiplier": 1
-        },
-        {
-          "id": "hb53673-ucarton",
-          "unitName": "Thùng",
-          "specificationLabel": "Thùng/Kiện 72 Hộp",
-          "multiplier": 72,
-          "extraSavePercent": 6
-        }
-      ],
-      "batches": [
-        {
-          "batchCode": "DP26037",
-          "mfgDate": "2026-04-01",
-          "expDate": "2029-04-01",
-          "qty": 150,
-          "costPrice": 117500,
-          "shelfLocation": "Kệ C2-Dapharco"
-        }
-      ]
-    },
-    {
       "id": "dp-038",
       "sku": "HB54090",
       "name": "Tinh dầu thảo mộc REFRESH",
@@ -17624,67 +17129,6 @@
           "qty": 150,
           "costPrice": 58500,
           "shelfLocation": "Kệ C1-Dapharco"
-        }
-      ]
-    },
-    {
-      "id": "dp-041",
-      "sku": "HB54093",
-      "name": "Combo 3 chai - 3 mùi",
-      "categoryId": "cty-dapharco",
-      "tags": [
-        "nhom-my-pham"
-      ],
-      "isPrescription": false,
-      "promoBadge": "Mua 10 Tặng 5 · Mua 20 tặng 12",
-      "volumeTiers": [],
-      "brand": "DAPHARCO",
-      "manufacturer": "Công ty CP Dược - Thiết bị Y tế Đà Nẵng (Dapharco)",
-      "supplier": "Công ty Dapharco",
-      "origin": "Việt Nam",
-      "registrationNo": "DPC-202641/BYT",
-      "baseUnit": "Hộp",
-      "specification": "Hộp/3 Chai 8ml (Thùng 96 hộp)",
-      "costPrice": 168500,
-      "retailPrice": 221450,
-      "originalPrice": 221450,
-      "imageFile": "p-8e31305121a9.jpg",
-      "isNew": false,
-      "isBestSeller": false,
-      "isFlashPromo": true,
-      "soldCount": 79,
-      "shortSummary": "Sản phẩm phân phối chính hãng từ Dapharco (4.1- NHÓM TINH DẦU BI LĂN THẢO MỘC).",
-      "ingredients": "Theo tiêu chuẩn công bố chất lượng của Công ty CP Dược - TBYT Đà Nẵng (Dapharco).",
-      "benefits": [
-        "Thuộc nhóm hàng 4.1- NHÓM TINH DẦU BI LĂN THẢO MỘC phân phối chính hãng bởi NESPHAR."
-      ],
-      "dosage": "Sử dụng theo hướng dẫn in trên bao bì hoặc tư vấn trực tiếp của Dược sĩ NESPHAR.",
-      "targetUsers": "Nhà thuốc, Quầy thuốc và người tiêu dùng gia đình theo chỉ dẫn trên nhãn.",
-      "storageNote": "Bảo quản nơi khô thoáng, tránh nhiệt độ cao và ánh nắng trực tiếp.",
-      "disclaimer": "Đọc kỹ hướng dẫn sử dụng trên nhãn bao bì sản phẩm trước khi dùng.",
-      "unitOptions": [
-        {
-          "id": "hb54093-u1",
-          "unitName": "Hộp",
-          "specificationLabel": "Hộp/3 Chai 8ml",
-          "multiplier": 1
-        },
-        {
-          "id": "hb54093-ucarton",
-          "unitName": "Thùng",
-          "specificationLabel": "Thùng/Kiện 96 hộp",
-          "multiplier": 96,
-          "extraSavePercent": 6
-        }
-      ],
-      "batches": [
-        {
-          "batchCode": "DP26041",
-          "mfgDate": "2026-04-01",
-          "expDate": "2029-04-01",
-          "qty": 150,
-          "costPrice": 168500,
-          "shelfLocation": "Kệ C2-Dapharco"
         }
       ]
     },
