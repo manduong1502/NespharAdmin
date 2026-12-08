@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useAtom, useAtomValue } from "jotai";
 import {
+  CheckCircle2,
   ChevronDown,
   ChevronRight,
   ChevronUp,
@@ -28,6 +29,7 @@ import { useAppActions } from "@/hooks/useAppActions";
 import {
   ApiBusinessError,
   cancelMiniAppOrderApi,
+  confirmOrderReceivedApi,
   IS_LIVE_BACKEND,
 } from "@/services/api";
 import { ZaloPreviewCapsule } from "@/components/ZaloPreviewCapsule";
@@ -125,6 +127,55 @@ const OrdersPage: React.FC = () => {
       )
     );
     showToast(`Đã hủy đơn hàng #${order.code}`);
+  };
+
+  const handleConfirmReceived = async (order: Order) => {
+    try {
+      const apiRes = await confirmOrderReceivedApi(order.id, customerId);
+      if (apiRes?.ok) {
+        if (apiRes.orders) {
+          setOrders(apiRes.orders);
+        } else {
+          setOrders(
+            orders.map((o) =>
+              o.id === order.id
+                ? {
+                    ...o,
+                    status: "completed",
+                    paymentStatus: "paid",
+                    zmpResultCode: 1,
+                  }
+                : o
+            )
+          );
+        }
+        window.dispatchEvent(new Event("nesphar:refresh-bootstrap"));
+        showToast(`Đã xác nhận nhận hàng & hoàn tất thanh toán đơn #${order.code}`);
+        return;
+      }
+      if (IS_LIVE_BACKEND) {
+        showToast("Kết nối mạng không ổn định, vui lòng thử lại!");
+        return;
+      }
+    } catch (err) {
+      if (err instanceof ApiBusinessError) {
+        showToast(err.message);
+        return;
+      }
+      if (IS_LIVE_BACKEND) {
+        showToast("Kết nối mạng không ổn định, vui lòng thử lại!");
+        return;
+      }
+    }
+
+    setOrders(
+      orders.map((o) =>
+        o.id === order.id
+          ? { ...o, status: "completed", paymentStatus: "paid", zmpResultCode: 1 }
+          : o
+      )
+    );
+    showToast(`Đã xác nhận nhận hàng đơn #${order.code}`);
   };
 
   const handleReorder = (order: Order) => {
@@ -281,7 +332,10 @@ const OrdersPage: React.FC = () => {
                   </div>
 
                   {/* Live Carrier Tracking & Payment Status synced from Web Admin */}
-                  {(order.trackingCode || order.paymentStatus || order.returnStatus === "returned") && (
+                  {(order.trackingCode ||
+                    order.paymentStatus ||
+                    order.zmpOrderId ||
+                    order.returnStatus === "returned") && (
                     <div className="mt-2 flex flex-wrap items-center gap-1.5">
                       {order.paymentStatus && (
                         <span
@@ -298,6 +352,24 @@ const OrdersPage: React.FC = () => {
                             : order.paymentStatus === "refunded"
                               ? "Đã hoàn tiền & hoàn kho FEFO"
                               : "Chưa thanh toán"}
+                        </span>
+                      )}
+
+                      {order.zmpOrderId && (
+                        <span
+                          className={`rounded-md px-2 py-0.5 text-[11px] font-semibold ${
+                            order.zmpResultCode === 1
+                              ? "bg-[#DCFCE7] text-[#166534]"
+                              : order.zmpResultCode === -1 || order.status === "cancelled"
+                                ? "bg-[#FEE2E2] text-[#991B1B]"
+                                : "bg-[#EDF2FF] text-[#0201FD]"
+                          }`}
+                        >
+                          {order.zmpResultCode === 1
+                            ? "Checkout SDK: Thành công"
+                            : order.zmpResultCode === -1 || order.status === "cancelled"
+                              ? "Checkout SDK: Đã hủy / Thất bại"
+                              : "Checkout SDK: Chờ thu hộ COD"}
                         </span>
                       )}
 
@@ -395,7 +467,7 @@ const OrdersPage: React.FC = () => {
 
                 {/* Total & Actions Footer Row (Screenshot 5 bottom row) */}
                 <div className="flex items-center justify-between border-t border-[#EDF0F8] bg-[#FAFBFF] px-3.5 py-2.5">
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-1.5">
                     {order.status === "pending" && (
                       <button
                         type="button"
@@ -404,6 +476,18 @@ const OrdersPage: React.FC = () => {
                       >
                         <XCircle size={13} />
                         <span>Hủy đơn</span>
+                      </button>
+                    )}
+                    {(order.status === "pending" ||
+                      order.status === "confirmed" ||
+                      order.status === "shipping") && (
+                      <button
+                        type="button"
+                        onClick={() => handleConfirmReceived(order)}
+                        className="inline-flex items-center gap-1 rounded-lg border border-[#86EFAC] bg-[#DCFCE7] px-2.5 py-1 text-[12px] font-semibold text-[#166534]"
+                      >
+                        <CheckCircle2 size={12.5} />
+                        <span>Đã nhận hàng</span>
                       </button>
                     )}
                     <button

@@ -21,6 +21,10 @@ import {
 } from "../services/alertService";
 import { resolveZaloPhoneFromToken } from "../services/zaloAuthService";
 import { computeVolumeAwareUnitPrice, VolumePriceTier } from "../services/xlsxImportService";
+import {
+  buildZaloCreateOrderPayload,
+  pushZaloUpdateOrderStatus,
+} from "../services/zaloCheckoutService";
 
 export const miniappRouter = Router();
 
@@ -106,6 +110,12 @@ function mapOrdersForCustomer(req: Request, customerId: string) {
           : "",
       trackingCode: String(o.tracking_code || ""),
       shippingCarrier: String(o.shipping_carrier || ""),
+      zmpOrderId: String(o.zmp_order_id || ""),
+      zmpMethod: String(o.zmp_method || ""),
+      zmpResultCode:
+        o.zmp_result_code !== null && o.zmp_result_code !== undefined
+          ? Number(o.zmp_result_code)
+          : null,
       address: safeJsonParse(String(o.address_json || "{}"), {}),
       note: String(o.note || ""),
       customerTierAtPurchase: String(o.customer_tier_snapshot || "retail"),
@@ -1242,6 +1252,16 @@ miniappRouter.post("/orders", miniappWriteLimiter, (req, res) => {
       }
     );
 
+    const zaloCheckout = buildZaloCreateOrderPayload({
+      orderId,
+      orderCode,
+      totalAmount,
+      items: preparedItems.map((it) => ({
+        sku: it.sku,
+        lineTotal: it.unitPrice * it.quantity,
+      })),
+    });
+
     const orders = mapOrdersForCustomer(req, effectiveCustomerId);
     const createdOrder = orders.find((o) => o.id === orderId) || orders[0];
     res.status(201).json({
@@ -1252,6 +1272,7 @@ miniappRouter.post("/orders", miniappWriteLimiter, (req, res) => {
       newLoyaltyBalance,
       loyaltyHistory: mapLoyaltyHistory(effectiveCustomerId),
       customerId: effectiveCustomerId,
+      zaloCheckout,
     });
   } catch (err) {
     db.exec("ROLLBACK");
@@ -1259,6 +1280,271 @@ miniappRouter.post("/orders", miniappWriteLimiter, (req, res) => {
       error: err instanceof Error ? err.message : "Không thể khởi tạo đơn hàng.",
     });
   }
+});
+
+miniappRouter.post("/orders/:id/zalo-bind", miniappWriteLimiter, (req, res) => {
+  const orderId = String(req.params.id);
+  const { customerId = "", zmpOrderId = "", method = "" } = req.body || {};
+  const cleanZmpId = String(zmpOrderId || "").trim();
+
+  if (!cleanZmpId) {
+    res.json({ ok: true, bound: false });
+    return;
+  }
+
+  const order = db
+    .prepare(`SELECT * FROM orders WHERE id = ? OR code = ?`)
+    .get(orderId, orderId) as Record<string, unknown> | undefined;
+  if (!order) {
+    res.status(404).json({ error: "Không tìm thấy đơn hàng." });
+    return;
+  }
+  if (customerId && String(order.customer_id) !== String(customerId)) {
+    res.status(403).json({ error: "Không có quyền truy cập đơn hàng này." });
+    return;
+  }
+
+  const earlyEvt = db
+    .prepare(`SELECT * FROM zalo_checkout_events WHERE zmp_order_id = ?`)
+    .get(cleanZmpId) as Record<string, unknown> | undefined;
+
+  const resolvedMethod =
+    String(method || "").trim() ||
+    String(earlyEvt?.method || "").trim() ||
+    String(order.zmp_method || "COD");
+  const resolvedTransId =
+    String(earlyEvt?.trans_id || "").trim() || String(order.zmp_trans_id || "");
+  const resolvedCode: number =
+    earlyEvt && earlyEvt.result_code !== null && earlyEvt.result_code !== undefined
+      ? Number(earlyEvt.result_code)
+      : order.zmp_result_code !== null && order.zmp_result_code !== undefined
+        ? Number(order.zmp_result_code)
+        : 0;
+
+  db.prepare(
+    `UPDATE orders
+     SET zmp_order_id = ?,
+         zmp_method = ?,
+         zmp_trans_id = ?,
+         zmp_result_code = ?,
+         updated_at = ?
+     WHERE id = ?`
+  ).run(cleanZmpId, resolvedMethod, resolvedTransId, resolvedCode, nowIsoLocal(), String(order.id));
+
+  res.json({ ok: true, bound: true, zmpOrderId: cleanZmpId, method: resolvedMethod });
+});
+
+miniappRouter.post("/orders/:id/zalo-result", miniappWriteLimiter, (req, res) => {
+  const orderId = String(req.params.id);
+  const {
+    customerId = "",
+    zmpOrderId = "",
+    transId = "",
+    method = "",
+    resultCode = 0,
+    reason = "Giao dịch thanh toán trên Zalo Checkout SDK không thành công",
+  } = req.body || {};
+
+  const order = db
+    .prepare(`SELECT * FROM orders WHERE id = ? OR code = ? OR (zmp_order_id != '' AND zmp_order_id = ?)`)
+    .get(orderId, orderId, String(zmpOrderId || orderId)) as Record<string, unknown> | undefined;
+  if (!order) {
+    res.status(404).json({ error: "Không tìm thấy đơn hàng." });
+    return;
+  }
+  if (customerId && String(order.customer_id) !== String(customerId)) {
+    res.status(403).json({ error: "Không có quyền cập nhật đơn hàng này." });
+    return;
+  }
+
+  const numericCode = Number(resultCode);
+  const cleanZmpId = String(zmpOrderId || order.zmp_order_id || "").trim();
+  const cleanMethod = String(method || order.zmp_method || "COD").trim();
+  const cleanTransId = String(transId || order.zmp_trans_id || "").trim();
+  const ts = nowIsoLocal();
+
+  // Failure (-1) or user aborted Checkout SDK sheet without selecting payment (-2)
+  if ((numericCode === -1 || numericCode === -2) && String(order.status) === "pending") {
+    const items = db
+      .prepare(`SELECT * FROM order_items WHERE order_id = ?`)
+      .all(String(order.id)) as Array<Record<string, unknown>>;
+
+    db.exec("BEGIN");
+    try {
+      for (const it of items) {
+        const allocations = safeJsonParse<BatchAllocation[]>(
+          String(it.allocations_json || "[]"),
+          []
+        );
+        restoreBatchesFromOrder({
+          productId: String(it.product_id),
+          productName: String(it.name),
+          allocations,
+          orderCode: String(order.code),
+          movementType: "ORDER_RETURN",
+          notePrefix:
+            numericCode === -2
+              ? "Hoàn tồn lô do khách đóng bảng chọn thanh toán Checkout SDK"
+              : "Hoàn tồn lô do thanh toán Checkout SDK thất bại",
+          performedBy: "Zalo Checkout SDK",
+        });
+        const baseDeducted = Number(it.base_qty_deducted || it.quantity || 0);
+        if (baseDeducted > 0) {
+          db.prepare(
+            `UPDATE products SET sold_count = MAX(0, sold_count - ?), updated_at = ? WHERE id = ?`
+          ).run(baseDeducted, ts, String(it.product_id));
+        }
+      }
+
+      if (order.voucher_code) {
+        db.prepare(
+          `UPDATE vouchers SET used_count = MAX(0, used_count - 1) WHERE code = ?`
+        ).run(String(order.voucher_code));
+      }
+
+      db.prepare(
+        `UPDATE orders
+         SET status = 'cancelled',
+             return_status = 'returned',
+             return_reason = ?,
+             zmp_order_id = COALESCE(NULLIF(?, ''), zmp_order_id),
+             zmp_trans_id = COALESCE(NULLIF(?, ''), zmp_trans_id),
+             zmp_method = COALESCE(NULLIF(?, ''), zmp_method),
+             zmp_result_code = ?,
+             updated_at = ?
+         WHERE id = ?`
+      ).run(
+        String(reason),
+        cleanZmpId,
+        cleanTransId,
+        cleanMethod,
+        numericCode,
+        ts,
+        String(order.id)
+      );
+
+      db.prepare(
+        `DELETE FROM notifications WHERE customer_id = ? AND title = ?`
+      ).run(String(order.customer_id), `Đặt hàng thành công #${order.code}`);
+
+      revertOrderLoyaltyIfNeeded(String(order.id));
+      db.exec("COMMIT");
+    } catch (err) {
+      db.exec("ROLLBACK");
+      res.status(500).json({
+        error: err instanceof Error ? err.message : "Lỗi đồng bộ kết quả thanh toán thất bại.",
+      });
+      return;
+    }
+
+    if (cleanZmpId && numericCode === -1) {
+      setImmediate(() => {
+        void pushZaloUpdateOrderStatus({
+          localOrderId: String(order.id),
+          orderCode: String(order.code),
+          zmpOrderId: cleanZmpId,
+          method: cleanMethod,
+          resultCode: -1,
+          triggerSource: "miniapp_check_transaction_failed",
+        });
+      });
+    }
+  } else {
+    const isOnlinePaid =
+      numericCode === 1 && !cleanMethod.toUpperCase().startsWith("COD");
+    db.prepare(
+      `UPDATE orders
+       SET zmp_order_id = COALESCE(NULLIF(?, ''), zmp_order_id),
+           zmp_trans_id = COALESCE(NULLIF(?, ''), zmp_trans_id),
+           zmp_method = COALESCE(NULLIF(?, ''), zmp_method),
+           zmp_result_code = ?,
+           payment_status = CASE WHEN ? = 1 THEN 'paid' ELSE payment_status END,
+           updated_at = ?
+       WHERE id = ?`
+    ).run(
+      cleanZmpId,
+      cleanTransId,
+      cleanMethod,
+      numericCode,
+      isOnlinePaid ? 1 : 0,
+      ts,
+      String(order.id)
+    );
+  }
+
+  const updatedCust = db
+    .prepare(`SELECT loyalty_points FROM customers WHERE id = ?`)
+    .get(String(order.customer_id)) as { loyalty_points: number } | undefined;
+
+  res.json({
+    ok: true,
+    rolledBack: numericCode === -1 || numericCode === -2,
+    resultCode: numericCode,
+    loyaltyPoints: Number(updatedCust?.loyalty_points || 0),
+    loyaltyHistory: mapLoyaltyHistory(String(order.customer_id)),
+    orders: mapOrdersForCustomer(req, String(order.customer_id)),
+  });
+});
+
+miniappRouter.post("/orders/:id/confirm-received", miniappWriteLimiter, (req, res) => {
+  const orderId = String(req.params.id);
+  const { customerId = "" } = req.body || {};
+
+  const order = db
+    .prepare(`SELECT * FROM orders WHERE id = ? OR code = ?`)
+    .get(orderId, orderId) as Record<string, unknown> | undefined;
+  if (!order) {
+    res.status(404).json({ error: "Không tìm thấy đơn hàng." });
+    return;
+  }
+  if (customerId && String(order.customer_id) !== String(customerId)) {
+    res.status(403).json({ error: "Không có quyền xác nhận đơn hàng này." });
+    return;
+  }
+  if (String(order.status) === "cancelled") {
+    res.status(400).json({ error: "Đơn hàng đã hủy không thể xác nhận hoàn thành." });
+    return;
+  }
+
+  const ts = nowIsoLocal();
+  db.prepare(
+    `UPDATE orders
+     SET status = 'completed',
+         payment_status = 'paid',
+         zmp_result_code = 1,
+         updated_at = ?
+     WHERE id = ?`
+  ).run(ts, String(order.id));
+
+  logAudit({
+    actorId: String(order.customer_id),
+    actorName: String(order.customer_name),
+    actorRole: "ZALO_CUSTOMER",
+    action: "CONFIRM_ORDER_RECEIVED_MINIAPP",
+    entityType: "order",
+    entityId: String(order.id),
+    summary: `Khách xác nhận đã nhận hàng & thanh toán COD thành công đơn #${order.code}`,
+    ipAddress: req.ip,
+  });
+
+  const cleanZmpId = String(order.zmp_order_id || "").trim();
+  if (cleanZmpId) {
+    setImmediate(() => {
+      void pushZaloUpdateOrderStatus({
+        localOrderId: String(order.id),
+        orderCode: String(order.code),
+        zmpOrderId: cleanZmpId,
+        method: String(order.zmp_method || "COD"),
+        resultCode: 1,
+        triggerSource: "miniapp_customer_confirm_received",
+      });
+    });
+  }
+
+  res.json({
+    ok: true,
+    orders: mapOrdersForCustomer(req, String(order.customer_id)),
+  });
 });
 
 miniappRouter.post("/orders/:id/cancel", miniappWriteLimiter, (req, res) => {
@@ -1341,6 +1627,20 @@ miniappRouter.post("/orders/:id/cancel", miniappWriteLimiter, (req, res) => {
     });
 
     db.exec("COMMIT");
+
+    const cleanZmpId = String(order.zmp_order_id || "").trim();
+    if (cleanZmpId) {
+      setImmediate(() => {
+        void pushZaloUpdateOrderStatus({
+          localOrderId: String(order.id),
+          orderCode: String(order.code),
+          zmpOrderId: cleanZmpId,
+          method: String(order.zmp_method || "COD"),
+          resultCode: -1,
+          triggerSource: "miniapp_customer_cancel",
+        });
+      });
+    }
 
     const updatedCust = db
       .prepare(`SELECT loyalty_points FROM customers WHERE id = ?`)

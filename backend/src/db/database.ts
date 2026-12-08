@@ -305,6 +305,16 @@ export function initSchema(): void {
 
     CREATE INDEX IF NOT EXISTS idx_loyalty_customer_created
       ON loyalty_transactions(customer_id, created_at DESC);
+
+    CREATE TABLE IF NOT EXISTS zalo_checkout_events (
+      zmp_order_id TEXT PRIMARY KEY,
+      method TEXT NOT NULL DEFAULT '',
+      trans_id TEXT NOT NULL DEFAULT '',
+      result_code INTEGER,
+      raw_json TEXT NOT NULL DEFAULT '{}',
+      created_at TEXT NOT NULL,
+      updated_at TEXT NOT NULL
+    );
   `);
 
   // Safe forward schema migration for existing SQLite databases
@@ -351,6 +361,10 @@ export function initSchema(): void {
     ["points_discount", "INTEGER NOT NULL DEFAULT 0"],
     ["points_earned", "INTEGER NOT NULL DEFAULT 0"],
     ["points_reverted", "INTEGER NOT NULL DEFAULT 0"],
+    ["zmp_order_id", "TEXT NOT NULL DEFAULT ''"],
+    ["zmp_trans_id", "TEXT NOT NULL DEFAULT ''"],
+    ["zmp_method", "TEXT NOT NULL DEFAULT ''"],
+    ["zmp_result_code", "INTEGER"],
   ];
   for (const [colName, colDef] of orderMigrations) {
     if (!orderCols.has(colName)) {

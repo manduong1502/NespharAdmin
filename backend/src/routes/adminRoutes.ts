@@ -37,6 +37,7 @@ import {
   getPaymentConfig,
   sendTestTelegramMessage,
 } from "../services/alertService";
+import { pushZaloUpdateOrderStatus } from "../services/zaloCheckoutService";
 import { reconcileBankTransfer } from "./webhookRoutes";
 import { hashPassword, signJwt, verifyPassword } from "../utils/security";
 import {
@@ -1592,6 +1593,39 @@ function applySingleOrderStatusUpdate(params: {
     },
     ipAddress: params.ipAddress,
   });
+
+  // Push payment status to Zalo Checkout SDK (`1`: Thành công, `-1`: Thất bại)
+  const zmpOrderId = String(existing.zmp_order_id || "").trim();
+  if (zmpOrderId) {
+    const zmpMethod = String(existing.zmp_method || "COD");
+    const prevZmpCode =
+      existing.zmp_result_code !== null && existing.zmp_result_code !== undefined
+        ? Number(existing.zmp_result_code)
+        : null;
+    if ((status === "completed" || payStatus === "paid") && prevZmpCode !== 1) {
+      setImmediate(() => {
+        void pushZaloUpdateOrderStatus({
+          localOrderId: params.orderId,
+          orderCode: String(existing.code),
+          zmpOrderId,
+          method: zmpMethod,
+          resultCode: 1,
+          triggerSource: "admin_order_completed_or_paid",
+        });
+      });
+    } else if (status === "cancelled" && prevZmpCode !== -1) {
+      setImmediate(() => {
+        void pushZaloUpdateOrderStatus({
+          localOrderId: params.orderId,
+          orderCode: String(existing.code),
+          zmpOrderId,
+          method: zmpMethod,
+          resultCode: -1,
+          triggerSource: "admin_order_cancelled",
+        });
+      });
+    }
+  }
 }
 
 adminRouter.patch(
@@ -1736,6 +1770,23 @@ adminRouter.post(
       });
 
       db.exec("COMMIT");
+
+      const zmpOrderId = String(existing.zmp_order_id || "").trim();
+      if (zmpOrderId) {
+        const zmpMethod = String(existing.zmp_method || "COD");
+        const refundCode: 2 | -1 = String(existing.payment_status) === "paid" ? 2 : -1;
+        setImmediate(() => {
+          void pushZaloUpdateOrderStatus({
+            localOrderId: orderId,
+            orderCode: String(existing.code),
+            zmpOrderId,
+            method: zmpMethod,
+            resultCode: refundCode,
+            triggerSource: "admin_order_return",
+          });
+        });
+      }
+
       res.json({ ok: true });
     } catch (err) {
       db.exec("ROLLBACK");

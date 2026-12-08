@@ -11,6 +11,7 @@ import {
   ProductTagInfo,
   PublicPaymentConfig,
   Voucher,
+  ZaloCheckoutPayload,
 } from "@/types";
 
 const envApiBase = (
@@ -245,9 +246,63 @@ export function createMiniAppOrderApi(payload: {
     newLoyaltyBalance?: number;
     loyaltyHistory?: LoyaltyTransaction[];
     customerId?: string;
+    zaloCheckout?: {
+      enabled: boolean;
+      appId: string;
+      payload: ZaloCheckoutPayload | null;
+    };
   }>("/orders", {
     method: "POST",
     body: JSON.stringify(payload),
+  });
+}
+
+export function bindZaloCheckoutOrderApi(
+  orderId: string,
+  payload: { customerId: string; zmpOrderId: string; method?: string }
+) {
+  return requestJson<{
+    ok: boolean;
+    bound: boolean;
+    zmpOrderId?: string;
+    method?: string;
+  }>(`/orders/${encodeURIComponent(orderId)}/zalo-bind`, {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
+export function syncZaloCheckoutResultApi(
+  orderId: string,
+  payload: {
+    customerId: string;
+    zmpOrderId?: string;
+    transId?: string;
+    method?: string;
+    resultCode: number;
+    reason?: string;
+  }
+) {
+  return requestJson<{
+    ok: boolean;
+    rolledBack?: boolean;
+    resultCode: number;
+    loyaltyPoints?: number;
+    loyaltyHistory?: LoyaltyTransaction[];
+    orders?: Order[];
+  }>(`/orders/${encodeURIComponent(orderId)}/zalo-result`, {
+    method: "POST",
+    body: JSON.stringify(payload),
+  });
+}
+
+export function confirmOrderReceivedApi(orderId: string, customerId: string) {
+  return requestJson<{
+    ok: boolean;
+    orders?: Order[];
+  }>(`/orders/${encodeURIComponent(orderId)}/confirm-received`, {
+    method: "POST",
+    body: JSON.stringify({ customerId }),
   });
 }
 

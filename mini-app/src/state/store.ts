@@ -330,3 +330,50 @@ export const notificationsAtom = atom(
 export const toastMessageAtom = atom<string | null>(null);
 export const supportModalOpenAtom = atom<boolean>(false);
 export const supportDefaultTopicAtom = atom<"tu-van" | "bao-gia-si" | "gop-y">("tu-van");
+
+export interface PendingCheckoutSession {
+  localOrderId: string;
+  orderCode: string;
+  customerId: string;
+  zmpOrderId?: string;
+  earnedPoints: number;
+  redeemedPoints: number;
+  newLoyaltyBalance?: number;
+  loyaltyHistory?: LoyaltyTransaction[];
+  orderSnapshot: Order;
+}
+
+function loadSession<T>(key: string, fallback: T): T {
+  if (typeof window === "undefined") return fallback;
+  try {
+    const raw = window.sessionStorage.getItem(key);
+    return raw ? (JSON.parse(raw) as T) : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+const basePendingCheckoutAtom = atom<PendingCheckoutSession | null>(
+  loadSession<PendingCheckoutSession | null>("nesphar_pending_zmp_checkout_v1", null)
+);
+
+export const pendingCheckoutSessionAtom = atom(
+  (get) => get(basePendingCheckoutAtom),
+  (_get, set, next: PendingCheckoutSession | null) => {
+    set(basePendingCheckoutAtom, next);
+    if (typeof window !== "undefined") {
+      try {
+        if (next) {
+          window.sessionStorage.setItem(
+            "nesphar_pending_zmp_checkout_v1",
+            JSON.stringify(next)
+          );
+        } else {
+          window.sessionStorage.removeItem("nesphar_pending_zmp_checkout_v1");
+        }
+      } catch {
+        // ignore
+      }
+    }
+  }
+);

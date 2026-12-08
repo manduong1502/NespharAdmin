@@ -160,6 +160,15 @@ export interface OrderLineItem {
   allocations?: BatchAllocationItem[];
 }
 
+export interface ZaloCheckoutPayload {
+  amount: number;
+  desc: string;
+  item: Array<{ id: string; amount: number }>;
+  extradata: string;
+  method?: string;
+  mac: string;
+}
+
 export interface PublicPaymentConfig {
   bankBin: string;
   bankShortName: string;
@@ -167,6 +176,8 @@ export interface PublicPaymentConfig {
   accountName: string;
   transferPrefix: string;
   autoConfirmOnPaid?: boolean;
+  zaloMiniAppId?: string;
+  zaloCheckoutEnabled?: boolean;
 }
 
 export interface Order {
@@ -185,6 +196,9 @@ export interface Order {
   voucherCode?: string;
   paymentMethod: "cod" | "vietqr" | "zalopay";
   paymentStatus?: "unpaid" | "paid" | "refunded";
+  zmpOrderId?: string;
+  zmpMethod?: string;
+  zmpResultCode?: number | null;
   vietQrUrl?: string;
   shippingCarrier?: string;
   trackingCode?: string;

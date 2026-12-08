@@ -9,6 +9,8 @@ export interface PaymentConfig {
   transferPrefix: string;
   webhookSecret: string;
   autoConfirmOnPaid: boolean;
+  zaloMiniAppId: string;
+  zaloCheckoutPrivateKey: string;
 }
 
 export interface AlertConfig {
@@ -28,6 +30,8 @@ const DEFAULT_PAYMENT_CONFIG: PaymentConfig = {
     process.env.PAYMENT_WEBHOOK_SECRET ||
     crypto.createHash("sha256").update("nesphar-vietqr-webhook-2026").digest("hex").slice(0, 32),
   autoConfirmOnPaid: true,
+  zaloMiniAppId: process.env.ZALO_MINI_APP_ID || "1283290697529026891",
+  zaloCheckoutPrivateKey: process.env.ZALO_CHECKOUT_PRIVATE_KEY || "",
 };
 
 const DEFAULT_ALERT_CONFIG: AlertConfig = {
@@ -50,10 +54,20 @@ function readSetting<T>(key: string, fallback: T): T {
 }
 
 export function getPaymentConfig(): PaymentConfig {
-  return readSetting<PaymentConfig>("payment_config", DEFAULT_PAYMENT_CONFIG);
+  const cfg = readSetting<PaymentConfig>("payment_config", DEFAULT_PAYMENT_CONFIG);
+  if (!cfg.zaloCheckoutPrivateKey && process.env.ZALO_CHECKOUT_PRIVATE_KEY) {
+    cfg.zaloCheckoutPrivateKey = process.env.ZALO_CHECKOUT_PRIVATE_KEY.trim();
+  }
+  if (!cfg.zaloMiniAppId) {
+    cfg.zaloMiniAppId = process.env.ZALO_MINI_APP_ID || "1283290697529026891";
+  }
+  return cfg;
 }
 
-export function getPublicPaymentConfig(): Omit<PaymentConfig, "webhookSecret"> {
+export function getPublicPaymentConfig(): Omit<
+  PaymentConfig,
+  "webhookSecret" | "zaloCheckoutPrivateKey"
+> & { zaloCheckoutEnabled: boolean } {
   const full = getPaymentConfig();
   return {
     bankBin: full.bankBin,
@@ -62,6 +76,8 @@ export function getPublicPaymentConfig(): Omit<PaymentConfig, "webhookSecret"> {
     accountName: full.accountName,
     transferPrefix: full.transferPrefix,
     autoConfirmOnPaid: full.autoConfirmOnPaid,
+    zaloMiniAppId: full.zaloMiniAppId || "1283290697529026891",
+    zaloCheckoutEnabled: Boolean((full.zaloCheckoutPrivateKey || "").trim()),
   };
 }
 

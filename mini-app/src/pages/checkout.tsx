@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useAtom, useAtomValue } from "jotai";
+import { CheckoutSDK } from "zmp-sdk/apis";
 import {
   Award,
   CheckCircle2,
@@ -20,6 +21,7 @@ import {
   loyaltyHistoryAtom,
   notificationsAtom,
   ordersAtom,
+  pendingCheckoutSessionAtom,
   selectedAddressIdAtom,
   useLoyaltyPointsAtom,
   userProfileAtom,
@@ -30,8 +32,10 @@ import { formatVnd } from "@/utils/format";
 import { useAppActions } from "@/hooks/useAppActions";
 import {
   ApiBusinessError,
+  bindZaloCheckoutOrderApi,
   createMiniAppOrderApi,
   IS_LIVE_BACKEND,
+  syncZaloCheckoutResultApi,
 } from "@/services/api";
 import { ZaloPreviewCapsule } from "@/components/ZaloPreviewCapsule";
 
@@ -47,6 +51,7 @@ const CheckoutPage: React.FC = () => {
   const [cart, setCart] = useAtom(cartAtom);
   const summary = useAtomValue(cartSummaryAtom);
   const [orders, setOrders] = useAtom(ordersAtom);
+  const [, setPendingCheckout] = useAtom(pendingCheckoutSessionAtom);
   const [notifications, setNotifications] = useAtom(notificationsAtom);
   const { showToast, loginWithZalo, linkZaloPhone } = useAppActions();
 
@@ -102,9 +107,102 @@ const CheckoutPage: React.FC = () => {
       });
 
       if (apiRes) {
+        const effectiveCustId = apiRes.customerId || customerId;
         if (apiRes.customerId && apiRes.customerId !== customerId) {
           setCustomerId(apiRes.customerId);
         }
+
+        // Official Zalo Checkout SDK flow (required since 03/2024 for all e-commerce Mini Apps)
+        if (apiRes.zaloCheckout?.enabled && apiRes.zaloCheckout.payload) {
+          const isInsideZaloRuntime =
+            typeof window !== "undefined" &&
+            (/Zalo/i.test(navigator.userAgent || "") ||
+              Boolean(
+                (window as unknown as Record<string, unknown>).ZaloJavaScriptInterface
+              ));
+
+          setPendingCheckout({
+            localOrderId: apiRes.order.id,
+            orderCode: apiRes.order.code,
+            customerId: effectiveCustId,
+            earnedPoints: apiRes.earnedPoints,
+            redeemedPoints: apiRes.redeemedPoints || 0,
+            newLoyaltyBalance: apiRes.newLoyaltyBalance,
+            loyaltyHistory: apiRes.loyaltyHistory,
+            orderSnapshot: apiRes.order,
+          });
+
+          try {
+            const zmpRes = await CheckoutSDK.createOrder(apiRes.zaloCheckout.payload);
+            const zmpOrderId = String(zmpRes?.orderId || "").trim();
+
+            if (zmpOrderId) {
+              setPendingCheckout({
+                localOrderId: apiRes.order.id,
+                orderCode: apiRes.order.code,
+                customerId: effectiveCustId,
+                zmpOrderId,
+                earnedPoints: apiRes.earnedPoints,
+                redeemedPoints: apiRes.redeemedPoints || 0,
+                newLoyaltyBalance: apiRes.newLoyaltyBalance,
+                loyaltyHistory: apiRes.loyaltyHistory,
+                orderSnapshot: { ...apiRes.order, zmpOrderId },
+              });
+              void bindZaloCheckoutOrderApi(apiRes.order.id, {
+                customerId: effectiveCustId,
+                zmpOrderId,
+              });
+              setSubmitting(false);
+              return;
+            }
+
+            // If running inside Desktop Browser Preview (!isMp) where zmp-sdk returns { orderId: "" },
+            // fall through to finalize the order cleanly on web preview.
+            if (isInsideZaloRuntime) {
+              const synced = await syncZaloCheckoutResultApi(apiRes.order.id, {
+                customerId: effectiveCustId,
+                resultCode: -1,
+                reason: "Không nhận được mã đơn từ Zalo Checkout SDK",
+              });
+              if (synced?.orders) setOrders(synced.orders);
+              if (typeof synced?.loyaltyPoints === "number") {
+                setUser({ loyaltyPoints: synced.loyaltyPoints });
+              }
+              setPendingCheckout(null);
+              setSubmitting(false);
+              navigate(
+                `/checkout-result?status=fail&orderId=${encodeURIComponent(
+                  apiRes.order.id
+                )}&code=${encodeURIComponent(apiRes.order.code)}`
+              );
+              return;
+            }
+            setPendingCheckout(null);
+          } catch {
+            const synced = await syncZaloCheckoutResultApi(apiRes.order.id, {
+              customerId: effectiveCustId,
+              resultCode: -1,
+              reason: "Khách hủy hoặc khởi tạo Zalo Checkout SDK thất bại",
+            });
+            if (synced?.orders) setOrders(synced.orders);
+            if (typeof synced?.loyaltyPoints === "number") {
+              setUser({ loyaltyPoints: synced.loyaltyPoints });
+            }
+            if (synced?.loyaltyHistory) {
+              setLoyaltyHistory(synced.loyaltyHistory);
+            }
+            setPendingCheckout(null);
+            setSubmitting(false);
+            showToast("Giao dịch thanh toán chưa hoàn tất");
+            navigate(
+              `/checkout-result?status=fail&orderId=${encodeURIComponent(
+                apiRes.order.id
+              )}&code=${encodeURIComponent(apiRes.order.code)}`
+            );
+            return;
+          }
+        }
+
         setOrders([apiRes.order, ...orders.filter((o) => o.id !== apiRes.order.id)]);
         setCart(cart.filter((c) => !c.checked));
         setUseLoyaltyPointsFallbackReset();

@@ -14,6 +14,7 @@ import CategoriesPage from "@/pages/categories";
 import ProductDetailPage from "@/pages/product-detail";
 import CartPage from "@/pages/cart";
 import CheckoutPage from "@/pages/checkout";
+import CheckoutResultPage from "@/pages/checkout-result";
 import OrdersPage from "@/pages/orders";
 import NotificationsPage from "@/pages/notifications";
 import ProfilePage from "@/pages/profile";
@@ -23,6 +24,7 @@ import PolicyPage from "@/pages/policy";
 
 import { BottomNav } from "@/components/BottomNav";
 import { BackendSyncBridge } from "@/components/BackendSyncBridge";
+import { ZaloCheckoutBridge } from "@/components/ZaloCheckoutBridge";
 import { FloatingCartPill } from "@/components/FloatingCartPill";
 import { SupportModal } from "@/components/SupportModal";
 import { ToastBanner } from "@/components/ToastBanner";
@@ -43,6 +45,7 @@ const Layout: React.FC = () => {
         <ZMPRouter>
           <div className="miniapp-shell">
             <BackendSyncBridge />
+            <ZaloCheckoutBridge />
             <ToastBanner />
             <AnimationRoutes>
               <Route path="/" element={<HomePage />} />
@@ -50,6 +53,7 @@ const Layout: React.FC = () => {
               <Route path="/product/:id" element={<ProductDetailPage />} />
               <Route path="/cart" element={<CartPage />} />
               <Route path="/checkout" element={<CheckoutPage />} />
+              <Route path="/checkout-result" element={<CheckoutResultPage />} />
               <Route path="/orders" element={<OrdersPage />} />
               <Route path="/notifications" element={<NotificationsPage />} />
               <Route path="/profile" element={<ProfilePage />} />

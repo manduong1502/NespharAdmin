@@ -130,6 +130,13 @@ export const CmsContentPage: React.FC = () => {
     pharmacy: 12,
     distributor: 18,
   });
+  const [paymentCfg, setPaymentCfg] = useState<{
+    zaloMiniAppId: string;
+    zaloCheckoutPrivateKey: string;
+  }>({
+    zaloMiniAppId: "1283290697529026891",
+    zaloCheckoutPrivateKey: "",
+  });
 
   // Editors
   const [bannerModal, setBannerModal] = useState<BannerItem | null>(null);
@@ -170,6 +177,13 @@ export const CmsContentPage: React.FC = () => {
       }
       if (res.settings.tier_discounts) {
         setTierDiscounts(res.settings.tier_discounts as Record<string, number>);
+      }
+      if (res.settings.payment_config) {
+        const pc = res.settings.payment_config as Record<string, unknown>;
+        setPaymentCfg({
+          zaloMiniAppId: String(pc.zaloMiniAppId || "1283290697529026891"),
+          zaloCheckoutPrivateKey: String(pc.zaloCheckoutPrivateKey || ""),
+        });
       }
     } catch (err) {
       showToast(err instanceof Error ? err.message : "Không thể tải dữ liệu CMS", "negative");
@@ -376,6 +390,10 @@ export const CmsContentPage: React.FC = () => {
           companyInfo,
           nearExpiryDays,
           tierDiscounts,
+          paymentConfig: {
+            zaloMiniAppId: paymentCfg.zaloMiniAppId.trim() || "1283290697529026891",
+            zaloCheckoutPrivateKey: paymentCfg.zaloCheckoutPrivateKey.trim(),
+          },
         }),
       });
       showToast("Đã lưu cấu hình hệ thống");
@@ -1096,6 +1114,114 @@ export const CmsContentPage: React.FC = () => {
                           className="btn-press h-10 rounded-xl bg-pharma-600 px-5 text-[13.5px] font-semibold text-white hover:bg-pharma-700"
                         >
                           Lưu thông số
+                        </button>
+                      </div>
+                    )}
+                  </form>
+                </div>
+
+                <div className="border-t border-[#ECEFF6]" />
+
+                {/* Row 3: Zalo Checkout SDK Integration */}
+                <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+                  <div className="lg:col-span-5">
+                    <h2 className="text-[16px] font-semibold text-ink-primary">
+                      Tích hợp Zalo Checkout SDK (Bắt buộc duyệt Mini App)
+                    </h2>
+                    <p className="mt-1 text-[13px] text-ink-muted">
+                      Dán khóa bí mật <strong>Private key</strong> lấy từ cổng{" "}
+                      <em>Zalo Mini App Center → Checkout SDK → Cấu hình chung</em> để ký mã MAC cho đơn hàng COD và đồng bộ trạng thái Thành công / Thất bại với Zalo.
+                    </p>
+                  </div>
+
+                  <form
+                    onSubmit={handleSaveSettings}
+                    className="admin-subtle-panel space-y-4 p-5 lg:col-span-7"
+                  >
+                    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                      <div>
+                        <label className="block text-[13px] font-medium text-ink-secondary">
+                          Zalo Mini App ID
+                        </label>
+                        <input
+                          type="text"
+                          value={paymentCfg.zaloMiniAppId}
+                          onChange={(e) =>
+                            setPaymentCfg({ ...paymentCfg, zaloMiniAppId: e.target.value })
+                          }
+                          placeholder="1283290697529026891"
+                          className="mt-1 h-10 w-full px-3 tabular-nums"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-[13px] font-medium text-ink-secondary">
+                          Trạng thái Private Key
+                        </label>
+                        <div className="mt-1 flex h-10 items-center rounded-xl border border-[#DCE1F0] bg-white px-3 text-[13px] font-semibold">
+                          {paymentCfg.zaloCheckoutPrivateKey.trim() ? (
+                            <span className="text-[#15803D]">
+                              ● Đã cấu hình ({paymentCfg.zaloCheckoutPrivateKey.trim().length} ký tự)
+                            </span>
+                          ) : (
+                            <span className="text-[#B45309]">
+                              ○ Chưa nhập Private Key từ cổng Zalo
+                            </span>
+                          )}
+                        </div>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-[13px] font-medium text-ink-secondary">
+                        Checkout SDK Private Key (HmacSHA256) *
+                      </label>
+                      <input
+                        type="password"
+                        autoComplete="off"
+                        value={paymentCfg.zaloCheckoutPrivateKey}
+                        onChange={(e) =>
+                          setPaymentCfg({
+                            ...paymentCfg,
+                            zaloCheckoutPrivateKey: e.target.value,
+                          })
+                        }
+                        placeholder="Dán Private key từ mục Checkout SDK -> Cấu hình chung trên mini.zalo.me"
+                        className="mt-1 h-10 w-full px-3 font-mono text-[13px]"
+                      />
+                    </div>
+
+                    <div className="rounded-xl border border-[#DCE1F0] bg-white p-3.5 text-[12.5px] text-ink-secondary space-y-2">
+                      <div className="font-semibold text-ink-primary">
+                        Đường dẫn điền vào trang Zalo Mini App Center → Checkout SDK:
+                      </div>
+                      <div>
+                        <span className="font-medium">1. Callback URL (ở Cấu hình chung): </span>
+                        <code className="select-all rounded bg-[#F3F5FB] px-1.5 py-0.5 text-[#0201FD]">
+                          {`${window.location.origin}/api/v1/webhooks/zalo-checkout/callback`}
+                        </code>
+                      </div>
+                      <div>
+                        <span className="font-medium">2. Notify URL (ở Cấu hình COD): </span>
+                        <code className="select-all rounded bg-[#F3F5FB] px-1.5 py-0.5 text-[#0201FD]">
+                          {`${window.location.origin}/api/v1/webhooks/zalo-checkout/notify`}
+                        </code>
+                      </div>
+                      <div>
+                        <span className="font-medium">3. Redirect Path (ở Cấu hình COD): </span>
+                        <code className="select-all rounded bg-[#F3F5FB] px-1.5 py-0.5 text-[#0201FD]">
+                          /checkout-result
+                        </code>
+                      </div>
+                    </div>
+
+                    {canManage && (
+                      <div className="pt-1">
+                        <button
+                          type="submit"
+                          disabled={saving}
+                          className="btn-press h-10 rounded-xl bg-pharma-600 px-5 text-[13.5px] font-semibold text-white hover:bg-pharma-700"
+                        >
+                          Lưu khóa Zalo Checkout SDK
                         </button>
                       </div>
                     )}
