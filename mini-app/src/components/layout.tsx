@@ -28,7 +28,6 @@ import { ZaloCheckoutBridge } from "@/components/ZaloCheckoutBridge";
 import { FloatingCartPill } from "@/components/FloatingCartPill";
 import { SupportModal } from "@/components/SupportModal";
 import { ToastBanner } from "@/components/ToastBanner";
-import { ZaloLoginModal } from "@/components/ZaloLoginModal";
 import { QuickAddCartModal } from "@/components/QuickAddCartModal";
 
 const SafeSystemTheme = (): AppProps["theme"] => {
@@ -65,7 +64,6 @@ const Layout: React.FC = () => {
             <FloatingCartPill />
             <BottomNav />
             <SupportModal />
-            <ZaloLoginModal />
             <QuickAddCartModal />
           </div>
         </ZMPRouter>

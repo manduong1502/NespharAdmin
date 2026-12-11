@@ -65,7 +65,7 @@ const CheckoutPage: React.FC = () => {
   const handlePlaceOrder = async () => {
     if (!activeAddress) {
       showToast("Vui lòng thêm địa chỉ nhận hàng trước khi đặt đơn");
-      navigate("/addresses");
+      navigate("/addresses?from=checkout&autoNew=1");
       return;
     }
     if (summary.checkedItems.length === 0) {
@@ -154,7 +154,7 @@ const CheckoutPage: React.FC = () => {
                   cleanup();
                   resolve({ kind: "timeout" });
                 }
-              }, 7000);
+              }, 15000);
 
               function cleanup() {
                 clearTimeout(hardTimer);
@@ -184,6 +184,21 @@ const CheckoutPage: React.FC = () => {
             });
 
             if (outcome.kind === "intercepted") {
+              setPendingCheckout({
+                localOrderId: apiRes.order.id,
+                orderCode: apiRes.order.code,
+                customerId: effectiveCustId,
+                zmpOrderId: outcome.zmpOrderId,
+                earnedPoints: apiRes.earnedPoints,
+                redeemedPoints: apiRes.redeemedPoints || 0,
+                newLoyaltyBalance: apiRes.newLoyaltyBalance,
+                loyaltyHistory: apiRes.loyaltyHistory,
+                orderSnapshot: { ...apiRes.order, zmpOrderId: outcome.zmpOrderId },
+              });
+              void bindZaloCheckoutOrderApi(apiRes.order.id, {
+                customerId: effectiveCustId,
+                zmpOrderId: outcome.zmpOrderId,
+              });
               setSubmitting(false);
               return;
             }
@@ -475,18 +490,28 @@ const CheckoutPage: React.FC = () => {
                   </p>
                 </div>
               ) : (
-                <p className="text-[14px] font-medium text-[#323C5E]">
+                <button
+                  type="button"
+                  onClick={() => navigate("/addresses?from=checkout&autoNew=1")}
+                  className="text-left text-[14px] font-medium text-[#323C5E]"
+                >
                   Chưa có địa chỉ nhận hàng. Nhấn để thêm địa chỉ mới.
-                </p>
+                </button>
               )}
             </div>
 
             <button
               type="button"
-              onClick={() => navigate("/addresses?from=checkout")}
+              onClick={() =>
+                navigate(
+                  activeAddress
+                    ? "/addresses?from=checkout"
+                    : "/addresses?from=checkout&autoNew=1"
+                )
+              }
               className="flex shrink-0 items-center text-[13.5px] font-bold text-[#0201FD]"
             >
-              <span>Thay đổi</span>
+              <span>{activeAddress ? "Thay đổi" : "Thêm mới"}</span>
               <ChevronRight size={16} />
             </button>
           </div>

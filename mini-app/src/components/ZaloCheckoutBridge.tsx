@@ -18,6 +18,102 @@ import {
 } from "@/services/api";
 import { useAppActions } from "@/hooks/useAppActions";
 
+function extractQueryParam(raw: string, key: string): string {
+  const qIndex = raw.indexOf("?");
+  const queryPart = qIndex >= 0 ? raw.slice(qIndex + 1) : raw;
+  try {
+    const params = new URLSearchParams(queryPart);
+    return (params.get(key) || "").trim();
+  } catch {
+    const match = queryPart.match(new RegExp(`(?:^|&)${key}=([^&]*)`));
+    return match ? decodeURIComponent(match[1]).trim() : "";
+  }
+}
+
+/**
+ * Workaround for zmp-sdk v2.53.3 `checkTransaction.js` bug:
+ * When `data` is a string (`"/checkout-result?orderId=123"`), zmp-sdk assigns `orderId` to `transId`
+ * (`GET /api/transaction?orderId=&transId=123`), which fails for COD orders.
+ * Always normalizing into an object `{ zmpOrderId, orderId }` (or `{ appTransID, transId }`)
+ * ensures zmp-sdk sends the exact right query parameter.
+ */
+function normalizeCheckTransactionObject(
+  arg1?: unknown,
+  arg2?: unknown,
+  fallbackZmpOrderId?: string
+): Record<string, string> | null {
+  let zmpId = "";
+  let transId = "";
+
+  const inspectRecord = (rec: Record<string, unknown>) => {
+    if (typeof rec.path === "string" && rec.path.trim()) {
+      inspectString(rec.path.trim());
+    }
+    if (rec.data && typeof rec.data === "object") {
+      inspectRecord(rec.data as Record<string, unknown>);
+    }
+    const candidateOrder = String(rec.zmpOrderId || rec.orderId || "").trim();
+    if (
+      candidateOrder &&
+      !candidateOrder.startsWith("ord-") &&
+      !candidateOrder.startsWith("ORD-")
+    ) {
+      zmpId = zmpId || candidateOrder;
+    }
+    const candidateTrans = String(
+      rec.appTransID || rec.apptransid || rec.transId || ""
+    ).trim();
+    if (candidateTrans) {
+      transId = transId || candidateTrans;
+    }
+  };
+
+  const inspectString = (str: string) => {
+    if (str.includes("=") || str.includes("?") || str.includes("/")) {
+      const parsedOrder =
+        extractQueryParam(str, "zmpOrderId") || extractQueryParam(str, "orderId");
+      if (
+        parsedOrder &&
+        !parsedOrder.startsWith("ord-") &&
+        !parsedOrder.startsWith("ORD-")
+      ) {
+        zmpId = zmpId || parsedOrder;
+      }
+      const parsedTrans =
+        extractQueryParam(str, "appTransID") ||
+        extractQueryParam(str, "apptransid") ||
+        extractQueryParam(str, "transId");
+      if (parsedTrans) {
+        transId = transId || parsedTrans;
+      }
+    } else if (!str.startsWith("ord-") && !str.startsWith("ORD-")) {
+      zmpId = zmpId || str;
+    }
+  };
+
+  if (arg2 && typeof arg2 === "object") {
+    inspectRecord(arg2 as Record<string, unknown>);
+  }
+  if (arg1 && typeof arg1 === "object") {
+    inspectRecord(arg1 as Record<string, unknown>);
+  } else if (typeof arg1 === "string" && arg1.trim()) {
+    inspectString(arg1.trim());
+  }
+
+  const finalZmpId = zmpId || String(fallbackZmpOrderId || "").trim();
+  if (finalZmpId) {
+    return {
+      zmpOrderId: finalZmpId,
+      orderId: finalZmpId,
+      ...(transId ? { appTransID: transId, transId } : {}),
+    };
+  }
+  if (transId) {
+    return { appTransID: transId, transId };
+  }
+  return null;
+}
+
 export const ZaloCheckoutBridge: React.FC = () => {
   const navigate = useNavigate();
   const customerId = useAtomValue(customerIdAtom);
@@ -248,74 +344,58 @@ export const ZaloCheckoutBridge: React.FC = () => {
     ]
   );
 
+  const pendingCloseFallbackRef = useRef(false);
+
   const handleCheckoutCallback = useCallback(
     async (arg1?: unknown, arg2?: unknown, fromCloseFallback = false) => {
-      if (handlingRef.current) return;
-      const session = pendingRef.current;
-
-      let checkData: Record<string, string> | string | null = null;
-      if (arg2 && typeof arg2 === "object") {
-        checkData = arg2 as Record<string, string>;
-      } else if (arg1 && typeof arg1 === "object") {
-        const obj = arg1 as Record<string, unknown>;
-        if (obj.path && typeof obj.path === "string") {
-          checkData = obj.path;
-        } else if (obj.data && typeof obj.data === "object") {
-          checkData = obj.data as Record<string, string>;
-        } else {
-          checkData = obj as Record<string, string>;
+      if (handlingRef.current) {
+        if (fromCloseFallback) {
+          pendingCloseFallbackRef.current = true;
         }
-      } else if (typeof arg1 === "string" && arg1.trim()) {
-        const str = arg1.trim();
-        if (str.includes("=") || str.includes("?")) {
-          checkData = str;
-        } else {
-          checkData = { zmpOrderId: str, orderId: str };
-        }
-      } else if (session?.zmpOrderId) {
-        checkData = {
-          zmpOrderId: session.zmpOrderId,
-          orderId: session.zmpOrderId,
-        };
+        return;
       }
+      const session = pendingRef.current;
+      const checkObj = normalizeCheckTransactionObject(
+        arg1,
+        arg2,
+        session?.zmpOrderId
+      );
 
-      if (!checkData && !session) {
+      if (!checkObj && !session) {
         return;
       }
 
       handlingRef.current = true;
+      pendingCloseFallbackRef.current = false;
       try {
-        let tx: {
-          resultCode?: number;
-          orderId?: string;
-          transId?: string;
-          method?: string;
-        } | null = null;
-
-        if (checkData || session?.zmpOrderId) {
+        const queryTransactionOnce = async () => {
+          if (!checkObj) return null;
           try {
-            tx = await Promise.race([
-              CheckoutSDK.checkTransaction({
-                data: checkData || {
-                  zmpOrderId: session?.zmpOrderId || "",
-                  orderId: session?.zmpOrderId || "",
-                },
-              }),
+            return await Promise.race([
+              CheckoutSDK.checkTransaction({ data: checkObj }),
               new Promise<null>((resolve) => setTimeout(() => resolve(null), 5000)),
             ]);
           } catch {
-            tx = null;
+            return null;
           }
-        }
+        };
 
+        const queryServerWebhookOnce = async () => {
+          if (!session?.localOrderId) return null;
+          const srv = await fetchZaloOrderStatusApi(
+            session.localOrderId,
+            checkObj?.zmpOrderId || session.zmpOrderId
+          );
+          if (srv?.found && srv.hasWebhookEvent && typeof srv.resultCode === "number") {
+            return srv;
+          }
+          return null;
+        };
+
+        let tx = await queryTransactionOnce();
         if (tx && typeof tx.resultCode === "number") {
           const resolvedZmpOrderId = String(
-            tx.orderId ||
-              (typeof checkData === "object" && checkData
-                ? checkData.zmpOrderId || checkData.orderId
-                : "") ||
-              session?.zmpOrderId ||
-              ""
+            tx.orderId || checkObj?.zmpOrderId || session?.zmpOrderId || ""
           ).trim();
           await finalizeCheckoutOutcome({
             resultCode: tx.resultCode,
@@ -326,33 +406,63 @@ export const ZaloCheckoutBridge: React.FC = () => {
           return;
         }
 
-        // Fallback: check server-side webhook state (`/zalo-checkout/notify` & `/zalo-checkout/callback`)
-        if (session?.localOrderId) {
-          const srv = await fetchZaloOrderStatusApi(
-            session.localOrderId,
-            session.zmpOrderId
-          );
-          if (srv?.found && srv.hasWebhookEvent && typeof srv.resultCode === "number") {
-            await finalizeCheckoutOutcome({
-              resultCode: srv.resultCode,
-              resolvedZmpOrderId: srv.zmpOrderId || session.zmpOrderId || "",
-              resolvedTransId: srv.transId || "",
-              resolvedMethod: srv.method || "COD",
-            });
-            return;
-          }
-          // If the Checkout bottomSheet was closed and neither checkTransaction nor Notify webhook recorded a selection -> user exited (-2)
-          if (fromCloseFallback) {
-            await finalizeCheckoutOutcome({
-              resultCode: -2,
-              resolvedZmpOrderId: session.zmpOrderId || "",
-              resolvedTransId: "",
-              resolvedMethod: "COD",
-            });
-          }
+        let srv = await queryServerWebhookOnce();
+        if (srv && typeof srv.resultCode === "number") {
+          await finalizeCheckoutOutcome({
+            resultCode: srv.resultCode,
+            resolvedZmpOrderId:
+              srv.zmpOrderId || checkObj?.zmpOrderId || session?.zmpOrderId || "",
+            resolvedTransId: srv.transId || "",
+            resolvedMethod: srv.method || "COD",
+          });
+          return;
+        }
+
+        // Wait 1100ms and retry both SDK + server webhook once in case Notify webhook is still in flight
+        await new Promise((resolve) => setTimeout(resolve, 1100));
+
+        tx = await queryTransactionOnce();
+        if (tx && typeof tx.resultCode === "number") {
+          const resolvedZmpOrderId = String(
+            tx.orderId || checkObj?.zmpOrderId || session?.zmpOrderId || ""
+          ).trim();
+          await finalizeCheckoutOutcome({
+            resultCode: tx.resultCode,
+            resolvedZmpOrderId,
+            resolvedTransId: String(tx.transId || "").trim(),
+            resolvedMethod: String(tx.method || "COD").trim(),
+          });
+          return;
+        }
+
+        srv = await queryServerWebhookOnce();
+        if (srv && typeof srv.resultCode === "number") {
+          await finalizeCheckoutOutcome({
+            resultCode: srv.resultCode,
+            resolvedZmpOrderId:
+              srv.zmpOrderId || checkObj?.zmpOrderId || session?.zmpOrderId || "",
+            resolvedTransId: srv.transId || "",
+            resolvedMethod: srv.method || "COD",
+          });
+          return;
+        }
+
+        // Only mark -2 (aborted) after both SDK & server webhook retry confirm no payment method was submitted
+        if (
+          (fromCloseFallback || pendingCloseFallbackRef.current) &&
+          pendingRef.current?.localOrderId
+        ) {
+          await finalizeCheckoutOutcome({
+            resultCode: -2,
+            resolvedZmpOrderId:
+              checkObj?.zmpOrderId || pendingRef.current.zmpOrderId || "",
+            resolvedTransId: "",
+            resolvedMethod: "COD",
+          });
         }
       } finally {
         handlingRef.current = false;
+        pendingCloseFallbackRef.current = false;
       }
     },
     [finalizeCheckoutOutcome]

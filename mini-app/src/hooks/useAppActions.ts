@@ -1,28 +1,22 @@
 import { useAtom, useAtomValue, useSetAtom } from "jotai";
 import {
-  addressesAtom,
   cartAtom,
   companyInfoAtom,
   customerIdAtom,
-  loyaltyHistoryAtom,
-  ordersAtom,
   quickAddProductAtom,
-  selectedAddressIdAtom,
   supportDefaultTopicAtom,
   supportModalOpenAtom,
   toastMessageAtom,
   userProfileAtom,
   zaloIdAtom,
-  zaloLoginModalAtom,
 } from "@/state/store";
 import { Product } from "@/types";
 import { getProductRegulatoryMeta } from "@/utils/format";
-import { loginWithZaloApi, syncMiniAppPhoneApi } from "@/services/api";
+import { loginWithZaloApi } from "@/services/api";
 import {
   authorize,
   createShortcut,
   getAccessToken,
-  getPhoneNumber,
   getUserInfo,
   openChat,
   openPhone,
@@ -43,11 +37,6 @@ export function useAppActions() {
   const [customerId, setCustomerId] = useAtom(customerIdAtom);
   const [zaloId, setZaloId] = useAtom(zaloIdAtom);
   const [user, setUser] = useAtom(userProfileAtom);
-  const [, setAddresses] = useAtom(addressesAtom);
-  const [, setSelectedAddressId] = useAtom(selectedAddressIdAtom);
-  const [, setOrders] = useAtom(ordersAtom);
-  const [, setLoyaltyHistory] = useAtom(loyaltyHistoryAtom);
-  const setZaloLoginModal = useSetAtom(zaloLoginModalAtom);
   const setQuickAddProduct = useSetAtom(quickAddProductAtom);
   const companyInfo = useAtomValue(companyInfoAtom);
   const setToast = useSetAtom(toastMessageAtom);
@@ -257,80 +246,6 @@ export function useAppActions() {
     return null;
   };
 
-  // Official Zalo Policy 6.5 ("Liên kết tài khoản"):
-  // Performed ONLY after the user is already logged in by default via Access Token,
-  // linking their Zalo phone number with an existing NESPHAR customer / GPP pharmacy account.
-  const linkZaloPhone = async (fallbackPhone?: string) => {
-    let phoneToken = "";
-    let accessToken = "";
-    let directSdkPhone = "";
-    try {
-      await authorize({ scopes: ["scope.userPhonenumber"] }).catch(() => null);
-      const [pVal, aVal] = await Promise.all([
-        getPhoneNumber({}).catch(() => null),
-        getAccessToken({}).catch(() => ""),
-      ]);
-      if (pVal) {
-        phoneToken = pVal.token || "";
-        directSdkPhone = pVal.number || "";
-      }
-      if (typeof aVal === "string") {
-        accessToken = aVal;
-      }
-    } catch {
-      // Fallback to manual account-linking dialog
-    }
-
-    const candidatePhone = directSdkPhone || fallbackPhone || "";
-    if (!candidatePhone && !phoneToken) {
-      setZaloLoginModal({ open: true, mode: "phone" });
-      return false;
-    }
-
-    try {
-      const synced = await syncMiniAppPhoneApi({
-        customerId,
-        zaloId: zaloId || undefined,
-        phone: candidatePhone || undefined,
-        name: user.name,
-        accessToken: accessToken || undefined,
-        phoneToken: phoneToken || undefined,
-      });
-      if (synced?.customer) {
-        setCustomerId(synced.customer.id);
-        setUser({
-          name: synced.customer.name,
-          avatarUrl: synced.customer.avatarUrl || user.avatarUrl || "",
-          avatarInitials: computeInitials(synced.customer.name),
-          zaloLoggedIn: true,
-          welcomeBonusClaimed: Boolean(synced.customer.welcomeBonusClaimed),
-          phone: synced.customer.phone,
-          phoneLinked: true,
-          loyaltyPoints: synced.customer.loyaltyPoints,
-          customerTier: synced.customer.customerTier,
-          customDiscountPercent: synced.customer.customDiscountPercent ?? null,
-          businessName: synced.customer.businessName,
-          birthday: synced.customer.birthday || user.birthday || "",
-        });
-        if (synced.addresses.length > 0) {
-          setAddresses(synced.addresses);
-          const def =
-            synced.addresses.find((a) => a.isDefault) || synced.addresses[0];
-          if (def) setSelectedAddressId(def.id);
-        }
-        if (synced.orders.length > 0) setOrders(synced.orders);
-        if (synced.loyaltyHistory) setLoyaltyHistory(synced.loyaltyHistory);
-        showToast("Liên kết tài khoản NESPHAR thành công!");
-        return true;
-      }
-    } catch {
-      // If server needs phone input when ZALO_APP_SECRET is not set, open Linking modal
-    }
-
-    setZaloLoginModal({ open: true, mode: "phone" });
-    return false;
-  };
-
   return {
     addToCart,
     openQuickAdd,
@@ -340,8 +255,6 @@ export function useAppActions() {
     shareContent,
     pinHomeShortcut,
     syncZaloDisplayProfile,
-    linkZaloPhone,
-    openAccountLinkModal: () => setZaloLoginModal({ open: true, mode: "phone" }),
     openSupportSheet: (defaultTopicOrEvent?: unknown) => {
       if (
         defaultTopicOrEvent === "tu-van" ||

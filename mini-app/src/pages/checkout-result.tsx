@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useAtom, useAtomValue } from "jotai";
 import { CheckoutSDK } from "zmp-sdk/apis";
@@ -13,6 +13,7 @@ import {
   customerIdAtom,
   loyaltyHistoryAtom,
   ordersAtom,
+  pendingCheckoutSessionAtom,
   userProfileAtom,
 } from "@/state/store";
 import { syncZaloCheckoutResultApi } from "@/services/api";
@@ -26,23 +27,38 @@ const CheckoutResultPage: React.FC = () => {
   const [, setOrders] = useAtom(ordersAtom);
   const [, setUser] = useAtom(userProfileAtom);
   const [, setLoyaltyHistory] = useAtom(loyaltyHistoryAtom);
+  const [pendingCheckout] = useAtom(pendingCheckoutSessionAtom);
   const { showToast } = useAppActions();
 
-  const statusParam = (searchParams.get("status") || "pending") as
+  const rawStatus = searchParams.get("status");
+  const statusParam = (rawStatus || "pending") as
     | "success"
     | "pending"
     | "fail";
-  const orderId = searchParams.get("orderId") || "";
-  const orderCode = searchParams.get("code") || "";
-  const zmpOrderId = searchParams.get("zmpOrderId") || "";
+  const rawOrderId = searchParams.get("orderId") || "";
+  const isLocalOrderParam =
+    rawOrderId.startsWith("ord-") || rawOrderId.startsWith("ORD-");
+  const orderId = isLocalOrderParam
+    ? rawOrderId
+    : pendingCheckout?.localOrderId || "";
+  const orderCode =
+    searchParams.get("code") || pendingCheckout?.orderCode || "";
+  const zmpOrderId =
+    searchParams.get("zmpOrderId") ||
+    (!isLocalOrderParam ? rawOrderId : "") ||
+    pendingCheckout?.zmpOrderId ||
+    "";
   const method = searchParams.get("method") || "COD";
   const subReason = searchParams.get("sub") || "";
 
   const [checking, setChecking] = useState(false);
+  const autoCheckedRef = useRef(false);
 
-  const handleRecheckTransaction = async () => {
+  const handleRecheckTransaction = useCallback(async (silent = false) => {
     if (!zmpOrderId) {
-      showToast("Đang đồng bộ danh sách đơn hàng mới nhất");
+      if (!silent) {
+        showToast("Đang đồng bộ danh sách đơn hàng mới nhất");
+      }
       window.dispatchEvent(new Event("nesphar:refresh-bootstrap"));
       return;
     }
@@ -72,21 +88,44 @@ const CheckoutResultPage: React.FC = () => {
       const nextStatus = code === 1 ? "success" : code < 0 ? "fail" : "pending";
       const nextParams = new URLSearchParams(searchParams);
       nextParams.set("status", nextStatus);
+      if (zmpOrderId) nextParams.set("zmpOrderId", zmpOrderId);
       setSearchParams(nextParams, { replace: true });
 
-      if (code === 1) {
-        showToast("Giao dịch đã được xác nhận thanh toán thành công!");
-      } else if (code === 0) {
-        showToast("Đơn hàng COD đang ở trạng thái chờ thanh toán khi nhận hàng");
-      } else {
-        showToast("Giao dịch thanh toán không thành công hoặc đã hủy");
+      if (!silent) {
+        if (code === 1) {
+          showToast("Giao dịch đã được xác nhận thanh toán thành công!");
+        } else if (code === 0) {
+          showToast("Đơn hàng COD đang ở trạng thái chờ thanh toán khi nhận hàng");
+        } else {
+          showToast("Giao dịch thanh toán không thành công hoặc đã hủy");
+        }
       }
     } catch {
-      showToast("Không thể truy vấn trạng thái Checkout SDK ngoài môi trường Zalo");
+      if (!silent) {
+        showToast("Không thể truy vấn trạng thái Checkout SDK ngoài môi trường Zalo");
+      }
     } finally {
       setChecking(false);
     }
-  };
+  }, [
+    customerId,
+    method,
+    orderId,
+    searchParams,
+    setLoyaltyHistory,
+    setOrders,
+    setSearchParams,
+    setUser,
+    showToast,
+    zmpOrderId,
+  ]);
+
+  useEffect(() => {
+    if (!rawStatus && zmpOrderId && !autoCheckedRef.current) {
+      autoCheckedRef.current = true;
+      void handleRecheckTransaction(true);
+    }
+  }, [handleRecheckTransaction, rawStatus, zmpOrderId]);
 
   const isSuccess = statusParam === "success";
   const isFail = statusParam === "fail";
@@ -185,7 +224,7 @@ const CheckoutResultPage: React.FC = () => {
             <button
               type="button"
               disabled={checking}
-              onClick={handleRecheckTransaction}
+              onClick={() => void handleRecheckTransaction(false)}
               className="mt-3.5 inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-[#DCE1F0] bg-[#FAFBFF] px-4 py-2.5 text-[13.5px] font-bold text-[#0201FD]"
             >
               <RefreshCw size={15} className={checking ? "animate-spin" : ""} />

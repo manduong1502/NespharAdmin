@@ -13,7 +13,6 @@ import {
   Headset,
   Info,
   Layers,
-  Link2,
   MapPin,
   Package,
   RefreshCw,
@@ -61,7 +60,6 @@ const ProfilePage: React.FC = () => {
     openSupportSheet,
     showToast,
     syncZaloDisplayProfile,
-    linkZaloPhone,
   } = useAppActions();
 
   const [tierModalOpen, setTierModalOpen] = useState(false);
@@ -212,18 +210,23 @@ const ProfilePage: React.FC = () => {
                 {user.name}
               </p>
 
-              {user.phoneLinked && user.phone ? (
+              {user.phone ? (
                 <p className="tabular-nums mt-0.5 text-[13px] text-[#D6E2FF]">
-                  Tài khoản liên kết: {user.phone}
+                  SĐT liên hệ: {user.phone}
                 </p>
               ) : (
                 <button
                   type="button"
-                  onClick={() => void linkZaloPhone()}
+                  onClick={() => {
+                    setEditName(user.name);
+                    setEditPhone(user.phone);
+                    setEditBirthday(user.birthday || "");
+                    setEditModalOpen(true);
+                  }}
                   className="mt-1 inline-flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-0.5 text-[11.5px] font-semibold text-white hover:bg-white/25"
                 >
-                  <Link2 size={11} />
-                  <span>Liên kết tài khoản</span>
+                  <Edit3 size={11} />
+                  <span>Cập nhật thông tin hồ sơ</span>
                 </button>
               )}
 
@@ -257,17 +260,6 @@ const ProfilePage: React.FC = () => {
               <span>Xem quyền lợi & Nhóm khách hàng</span>
               <ArrowRight size={14} />
             </button>
-
-            {!user.phoneLinked && (
-              <button
-                type="button"
-                onClick={() => void linkZaloPhone()}
-                className="inline-flex items-center gap-1 rounded-lg bg-white/15 px-2.5 py-1 text-[11.5px] font-semibold text-white hover:bg-white/25"
-              >
-                <Link2 size={12} />
-                <span>Liên kết tài khoản</span>
-              </button>
-            )}
           </div>
         </section>
 

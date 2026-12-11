@@ -28,6 +28,7 @@ const AddressesPage: React.FC = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const fromCheckout = searchParams.get("from") === "checkout";
+  const autoNew = searchParams.get("autoNew") === "1";
 
   const customerId = useAtomValue(customerIdAtom);
   const zaloId = useAtomValue(zaloIdAtom);
@@ -35,7 +36,9 @@ const AddressesPage: React.FC = () => {
   const [selectedId, setSelectedId] = useAtom(selectedAddressIdAtom);
   const { showToast } = useAppActions();
 
-  const [modalOpen, setModalOpen] = useState(false);
+  const [modalOpen, setModalOpen] = useState(
+    () => autoNew || (fromCheckout && addresses.length === 0)
+  );
   const [recipientName, setRecipientName] = useState("");
   const [phone, setPhone] = useState("");
   const [street, setStreet] = useState("");
@@ -112,6 +115,9 @@ const AddressesPage: React.FC = () => {
         setStreet("");
         setWard("");
         showToast("Đã thêm địa chỉ nhận hàng mới");
+        if (fromCheckout) {
+          navigate(-1);
+        }
         return;
       }
     } catch {
@@ -130,6 +136,9 @@ const AddressesPage: React.FC = () => {
     setStreet("");
     setWard("");
     showToast("Đã thêm địa chỉ nhận hàng mới");
+    if (fromCheckout) {
+      navigate(-1);
+    }
   };
 
   return (
