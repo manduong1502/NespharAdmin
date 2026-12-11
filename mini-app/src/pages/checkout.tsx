@@ -7,9 +7,7 @@ import {
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
-  LogIn,
   MapPin,
-  PhoneCall,
   ShieldCheck,
   Wallet,
 } from "lucide-react";
@@ -53,7 +51,7 @@ const CheckoutPage: React.FC = () => {
   const [orders, setOrders] = useAtom(ordersAtom);
   const [, setPendingCheckout] = useAtom(pendingCheckoutSessionAtom);
   const [notifications, setNotifications] = useAtom(notificationsAtom);
-  const { showToast, loginWithZalo, linkZaloPhone } = useAppActions();
+  const { showToast } = useAppActions();
 
   const paymentMethod = "cod" as const;
   const [note, setNote] = useState("");
@@ -63,15 +61,6 @@ const CheckoutPage: React.FC = () => {
     addresses.find((a) => a.id === selectedAddressId) ||
     addresses.find((a) => a.isDefault) ||
     addresses[0];
-
-  // Zalo User Intent compliant phone authorization: ONLY triggered when user taps button during checkout
-  const handleLinkZaloPhone = async () => {
-    if (!user.zaloLoggedIn) {
-      await loginWithZalo();
-      return;
-    }
-    await linkZaloPhone(activeAddress?.phone);
-  };
 
   const handlePlaceOrder = async () => {
     if (!activeAddress) {
@@ -133,8 +122,99 @@ const CheckoutPage: React.FC = () => {
           });
 
           try {
-            const zmpRes = await CheckoutSDK.createOrder(apiRes.zaloCheckout.payload);
-            const zmpOrderId = String(zmpRes?.orderId || "").trim();
+            type CreateRaceOutcome =
+              | { kind: "resolved"; res: { orderId?: string } | undefined }
+              | { kind: "intercepted"; zmpOrderId: string }
+              | { kind: "timeout" };
+
+            const outcome = await new Promise<CreateRaceOutcome>((resolve, reject) => {
+              let settled = false;
+
+              const onOrderCreated = (ev: Event) => {
+                const detail = (ev as CustomEvent<{ ok?: boolean; zmpOrderId?: string }>)
+                  .detail;
+                if (detail?.ok && detail.zmpOrderId) {
+                  // Wait 850ms so zmp-sdk dispatches OPEN_INAPP bottomSheet, then release UI even if iOS OPEN_INAPP never invokes callback
+                  setTimeout(() => {
+                    if (!settled) {
+                      settled = true;
+                      cleanup();
+                      resolve({
+                        kind: "intercepted",
+                        zmpOrderId: String(detail.zmpOrderId),
+                      });
+                    }
+                  }, 850);
+                }
+              };
+
+              const hardTimer = setTimeout(() => {
+                if (!settled) {
+                  settled = true;
+                  cleanup();
+                  resolve({ kind: "timeout" });
+                }
+              }, 7000);
+
+              function cleanup() {
+                clearTimeout(hardTimer);
+                window.removeEventListener(
+                  "nesphar:zmp-order-created",
+                  onOrderCreated
+                );
+              }
+
+              window.addEventListener("nesphar:zmp-order-created", onOrderCreated);
+
+              CheckoutSDK.createOrder(apiRes.zaloCheckout!.payload!)
+                .then((res) => {
+                  if (!settled) {
+                    settled = true;
+                    cleanup();
+                    resolve({ kind: "resolved", res });
+                  }
+                })
+                .catch((err) => {
+                  if (!settled) {
+                    settled = true;
+                    cleanup();
+                    reject(err);
+                  }
+                });
+            });
+
+            if (outcome.kind === "intercepted") {
+              setSubmitting(false);
+              return;
+            }
+
+            if (outcome.kind === "timeout") {
+              const synced = await syncZaloCheckoutResultApi(apiRes.order.id, {
+                customerId: effectiveCustId,
+                resultCode: -1,
+                reason: "Quá thời gian mở bảng thanh toán Zalo Checkout SDK",
+              });
+              if (synced?.orders) setOrders(synced.orders);
+              if (typeof synced?.loyaltyPoints === "number") {
+                setUser({ loyaltyPoints: synced.loyaltyPoints });
+              }
+              if (synced?.loyaltyHistory) {
+                setLoyaltyHistory(synced.loyaltyHistory);
+              }
+              setPendingCheckout(null);
+              setSubmitting(false);
+              showToast(
+                "Không mở được cổng thanh toán Zalo, vui lòng kiểm tra cấu hình phương thức thanh toán và thử lại"
+              );
+              navigate(
+                `/checkout-result?status=fail&orderId=${encodeURIComponent(
+                  apiRes.order.id
+                )}&code=${encodeURIComponent(apiRes.order.code)}`
+              );
+              return;
+            }
+
+            const zmpOrderId = String(outcome.res?.orderId || "").trim();
 
             if (zmpOrderId) {
               setPendingCheckout({
@@ -410,33 +490,6 @@ const CheckoutPage: React.FC = () => {
               <ChevronRight size={16} />
             </button>
           </div>
-
-          {/* User Intent Phone Confirmation (Contract Clause 4.1 Zalo Compliance) */}
-          <div className="mt-3 flex items-center justify-between gap-2 rounded-xl bg-[#EDF2FF] px-3 py-2.5">
-            <div className="flex items-center gap-2 text-[13px] font-medium text-[#0201FD]">
-              {user.phoneLinked ? (
-                <>
-                  <CheckCircle2 size={16} className="shrink-0 text-[#0201FD]" />
-                  <span>Đã liên kết SĐT Zalo nhận thông báo hành trình đơn</span>
-                </>
-              ) : (
-                <>
-                  <PhoneCall size={15} className="shrink-0 text-[#0201FD]" />
-                  <span>Liên kết SĐT Zalo để tích điểm & nhận tin giao hàng</span>
-                </>
-              )}
-            </div>
-
-            {!user.phoneLinked && (
-              <button
-                type="button"
-                onClick={handleLinkZaloPhone}
-                className="shrink-0 rounded-lg bg-[#0201FD] px-2.5 py-1 text-[12.5px] font-bold text-white"
-              >
-                Đồng bộ SĐT
-              </button>
-            )}
-          </div>
         </section>
 
         {/* Order Items Summary */}
@@ -513,62 +566,36 @@ const CheckoutPage: React.FC = () => {
 
         {/* Loyalty Points Redemption Section */}
         <section className="rounded-xl border border-[#DCE1F0] bg-white p-3.5">
-          {user.zaloLoggedIn ? (
-            <div className="flex items-center justify-between gap-3">
-              <div className="flex items-center gap-2.5">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EDF2FF] text-[#0201FD]">
-                  <Award size={18} />
-                </span>
-                <div>
-                  <p className="text-[13.5px] font-bold text-[#121833]">
-                    Ví điểm thành viên ({user.loyaltyPoints} điểm)
-                  </p>
-                  <p className="text-[12px] text-[#3E486B]">
-                    {summary.maxRedeemablePoints > 0
-                      ? `Dùng ${summary.maxRedeemablePoints} điểm giảm trực tiếp ${formatVnd(
-                          summary.maxRedeemablePoints * 1000
-                        )}`
-                      : "Chưa đủ điểm đổi ưu đãi • Đơn này tích thêm điểm mới"}
-                  </p>
-                </div>
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5">
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EDF2FF] text-[#0201FD]">
+                <Award size={18} />
+              </span>
+              <div>
+                <p className="text-[13.5px] font-bold text-[#121833]">
+                  Ví điểm thành viên ({user.loyaltyPoints} điểm)
+                </p>
+                <p className="text-[12px] text-[#3E486B]">
+                  {summary.maxRedeemablePoints > 0
+                    ? `Dùng ${summary.maxRedeemablePoints} điểm giảm trực tiếp ${formatVnd(
+                        summary.maxRedeemablePoints * 1000
+                      )}`
+                    : "Chưa đủ điểm đổi ưu đãi • Đơn này tích thêm điểm mới"}
+                </p>
               </div>
-              {summary.maxRedeemablePoints > 0 && (
-                <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[#EDF2FF] px-2.5 py-1.5 text-[12px] font-bold text-[#0201FD]">
-                  <input
-                    type="checkbox"
-                    checked={usePoints}
-                    onChange={(e) => setUsePoints(e.target.checked)}
-                    className="h-4 w-4 accent-[#0201FD]"
-                  />
-                  <span>Dùng điểm</span>
-                </label>
-              )}
             </div>
-          ) : (
-            <div className="flex items-center justify-between gap-2.5">
-              <div className="flex min-w-0 items-center gap-2.5">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EDF2FF] text-[#0201FD]">
-                  <Award size={18} />
-                </span>
-                <div className="min-w-0">
-                  <p className="text-[13.5px] font-bold text-[#121833]">
-                    Đăng nhập Zalo nhận +50 điểm (= 50.000đ)
-                  </p>
-                  <p className="truncate text-[12px] text-[#3E486B]">
-                    Dùng điểm giảm ngay cho đơn hàng này
-                  </p>
-                </div>
-              </div>
-              <button
-                type="button"
-                onClick={() => void loginWithZalo()}
-                className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-[#0201FD] px-3 py-1.5 text-[12px] font-bold text-white"
-              >
-                <LogIn size={13} />
-                <span>Đăng nhập</span>
-              </button>
-            </div>
-          )}
+            {summary.maxRedeemablePoints > 0 && (
+              <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg bg-[#EDF2FF] px-2.5 py-1.5 text-[12px] font-bold text-[#0201FD]">
+                <input
+                  type="checkbox"
+                  checked={usePoints}
+                  onChange={(e) => setUsePoints(e.target.checked)}
+                  className="h-4 w-4 accent-[#0201FD]"
+                />
+                <span>Dùng điểm</span>
+              </label>
+            )}
+          </div>
         </section>
 
         {/* Final Totals */}

@@ -2,7 +2,15 @@ import fs from "node:fs";
 import path from "node:path";
 import cors from "cors";
 import express from "express";
-import { db, initSchema, nowIsoLocal, UPLOADS_DIR } from "./db/database";
+import {
+  computeBirthdayMeta,
+  db,
+  initSchema,
+  nowIsoLocal,
+  todayDateOnly,
+  UPLOADS_DIR,
+} from "./db/database";
+import { dispatchOperationalAlert } from "./services/alertService";
 import { seedInitialData } from "./db/seed";
 import {
   createRateLimiter,
@@ -68,13 +76,18 @@ app.use(
     index: false,
     setHeaders: (res, filePath) => {
       res.setHeader("X-Content-Type-Options", "nosniff");
-      res.setHeader(
-        "Content-Security-Policy",
-        "default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; sandbox"
-      );
-      if (filePath.endsWith(".pdf")) {
+      if (filePath.toLowerCase().endsWith(".pdf")) {
         res.setHeader("Content-Type", "application/pdf");
         res.setHeader("Content-Disposition", "inline");
+        res.setHeader(
+          "Content-Security-Policy",
+          "default-src 'self'; object-src 'self'; img-src 'self' data:; style-src 'unsafe-inline'; frame-ancestors 'self' https://*.zdn.vn https://*.zalo.me"
+        );
+      } else {
+        res.setHeader(
+          "Content-Security-Policy",
+          "default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; sandbox"
+        );
       }
     },
   })
@@ -142,9 +155,9 @@ app.get(["/dieu-khoan-su-dung", "/chinh-sach-bao-mat"], (_req, res) => {
     <p>Ứng dụng cung cấp tra cứu danh mục sản phẩm chăm sóc sức khỏe, vật tư y tế, mỹ phẩm và dược phẩm phân phối chính hãng. Các mặt hàng thuộc nhóm Thuốc kê đơn (Rx) không mở bán lẻ trực tuyến mà chỉ hiển thị thông tin tham khảo và kết nối Dược sĩ chuyên môn tư vấn qua Zalo OA. Đơn hàng áp dụng hình thức thanh toán trực tiếp khi nhận hàng (COD).</p>
     <h2>2. Các quyền truy cập và dữ liệu cá nhân thu thập</h2>
     <ul>
-      <li><strong>Thông tin cơ bản Zalo (ID, Tên hiển thị, Ảnh đại diện):</strong> Chỉ thu thập khi người dùng chủ động nhấn nút Đăng nhập để tạo hồ sơ thành viên, tích điểm thưởng và xem lịch sử đơn hàng.</li>
-      <li><strong>Số điện thoại liên kết Zalo:</strong> Chỉ thu thập khi người dùng chủ động nhấn Đồng bộ SĐT tại màn hình Đặt hàng để xác nhận người nhận hàng COD và liên hệ giao vận.</li>
-      <li><strong>Địa chỉ nhận hàng:</strong> Do người dùng tự nhập để phục vụ giao nhận đơn hàng.</li>
+      <li><strong>Định danh phiên Zalo (Access Token &amp; ID người dùng):</strong> Xác thực mặc định theo chuẩn Zalo Mini App để lưu trữ giỏ hàng, lịch sử đơn hàng và Ví tích điểm thành viên. Tên hiển thị và ảnh đại diện Zalo chỉ đồng bộ khi người dùng chủ động cấp quyền trong mục Hồ sơ cá nhân.</li>
+      <li><strong>Liên kết tài khoản có sẵn (Chính sách 6.5):</strong> Chỉ thực hiện sau khi người dùng đã xác thực vào ứng dụng và chủ động chọn "Liên kết tài khoản" để đối chiếu hồ sơ Khách hàng / Nhà thuốc GPP có sẵn tại NESPHAR.</li>
+      <li><strong>Địa chỉ nhận hàng &amp; Ngày sinh (tùy chọn):</strong> Do người dùng tự nhập để phục vụ giao nhận đơn hàng COD và chăm sóc ưu đãi sinh nhật.</li>
     </ul>
     <h2>3. Mục đích sử dụng, Lưu trữ &amp; Cam kết bảo mật (Nghị định 13/2023/NĐ-CP)</h2>
     <p>Dữ liệu cá nhân chỉ được sử dụng nội bộ tại Công ty TNHH Dược Phẩm NESPHAR để xử lý đơn hàng, giao vận và chăm sóc khách hàng; tuyệt đối không chia sẻ hoặc bán cho bên thứ ba ngoài đơn vị vận chuyển thực hiện giao đơn.</p>
@@ -218,6 +231,73 @@ const server = app.listen(PORT, "0.0.0.0", () => {
     }`
   );
 });
+
+// Automatic daily Customer Birthday Reminder check (dispatches once per day when due birthdays exist)
+function runDailyBirthdayReminderCheck(): void {
+  try {
+    const today = todayDateOnly();
+    const lastRow = db
+      .prepare(
+        `SELECT value_json FROM system_settings WHERE key = 'birthday_reminder_last_date'`
+      )
+      .get() as { value_json: string } | undefined;
+    if (lastRow && lastRow.value_json === JSON.stringify(today)) {
+      return;
+    }
+
+    const rows = db
+      .prepare(
+        `SELECT id, name, business_name, phone, birthday, birthday_reminder_enabled, birthday_reminder_days, birthday_note, birthday_greeted_year
+         FROM customers
+         WHERE birthday != '' AND birthday_reminder_enabled = 1`
+      )
+      .all() as Array<Record<string, unknown>>;
+
+    const dueList = rows
+      .map((c) => {
+        const meta = computeBirthdayMeta({
+          birthday: String(c.birthday || ""),
+          reminderEnabled: Boolean(Number(c.birthday_reminder_enabled ?? 1)),
+          reminderDays: Number(c.birthday_reminder_days ?? 7),
+          greetedYear: Number(c.birthday_greeted_year || 0),
+        });
+        return { c, meta };
+      })
+      .filter((x) => x.meta.isBirthdayDue && !x.meta.greetedThisYear);
+
+    db.prepare(
+      `INSERT INTO system_settings (key, value_json)
+       VALUES ('birthday_reminder_last_date', ?)
+       ON CONFLICT(key) DO UPDATE SET value_json = excluded.value_json`
+    ).run(JSON.stringify(today));
+
+    if (dueList.length > 0) {
+      dispatchOperationalAlert(
+        "BIRTHDAY_REMINDER",
+        [
+          `🎂 [NHẮC HẸN SINH NHẬT KHÁCH HÀNG — ${today}]`,
+          `Có ${dueList.length} khách hàng đang đến kỳ chúc mừng sinh nhật:`,
+          ...dueList.slice(0, 12).map(({ c, meta }) => {
+            const label = String(c.business_name || c.name);
+            const when = meta.isBirthdayToday
+              ? "HÔM NAY!"
+              : `còn ${meta.daysUntilBirthday} ngày (${meta.birthdayDisplay.slice(0, 5)})`;
+            const note = String(c.birthday_note || "").trim();
+            return `• ${label} (${c.phone || "Chưa có SĐT"}) — ${when}${
+              note ? ` | Ghi chú: ${note}` : ""
+            }`;
+          }),
+        ],
+        { date: today, dueCount: dueList.length }
+      );
+    }
+  } catch (err) {
+    console.error("[Birthday Reminder Check Error]:", err);
+  }
+}
+
+setTimeout(runDailyBirthdayReminderCheck, 15_000).unref();
+setInterval(runDailyBirthdayReminderCheck, 6 * 60 * 60_000).unref();
 
 // Anti-Slowloris & R-U-Dead-Yet HTTP socket timeouts
 server.keepAliveTimeout = 5_000;

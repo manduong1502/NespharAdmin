@@ -3,8 +3,10 @@ import path from "node:path";
 import { Router } from "express";
 import multer from "multer";
 import {
+  computeBirthdayMeta,
   db,
   logAudit,
+  normalizeBirthdayIso,
   nowIsoLocal,
   recordLoyaltyTransaction,
   revertOrderLoyaltyIfNeeded,
@@ -69,7 +71,10 @@ const storage = multer.diskStorage({
       .replace(/[\u0300-\u036f]/g, "")
       .replace(/[^a-zA-Z0-9_-]/g, "-")
       .slice(0, 40);
-    cb(null, `${Date.now()}-${base || "nesphar"}${ext}`);
+    cb(
+      null,
+      `${Date.now()}-${Math.random().toString(36).slice(2, 6)}-${base || "nesphar"}${ext}`
+    );
   },
 });
 
@@ -695,6 +700,23 @@ adminRouter.get("/products", requireAuth, (_req, res) => {
       registrationNo: String(p.registration_no),
       declarationDocUrl: String(p.declaration_doc_url || ""),
       declarationDocName: String(p.declaration_doc_name || ""),
+      declarationDocs: (() => {
+        const docs = safeJson<
+          Array<{ url: string; name: string; type?: "image" | "pdf" }>
+        >(String(p.declaration_docs_json || "[]"), []);
+        if (docs.length > 0) return docs;
+        if (p.declaration_doc_url) {
+          const u = String(p.declaration_doc_url);
+          return [
+            {
+              url: u,
+              name: String(p.declaration_doc_name || "Giấy công bố SP"),
+              type: /\.pdf($|\?)/i.test(u) ? "pdf" : "image",
+            },
+          ];
+        }
+        return [];
+      })(),
       baseUnit: String(p.base_unit),
       specification: String(p.specification),
       costPrice: Number(p.cost_price),
@@ -756,9 +778,37 @@ adminRouter.post(
       Array.isArray(b.allowedTiers) && b.allowedTiers.length > 0
         ? b.allowedTiers
         : ["retail", "clinic", "pharmacy", "distributor"];
-    const imageUrl = String(b.imageUrl || "/uploads/media/prod-liver.jpg");
-    const gallery =
-      Array.isArray(b.gallery) && b.gallery.length > 0 ? b.gallery : [imageUrl];
+    const rawGallery = Array.isArray(b.gallery)
+      ? b.gallery.map((u: unknown) => String(u || "").trim()).filter(Boolean)
+      : [];
+    const imageUrl = String(b.imageUrl || rawGallery[0] || "/uploads/media/prod-liver.jpg");
+    const gallery = Array.from(new Set([imageUrl, ...rawGallery].filter(Boolean)));
+    const rawDocs = Array.isArray(b.declarationDocs)
+      ? b.declarationDocs
+          .filter((d: Record<string, unknown>) => d && d.url)
+          .map((d: Record<string, unknown>) => ({
+            url: String(d.url),
+            name: String(d.name || "Giấy công bố SP"),
+            type:
+              d.type === "pdf" || /\.pdf($|\?)/i.test(String(d.url))
+                ? "pdf"
+                : "image",
+          }))
+      : [];
+    const primaryDocUrl = String(b.declarationDocUrl || rawDocs[0]?.url || "");
+    const primaryDocName = String(b.declarationDocName || rawDocs[0]?.name || "");
+    const declarationDocs =
+      rawDocs.length > 0
+        ? rawDocs
+        : primaryDocUrl
+          ? [
+              {
+                url: primaryDocUrl,
+                name: primaryDocName || "Giấy công bố SP",
+                type: /\.pdf($|\?)/i.test(primaryDocUrl) ? "pdf" : "image",
+              },
+            ]
+          : [];
     const tags = Array.isArray(b.tags) ? b.tags.map(String) : [];
     const isPrescription = Boolean(b.isPrescription) || tags.includes("nhom-thuoc-ke-don");
     const promoBadge = String(b.promoBadge || "").trim();
@@ -768,7 +818,7 @@ adminRouter.post(
       db.prepare(`
         INSERT INTO products (
           id, sku, name, category_id, brand, manufacturer, supplier, origin,
-          registration_no, declaration_doc_url, declaration_doc_name, base_unit, specification,
+          registration_no, declaration_doc_url, declaration_doc_name, declaration_docs_json, base_unit, specification,
           cost_price, retail_price, original_price, min_stock_alert, image_url, gallery_json,
           unit_options_json, allowed_tiers_json, tags_json, is_prescription, promo_badge, volume_tiers_json,
           is_visible, is_new, is_best_seller,
@@ -776,7 +826,7 @@ adminRouter.post(
           target_users, storage_note, disclaimer, updated_at
         ) VALUES (
           ?, ?, ?, ?, ?, ?, ?, ?,
-          ?, ?, ?, ?, ?,
+          ?, ?, ?, ?, ?, ?,
           ?, ?, ?, ?, ?, ?,
           ?, ?, ?, ?, ?, ?,
           ?, ?, ?, ?,
@@ -793,8 +843,9 @@ adminRouter.post(
         String(b.supplier || ""),
         String(b.origin || "Việt Nam"),
         String(b.registrationNo || ""),
-        String(b.declarationDocUrl || ""),
-        String(b.declarationDocName || ""),
+        primaryDocUrl,
+        primaryDocName,
+        JSON.stringify(declarationDocs),
         String(b.baseUnit || "Hộp"),
         String(b.specification || ""),
         Number(b.costPrice || 0),
@@ -883,10 +934,39 @@ adminRouter.put(
     }
 
     const ts = nowIsoLocal();
-    const imageUrl = String(b.imageUrl ?? existing.image_url);
-    const gallery = Array.isArray(b.gallery)
-      ? b.gallery
+    const rawGallery = Array.isArray(b.gallery)
+      ? b.gallery.map((u: unknown) => String(u || "").trim()).filter(Boolean)
+      : null;
+    const imageUrl = String(
+      b.imageUrl || (rawGallery && rawGallery[0]) || existing.image_url
+    );
+    const gallery = rawGallery
+      ? Array.from(new Set([imageUrl, ...rawGallery].filter(Boolean)))
       : safeJson<string[]>(String(existing.gallery_json || "[]"), [imageUrl]);
+
+    const nextDeclarationDocs = Array.isArray(b.declarationDocs)
+      ? b.declarationDocs
+          .filter((d: Record<string, unknown>) => d && d.url)
+          .map((d: Record<string, unknown>) => ({
+            url: String(d.url),
+            name: String(d.name || "Giấy công bố SP"),
+            type:
+              d.type === "pdf" || /\.pdf($|\?)/i.test(String(d.url))
+                ? "pdf"
+                : "image",
+          }))
+      : safeJson<Array<{ url: string; name: string; type?: string }>>(
+          String(existing.declaration_docs_json || "[]"),
+          []
+        );
+    const nextPrimaryDocUrl =
+      b.declarationDocs !== undefined
+        ? String(nextDeclarationDocs[0]?.url || b.declarationDocUrl || "")
+        : String(b.declarationDocUrl ?? existing.declaration_doc_url);
+    const nextPrimaryDocName =
+      b.declarationDocs !== undefined
+        ? String(nextDeclarationDocs[0]?.name || b.declarationDocName || "")
+        : String(b.declarationDocName ?? existing.declaration_doc_name);
 
     db.prepare(`
       UPDATE products SET
@@ -900,6 +980,7 @@ adminRouter.put(
         registration_no = ?,
         declaration_doc_url = ?,
         declaration_doc_name = ?,
+        declaration_docs_json = ?,
         base_unit = ?,
         specification = ?,
         cost_price = ?,
@@ -936,8 +1017,9 @@ adminRouter.put(
       String(b.supplier ?? existing.supplier),
       String(b.origin ?? existing.origin),
       String(b.registrationNo ?? existing.registration_no),
-      String(b.declarationDocUrl ?? existing.declaration_doc_url),
-      String(b.declarationDocName ?? existing.declaration_doc_name),
+      nextPrimaryDocUrl,
+      nextPrimaryDocName,
+      JSON.stringify(nextDeclarationDocs),
       String(b.baseUnit ?? existing.base_unit),
       String(b.specification ?? existing.specification),
       nextCost,
@@ -2107,6 +2189,16 @@ adminRouter.get("/customers", requireAuth, (_req, res) => {
     const addresses = addrStmt.all(cid);
     const recentOrders = ordStmt.all(cid);
 
+    const bdayMeta = computeBirthdayMeta({
+      birthday: String(c.birthday || ""),
+      reminderEnabled:
+        c.birthday_reminder_enabled === undefined
+          ? true
+          : Boolean(Number(c.birthday_reminder_enabled)),
+      reminderDays: Number(c.birthday_reminder_days ?? 7),
+      greetedYear: Number(c.birthday_greeted_year || 0),
+    });
+
     return {
       id: cid,
       zaloId: c.zalo_id ? String(c.zalo_id) : null,
@@ -2115,6 +2207,20 @@ adminRouter.get("/customers", requireAuth, (_req, res) => {
       name: String(c.name),
       phone: String(c.phone),
       email: String(c.email),
+      birthday: bdayMeta.birthday,
+      birthdayDisplay: bdayMeta.birthdayDisplay,
+      birthdayReminderEnabled:
+        c.birthday_reminder_enabled === undefined
+          ? true
+          : Boolean(Number(c.birthday_reminder_enabled)),
+      birthdayReminderDays: Number(c.birthday_reminder_days ?? 7),
+      birthdayNote: String(c.birthday_note || ""),
+      birthdayGreetedYear: Number(c.birthday_greeted_year || 0),
+      daysUntilBirthday: bdayMeta.daysUntilBirthday,
+      nextBirthdayDate: bdayMeta.nextBirthdayDate,
+      isBirthdayToday: bdayMeta.isBirthdayToday,
+      isBirthdayDue: bdayMeta.isBirthdayDue,
+      greetedThisYear: bdayMeta.greetedThisYear,
       customerTier: String(c.customer_tier),
       customDiscountPercent:
         c.custom_discount_percent !== null ? Number(c.custom_discount_percent) : null,
@@ -2155,15 +2261,20 @@ adminRouter.post(
 
     db.prepare(`
       INSERT INTO customers (
-        id, name, phone, email, customer_tier, custom_discount_percent,
+        id, name, phone, email, birthday, birthday_reminder_enabled, birthday_reminder_days, birthday_note,
+        customer_tier, custom_discount_percent,
         business_name, tax_code, gpp_license_no, loyalty_points, assigned_staff_id,
         notes, phone_linked, created_at, updated_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?)
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?)
     `).run(
       id,
       String(b.name).trim(),
       cleanPhone,
       String(b.email || "").trim(),
+      normalizeBirthdayIso(b.birthday),
+      b.birthdayReminderEnabled === false ? 0 : 1,
+      Math.max(0, Math.min(60, Number(b.birthdayReminderDays ?? 7))),
+      String(b.birthdayNote || "").trim(),
       String(b.customerTier || "retail"),
       b.customDiscountPercent !== undefined && b.customDiscountPercent !== ""
         ? Number(b.customDiscountPercent)
@@ -2215,11 +2326,36 @@ adminRouter.put(
     const prevPoints = Number(existing.loyalty_points || 0);
     const nextPoints = Math.max(0, Math.floor(Number(b.loyaltyPoints ?? existing.loyalty_points)));
 
+    const nextBirthday =
+      b.birthday !== undefined
+        ? normalizeBirthdayIso(b.birthday)
+        : String(existing.birthday || "");
+    const nextReminderEnabled =
+      b.birthdayReminderEnabled !== undefined
+        ? b.birthdayReminderEnabled
+          ? 1
+          : 0
+        : existing.birthday_reminder_enabled === undefined
+          ? 1
+          : Number(existing.birthday_reminder_enabled);
+    const nextReminderDays =
+      b.birthdayReminderDays !== undefined
+        ? Math.max(0, Math.min(60, Number(b.birthdayReminderDays)))
+        : Number(existing.birthday_reminder_days ?? 7);
+    const nextBirthdayNote =
+      b.birthdayNote !== undefined
+        ? String(b.birthdayNote).trim()
+        : String(existing.birthday_note || "");
+
     db.prepare(`
       UPDATE customers SET
         name = ?,
         phone = ?,
         email = ?,
+        birthday = ?,
+        birthday_reminder_enabled = ?,
+        birthday_reminder_days = ?,
+        birthday_note = ?,
         customer_tier = ?,
         custom_discount_percent = ?,
         business_name = ?,
@@ -2234,6 +2370,10 @@ adminRouter.put(
       String(b.name ?? existing.name).trim(),
       String(b.phone ?? existing.phone).replace(/\D/g, ""),
       String(b.email ?? existing.email).trim(),
+      nextBirthday,
+      nextReminderEnabled,
+      nextReminderDays,
+      nextBirthdayNote,
       nextTier,
       b.customDiscountPercent !== undefined
         ? b.customDiscountPercent === null || b.customDiscountPercent === ""
@@ -2292,6 +2432,101 @@ adminRouter.put(
     });
 
     res.json({ ok: true });
+  }
+);
+
+adminRouter.post(
+  "/customers/:id/birthday-greet",
+  requireAuth,
+  requirePermission("manage_crm"),
+  (req: AuthenticatedRequest, res) => {
+    const cid = String(req.params.id);
+    const existing = db
+      .prepare(`SELECT * FROM customers WHERE id = ?`)
+      .get(cid) as Record<string, unknown> | undefined;
+    if (!existing) {
+      res.status(404).json({ error: "Không tìm thấy khách hàng." });
+      return;
+    }
+
+    const {
+      message = "",
+      bonusPoints = 0,
+      markGreeted = true,
+    } = req.body || {};
+
+    const bdayMeta = computeBirthdayMeta({
+      birthday: String(existing.birthday || ""),
+      reminderEnabled: true,
+      reminderDays: Number(existing.birthday_reminder_days ?? 7),
+      greetedYear: Number(existing.birthday_greeted_year || 0),
+    });
+
+    const celebrateYear = bdayMeta.nextBirthdayDate
+      ? Number(bdayMeta.nextBirthdayDate.slice(0, 4))
+      : new Date().getFullYear();
+    const cleanBonus = Math.max(0, Math.min(5000, Math.trunc(Number(bonusPoints || 0))));
+    const displayName = String(existing.business_name || existing.name || "Quý khách");
+    const defaultMsg =
+      cleanBonus > 0
+        ? `Dược Phẩm NESPHAR kính chúc ${displayName} sinh nhật thật nhiều sức khỏe, hạnh phúc và thành công! NESPHAR gửi tặng bạn +${cleanBonus} điểm thưởng tri ân vào Ví thành viên.`
+        : `Dược Phẩm NESPHAR kính chúc ${displayName} sinh nhật thật nhiều sức khỏe, niềm vui và vạn sự như ý!`;
+    const finalMsg = String(message || "").trim() || defaultMsg;
+    const ts = nowIsoLocal();
+
+    db.exec("BEGIN");
+    try {
+      if (markGreeted) {
+        db.prepare(
+          `UPDATE customers SET birthday_greeted_year = ?, updated_at = ? WHERE id = ?`
+        ).run(celebrateYear, ts, cid);
+      }
+
+      if (cleanBonus > 0) {
+        recordLoyaltyTransaction({
+          customerId: cid,
+          txType: "admin_adjust",
+          pointsChange: cleanBonus,
+          title: `Quà tặng điểm mừng sinh nhật từ Dược Phẩm NESPHAR (+${cleanBonus} điểm)`,
+          createdAt: ts,
+        });
+      }
+
+      db.prepare(
+        `INSERT INTO notifications (id, customer_id, type, title, body, target_link, is_read, created_at)
+         VALUES (?, ?, 'promo', ?, ?, '/profile?openPoints=1', 0, ?)`
+      ).run(
+        `noti-bday-${Date.now()}`,
+        cid,
+        `🎂 Chúc mừng sinh nhật ${existing.name}!`,
+        finalMsg,
+        ts
+      );
+
+      logAudit({
+        actorId: req.staff!.sub,
+        actorName: req.staff!.name,
+        actorRole: req.staff!.role,
+        action: "CUSTOMER_BIRTHDAY_GREET",
+        entityType: "customer",
+        entityId: cid,
+        summary: `Chăm sóc sinh nhật khách hàng ${displayName}${
+          cleanBonus > 0 ? ` (+${cleanBonus} điểm quà tặng)` : ""
+        }`,
+        diff: { celebrateYear, bonusPoints: cleanBonus, message: finalMsg },
+        ipAddress: req.ip,
+      });
+
+      db.exec("COMMIT");
+    } catch (err) {
+      db.exec("ROLLBACK");
+      res.status(500).json({
+        error: err instanceof Error ? err.message : "Không thể gửi lời chúc sinh nhật.",
+      });
+      return;
+    }
+
+    res.json({ ok: true, celebrateYear, bonusPoints: cleanBonus });
   }
 );
 

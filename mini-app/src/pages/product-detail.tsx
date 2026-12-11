@@ -1,10 +1,13 @@
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useAtomValue } from "jotai";
+import { openDocument, openWebview } from "zmp-sdk/apis";
 import {
   AlertCircle,
   CheckCircle2,
   ChevronLeft,
+  ChevronRight,
+  ExternalLink,
   FileText,
   Gift,
   Home,
@@ -15,6 +18,8 @@ import {
   Share2,
   ShieldCheck,
   ShoppingCart,
+  X,
+  ZoomIn,
 } from "lucide-react";
 import {
   cartTotalCountAtom,
@@ -51,8 +56,48 @@ const ProductDetailPage: React.FC = () => {
   );
   const [orderQty, setOrderQty] = useState(1);
   const [imgIndex, setImgIndex] = useState(0);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [certModalOpen, setCertModalOpen] = useState(false);
   const [expandedDesc, setExpandedDesc] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const touchStartXRef = useRef<number | null>(null);
+
+  const certificateDocs =
+    product.declarationDocs && product.declarationDocs.length > 0
+      ? product.declarationDocs
+      : product.declarationDocUrl
+        ? [
+            {
+              url: product.declarationDocUrl,
+              name: `Giấy công bố ${product.sku}`,
+              type: (/\.pdf($|\?)/i.test(product.declarationDocUrl)
+                ? "pdf"
+                : "image") as "image" | "pdf",
+            },
+          ]
+        : [];
+
+  const handleOpenExternalDoc = async (docUrl: string) => {
+    try {
+      if (/\.pdf($|\?)/i.test(docUrl)) {
+        await openDocument({
+          url: docUrl,
+          title: `Giấy công bố ${product.sku}`,
+          share: true,
+          download: true,
+          edit: false,
+        });
+        return;
+      }
+      await openWebview({ url: docUrl });
+    } catch {
+      try {
+        await openWebview({ url: docUrl });
+      } catch {
+        window.open(docUrl, "_blank", "noopener,noreferrer");
+      }
+    }
+  };
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -62,6 +107,8 @@ const ProductDetailPage: React.FC = () => {
     setSelectedUnitId(product.unitOptions[0]?.id || "u-default");
     setOrderQty(1);
     setImgIndex(0);
+    setLightboxOpen(false);
+    setCertModalOpen(false);
     setExpandedDesc(false);
     setScrolled(false);
   }, [product.id]);
@@ -223,13 +270,36 @@ const ProductDetailPage: React.FC = () => {
         </div>
       </header>
 
-      {/* Product Studio Image Gallery */}
+      {/* Product Studio Image Gallery (Swipeable + Thumbnail Strip + Lightbox) */}
       <div className="bg-[#0201FD] pt-[82px]">
-        <div className="relative aspect-square w-full overflow-hidden border-b border-[#EDF0F8] bg-white">
+        <div
+          onTouchStart={(e) => {
+            touchStartXRef.current = e.touches[0]?.clientX ?? null;
+          }}
+          onTouchEnd={(e) => {
+            if (touchStartXRef.current === null || product.images.length <= 1) {
+              return;
+            }
+            const endX = e.changedTouches[0]?.clientX ?? touchStartXRef.current;
+            const delta = endX - touchStartXRef.current;
+            touchStartXRef.current = null;
+            if (Math.abs(delta) > 38) {
+              if (delta < 0) {
+                setImgIndex((prev) => (prev + 1) % product.images.length);
+              } else {
+                setImgIndex(
+                  (prev) => (prev - 1 + product.images.length) % product.images.length
+                );
+              }
+            }
+          }}
+          className="relative aspect-square w-full overflow-hidden border-b border-[#EDF0F8] bg-white"
+        >
           <img
-            src={product.images[imgIndex]}
+            src={product.images[imgIndex] || product.images[0]}
             alt={product.name}
-            className="h-full w-full object-contain p-4"
+            onClick={() => setLightboxOpen(true)}
+            className="h-full w-full cursor-zoom-in object-contain p-4"
           />
 
           <span
@@ -237,6 +307,42 @@ const ProductDetailPage: React.FC = () => {
           >
             {regMeta.badgeLabel}
           </span>
+
+          <button
+            type="button"
+            aria-label="Phóng to ảnh sản phẩm"
+            onClick={() => setLightboxOpen(true)}
+            className="absolute right-3 top-3 flex h-8 w-8 items-center justify-center rounded-full bg-[#121833]/55 text-white"
+          >
+            <ZoomIn size={15} />
+          </button>
+
+          {product.images.length > 1 && (
+            <>
+              <button
+                type="button"
+                aria-label="Ảnh trước"
+                onClick={() =>
+                  setImgIndex(
+                    (prev) => (prev - 1 + product.images.length) % product.images.length
+                  )
+                }
+                className="absolute left-2.5 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-[#121833]/45 text-white active:scale-95"
+              >
+                <ChevronLeft size={18} />
+              </button>
+              <button
+                type="button"
+                aria-label="Ảnh tiếp theo"
+                onClick={() =>
+                  setImgIndex((prev) => (prev + 1) % product.images.length)
+                }
+                className="absolute right-2.5 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-full bg-[#121833]/45 text-white active:scale-95"
+              >
+                <ChevronRight size={18} />
+              </button>
+            </>
+          )}
 
           {!isContactOnly && discountPercent > 0 && (
             <span className="tabular-nums absolute bottom-3 left-3 rounded-full bg-[#D92D20] px-3 py-1 text-[13px] font-bold text-white">
@@ -247,13 +353,36 @@ const ProductDetailPage: React.FC = () => {
           <button
             type="button"
             onClick={() =>
-              setImgIndex((prev) => (prev + 1) % product.images.length)
+              setImgIndex((prev) => (prev + 1) % Math.max(1, product.images.length))
             }
-            className="tabular-nums absolute bottom-3 right-3 rounded-full bg-[#121833]/70 px-2.5 py-0.5 text-[12px] font-medium text-white"
+            className="tabular-nums absolute bottom-3 right-3 rounded-full bg-[#121833]/75 px-2.5 py-0.5 text-[12px] font-semibold text-white"
           >
             {imgIndex + 1}/{product.images.length}
           </button>
         </div>
+
+        {product.images.length > 1 && (
+          <div className="flex items-center gap-2 overflow-x-auto border-b border-[#EDF0F8] bg-white px-3.5 py-2.5">
+            {product.images.map((src, idx) => (
+              <button
+                key={`${src}-${idx}`}
+                type="button"
+                onClick={() => setImgIndex(idx)}
+                className={`h-14 w-14 shrink-0 overflow-hidden rounded-xl border-2 p-1 transition-all ${
+                  idx === imgIndex
+                    ? "border-[#0201FD] bg-[#EDF2FF]"
+                    : "border-[#DCE1F0] bg-white opacity-75"
+                }`}
+              >
+                <img
+                  src={src}
+                  alt={`${product.name} ${idx + 1}`}
+                  className="h-full w-full object-contain"
+                />
+              </button>
+            ))}
+          </div>
+        )}
       </div>
 
       {/* Primary Product Info & CTA Block */}
@@ -576,16 +705,15 @@ const ProductDetailPage: React.FC = () => {
                 {product.registrationNo}
               </span>
             </div>
-            {product.declarationDocUrl && (
-              <a
-                href={product.declarationDocUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-[#EDF2FF] px-2.5 py-1 text-[12px] font-bold text-[#0201FD]"
+            {certificateDocs.length > 0 && (
+              <button
+                type="button"
+                onClick={() => setCertModalOpen(true)}
+                className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-[#EDF2FF] px-2.5 py-1 text-[12px] font-bold text-[#0201FD] active:scale-95"
               >
                 <FileText size={13} />
-                <span>Hồ sơ BYT</span>
-              </a>
+                <span>Xem giấy công bố</span>
+              </button>
             )}
           </div>
           {product.nearestExpDate && (
@@ -609,6 +737,31 @@ const ProductDetailPage: React.FC = () => {
         <div className="bg-[#EDF0F8] px-3.5 py-3 text-[14px] font-medium leading-relaxed text-[#121833]">
           {product.shortSummary}
         </div>
+
+        {certificateDocs.length > 0 && (
+          <div className="border-t border-[#DCE1F0] bg-[#FAFBFF] px-3.5 py-3">
+            <button
+              type="button"
+              onClick={() => setCertModalOpen(true)}
+              className="flex w-full items-center justify-between rounded-xl border border-[#BACBFF] bg-white px-3.5 py-2.5 text-left transition-colors hover:bg-[#EDF2FF]"
+            >
+              <div className="flex items-center gap-2.5">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#EDF2FF] text-[#0201FD]">
+                  <FileText size={18} />
+                </span>
+                <div>
+                  <p className="text-[13.5px] font-extrabold text-[#121833]">
+                    Giấy công bố sản phẩm ({certificateDocs.length} tệp)
+                  </p>
+                  <p className="text-[12px] font-medium text-[#4B5678]">
+                    Số ĐK: {product.registrationNo || "Chính hãng NESPHAR"} · Bấm để xem chi tiết
+                  </p>
+                </div>
+              </div>
+              <ChevronRight size={17} className="shrink-0 text-[#0201FD]" />
+            </button>
+          </div>
+        )}
       </section>
 
       {/* Expandable Detailed Pharmaceutical Description */}
@@ -691,6 +844,134 @@ const ProductDetailPage: React.FC = () => {
             ))}
           </div>
         </section>
+      )}
+
+      {/* Full-Screen Product Image Lightbox */}
+      {lightboxOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Xem ảnh sản phẩm"
+          onClick={() => setLightboxOpen(false)}
+          className="fixed inset-0 z-50 flex flex-col items-center justify-center bg-black/90 p-4"
+        >
+          <button
+            type="button"
+            aria-label="Đóng"
+            onClick={() => setLightboxOpen(false)}
+            className="absolute right-4 top-10 flex h-9 w-9 items-center justify-center rounded-full bg-white/15 text-white"
+          >
+            <X size={20} />
+          </button>
+
+          <img
+            src={product.images[imgIndex] || product.images[0]}
+            alt={product.name}
+            onClick={(e) => e.stopPropagation()}
+            className="max-h-[76vh] w-full max-w-[420px] rounded-xl bg-white object-contain p-3"
+          />
+
+          {product.images.length > 1 && (
+            <div
+              onClick={(e) => e.stopPropagation()}
+              className="mt-4 flex items-center gap-2 overflow-x-auto px-2"
+            >
+              {product.images.map((src, idx) => (
+                <button
+                  key={`lb-${idx}`}
+                  type="button"
+                  onClick={() => setImgIndex(idx)}
+                  className={`h-14 w-14 shrink-0 overflow-hidden rounded-lg border-2 bg-white p-1 ${
+                    idx === imgIndex ? "border-[#0201FD]" : "border-transparent opacity-60"
+                  }`}
+                >
+                  <img src={src} alt="" className="h-full w-full object-contain" />
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* In-App Product Certificate (Giấy công bố SP) Viewer Sheet */}
+      {certModalOpen && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Giấy công bố sản phẩm"
+          onClick={() => setCertModalOpen(false)}
+          className="fixed inset-0 z-50 flex items-end justify-center bg-[#121536]/60"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="flex max-h-[88vh] w-full max-w-[440px] flex-col rounded-t-2xl bg-white p-4 zmp-safe-bottom"
+          >
+            <div className="flex items-start justify-between border-b border-[#DCE1F0] pb-3">
+              <div>
+                <h2 className="text-[16px] font-extrabold text-[#121833]">
+                  Giấy công bố sản phẩm
+                </h2>
+                <p className="mt-0.5 text-[12.5px] font-medium text-[#4B5678]">
+                  {product.sku} · Số ĐK: {product.registrationNo}
+                </p>
+              </div>
+              <button
+                type="button"
+                aria-label="Đóng"
+                onClick={() => setCertModalOpen(false)}
+                className="flex h-8 w-8 items-center justify-center rounded-full bg-[#F3F5FB] text-[#121833]"
+              >
+                <X size={18} />
+              </button>
+            </div>
+
+            <div className="mt-3 space-y-3 overflow-y-auto pr-0.5">
+              {certificateDocs.map((doc, idx) => (
+                <div
+                  key={`${doc.url}-${idx}`}
+                  className="overflow-hidden rounded-xl border border-[#DCE1F0] bg-[#FAFBFF]"
+                >
+                  <div className="flex items-center justify-between border-b border-[#EDF0F8] bg-white px-3 py-2">
+                    <span className="truncate text-[13px] font-bold text-[#121833]">
+                      {doc.name || `Tài liệu công bố #${idx + 1}`}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => void handleOpenExternalDoc(doc.url)}
+                      className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-[#EDF2FF] px-2.5 py-1 text-[12px] font-bold text-[#0201FD]"
+                    >
+                      <ExternalLink size={12.5} />
+                      <span>{doc.type === "pdf" ? "Mở PDF" : "Phóng to"}</span>
+                    </button>
+                  </div>
+
+                  {doc.type === "image" ? (
+                    <img
+                      src={doc.url}
+                      alt={doc.name}
+                      className="w-full bg-white object-contain"
+                    />
+                  ) : (
+                    <div className="p-4 text-center">
+                      <FileText size={32} className="mx-auto text-[#0201FD]" />
+                      <p className="mt-2 text-[13px] font-semibold text-[#121833]">
+                        Bản scan PDF Giấy tiếp nhận đăng ký bản công bố sản phẩm
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => void handleOpenExternalDoc(doc.url)}
+                        className="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-[#0201FD] px-4 py-2.5 text-[13.5px] font-bold text-white"
+                      >
+                        <FileText size={15} />
+                        <span>Xem toàn bộ tệp PDF công bố</span>
+                      </button>
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
       )}
     </div>
   );

@@ -2,6 +2,7 @@ import { Request, Router } from "express";
 import {
   db,
   logAudit,
+  normalizeBirthdayIso,
   nowIsoLocal,
   recordLoyaltyTransaction,
   revertOrderLoyaltyIfNeeded,
@@ -19,7 +20,10 @@ import {
   dispatchOperationalAlert,
   getPublicPaymentConfig,
 } from "../services/alertService";
-import { resolveZaloPhoneFromToken } from "../services/zaloAuthService";
+import {
+  resolveZaloPhoneFromToken,
+  verifyZaloAccessToken,
+} from "../services/zaloAuthService";
 import { computeVolumeAwareUnitPrice, VolumePriceTier } from "../services/xlsxImportService";
 import {
   buildZaloCreateOrderPayload,
@@ -182,6 +186,7 @@ function serializeCustomer(customer: Record<string, unknown>) {
         ? Number(customer.custom_discount_percent)
         : null,
     businessName: String(customer.business_name || ""),
+    birthday: String(customer.birthday || ""),
   };
 }
 
@@ -328,6 +333,35 @@ miniappRouter.get("/bootstrap", (req, res) => {
         resolvePublicUrl(req, u)
       );
 
+      const rawDocs = safeJsonParse<
+        Array<{ url: string; name?: string; type?: "image" | "pdf" }>
+      >(String(p.declaration_docs_json || "[]"), []);
+      const normalizedDocs =
+        rawDocs.length > 0
+          ? rawDocs
+              .filter((d) => d && d.url)
+              .map((d) => {
+                const fullUrl = resolvePublicUrl(req, String(d.url));
+                const isPdf =
+                  d.type === "pdf" || /\.pdf($|\?)/i.test(String(d.url));
+                return {
+                  url: fullUrl,
+                  name: String(d.name || p.declaration_doc_name || "Giấy công bố SP"),
+                  type: (isPdf ? "pdf" : "image") as "image" | "pdf",
+                };
+              })
+          : p.declaration_doc_url
+            ? [
+                {
+                  url: resolvePublicUrl(req, String(p.declaration_doc_url)),
+                  name: String(p.declaration_doc_name || "Giấy công bố SP"),
+                  type: (/\.pdf($|\?)/i.test(String(p.declaration_doc_url))
+                    ? "pdf"
+                    : "image") as "image" | "pdf",
+                },
+              ]
+            : [];
+
       return {
         id: String(p.id),
         sku: String(p.sku),
@@ -342,7 +376,8 @@ miniappRouter.get("/bootstrap", (req, res) => {
         registrationNo: String(p.registration_no),
         declarationDocUrl: p.declaration_doc_url
           ? resolvePublicUrl(req, String(p.declaration_doc_url))
-          : "",
+          : normalizedDocs[0]?.url || "",
+        declarationDocs: normalizedDocs,
         baseUnit: String(p.base_unit),
         specification: String(p.specification),
         retailPrice: Number(p.retail_price),
@@ -476,40 +511,36 @@ miniappRouter.post("/auth/zalo-login", miniappWriteLimiter, async (req, res) => 
     zaloId = "",
     name = "",
     avatarUrl = "",
-    phone = "",
     accessToken = "",
-    phoneToken = "",
   } = req.body || {};
 
-  const cleanZaloId = String(zaloId || "").trim().slice(0, 80) || null;
-  const cleanName = String(name || "").trim().slice(0, 120);
-  const cleanAvatar = String(avatarUrl || "")
-    .trim()
-    .slice(0, 600);
-
-  let cleanPhone = "";
   let verifiedByZaloServer = false;
+  let verifiedZaloId = "";
+  let verifiedName = "";
+  let verifiedAvatar = "";
 
-  if ((accessToken && phoneToken) || String(phone || "").trim()) {
-    try {
-      const resolved = await resolveZaloPhoneFromToken({
-        accessToken: String(accessToken),
-        phoneToken: String(phoneToken),
-        fallbackPhone: String(phone),
-      });
-      cleanPhone = resolved.phone;
-      verifiedByZaloServer = resolved.verifiedByZaloServer;
-    } catch {
-      const fallbackNorm = normalizePhone(String(phone || ""));
-      if (fallbackNorm.length >= 9) {
-        cleanPhone = fallbackNorm;
-      }
+  if (String(accessToken || "").trim()) {
+    const verifiedProfile = await verifyZaloAccessToken(String(accessToken));
+    if (verifiedProfile) {
+      verifiedByZaloServer = verifiedProfile.verifiedByZaloServer;
+      verifiedZaloId = verifiedProfile.zaloId;
+      verifiedName = verifiedProfile.name;
+      verifiedAvatar = verifiedProfile.avatarUrl;
     }
   }
 
-  if (!cleanZaloId && !cleanPhone && !cleanName) {
+  const cleanZaloId =
+    (verifiedZaloId || String(zaloId || "").trim()).slice(0, 80) || null;
+  const cleanName = (verifiedName || String(name || "").trim()).slice(0, 120);
+  const cleanAvatar = (verifiedAvatar || String(avatarUrl || "").trim()).slice(
+    0,
+    600
+  );
+  const cleanPhone = "";
+
+  if (!cleanZaloId && !String(customerId || "").trim() && !cleanName) {
     res.status(400).json({
-      error: "Không nhận được thông tin tài khoản Zalo hợp lệ. Vui lòng thử lại.",
+      error: "Không nhận được định danh phiên Zalo hợp lệ.",
     });
     return;
   }
@@ -744,7 +775,15 @@ miniappRouter.post("/profile/sync-phone", miniappWriteLimiter, async (req, res) 
 });
 
 miniappRouter.put("/profile", miniappWriteLimiter, (req, res) => {
-  const { customerId = "", zaloId = "", name, phone, customerTier } = req.body || {};
+  const {
+    customerId = "",
+    zaloId = "",
+    name,
+    phone,
+    birthday,
+    avatarUrl,
+    customerTier,
+  } = req.body || {};
   const existing = ensureCustomerRow({
     customerId: String(customerId || `cust-${Date.now()}`),
     zaloId: String(zaloId || ""),
@@ -757,6 +796,14 @@ miniappRouter.put("/profile", miniappWriteLimiter, (req, res) => {
     name !== undefined ? String(name).trim().slice(0, 120) : String(existing.name);
   const nextPhone =
     phone !== undefined ? normalizePhone(String(phone)).slice(0, 16) : String(existing.phone);
+  const nextBirthday =
+    birthday !== undefined
+      ? normalizeBirthdayIso(birthday)
+      : String(existing.birthday || "");
+  const nextAvatar =
+    avatarUrl !== undefined && String(avatarUrl).trim()
+      ? String(avatarUrl).trim().slice(0, 600)
+      : String(existing.avatar_url || "");
   const allowDemoTierSwitch = process.env.ALLOW_DEMO_TIER_SWITCH === "true";
   const allowedTiers = ["retail", "clinic", "pharmacy", "distributor"];
   const nextTier =
@@ -765,10 +812,12 @@ miniappRouter.put("/profile", miniappWriteLimiter, (req, res) => {
       : String(existing.customer_tier);
 
   db.prepare(
-    `UPDATE customers SET name = ?, phone = ?, customer_tier = ?, updated_at = ? WHERE id = ?`
-  ).run(nextName, nextPhone, nextTier, nowIsoLocal(), effectiveId);
+    `UPDATE customers
+     SET name = ?, phone = ?, birthday = ?, avatar_url = ?, customer_tier = ?, updated_at = ?
+     WHERE id = ?`
+  ).run(nextName, nextPhone, nextBirthday, nextAvatar, nextTier, nowIsoLocal(), effectiveId);
 
-  res.json({ ok: true, customerId: effectiveId });
+  res.json({ ok: true, customerId: effectiveId, birthday: nextBirthday });
 });
 
 miniappRouter.post("/addresses", miniappWriteLimiter, (req, res) => {
@@ -1437,7 +1486,7 @@ miniappRouter.post("/orders/:id/zalo-result", miniappWriteLimiter, (req, res) =>
       return;
     }
 
-    if (cleanZmpId && numericCode === -1) {
+    if (cleanZmpId && (numericCode === -1 || numericCode === -2)) {
       setImmediate(() => {
         void pushZaloUpdateOrderStatus({
           localOrderId: String(order.id),
@@ -1445,7 +1494,10 @@ miniappRouter.post("/orders/:id/zalo-result", miniappWriteLimiter, (req, res) =>
           zmpOrderId: cleanZmpId,
           method: cleanMethod,
           resultCode: -1,
-          triggerSource: "miniapp_check_transaction_failed",
+          triggerSource:
+            numericCode === -2
+              ? "miniapp_checkout_aborted"
+              : "miniapp_check_transaction_failed",
         });
       });
     }
@@ -1483,6 +1535,52 @@ miniappRouter.post("/orders/:id/zalo-result", miniappWriteLimiter, (req, res) =>
     loyaltyPoints: Number(updatedCust?.loyalty_points || 0),
     loyaltyHistory: mapLoyaltyHistory(String(order.customer_id)),
     orders: mapOrdersForCustomer(req, String(order.customer_id)),
+  });
+});
+
+miniappRouter.get("/orders/:id/zalo-status", (req, res) => {
+  const orderId = String(req.params.id || "").trim();
+  const zmpOrderIdQuery = String(req.query.zmpOrderId || "").trim();
+  const order = db
+    .prepare(
+      `SELECT id, code, status, payment_status, zmp_order_id, zmp_trans_id, zmp_method, zmp_result_code
+       FROM orders
+       WHERE id = ? OR code = ? OR (zmp_order_id != '' AND zmp_order_id = ?)`
+    )
+    .get(orderId, orderId, zmpOrderIdQuery || orderId) as
+    | Record<string, unknown>
+    | undefined;
+
+  const lookupZmpId = zmpOrderIdQuery || String(order?.zmp_order_id || "").trim();
+  const evt = lookupZmpId
+    ? (db
+        .prepare(`SELECT * FROM zalo_checkout_events WHERE zmp_order_id = ?`)
+        .get(lookupZmpId) as Record<string, unknown> | undefined)
+    : undefined;
+
+  if (!order && !evt) {
+    res.json({ ok: false, found: false });
+    return;
+  }
+
+  const hasWebhookEvent = Boolean(evt);
+  const resultCode =
+    evt && evt.result_code !== null && evt.result_code !== undefined
+      ? Number(evt.result_code)
+      : order && order.zmp_result_code !== null && order.zmp_result_code !== undefined
+        ? Number(order.zmp_result_code)
+        : null;
+
+  res.json({
+    ok: true,
+    found: true,
+    hasWebhookEvent,
+    orderId: String(order?.id || ""),
+    orderCode: String(order?.code || ""),
+    zmpOrderId: lookupZmpId,
+    method: String(evt?.method || order?.zmp_method || "COD"),
+    transId: String(evt?.trans_id || order?.zmp_trans_id || ""),
+    resultCode,
   });
 });
 

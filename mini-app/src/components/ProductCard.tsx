@@ -27,7 +27,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({
   const navigate = useNavigate();
   const user = useAtomValue(userProfileAtom);
   const effectivePct = useAtomValue(effectiveDiscountPercentAtom);
-  const { addToCart, chatZaloOA } = useAppActions();
+  const { openQuickAdd, chatZaloOA } = useAppActions();
 
   const defaultUnit = product.unitOptions[0] || {
     id: "u-default",
@@ -148,11 +148,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({
 
                 <button
                   type="button"
-                  aria-label={`Thêm ${product.name} vào giỏ`}
+                  aria-label={`Chọn số lượng thêm ${product.name} vào giỏ`}
                   disabled={!product.inStock}
                   onClick={(e) => {
                     e.stopPropagation();
-                    addToCart(product, defaultUnit.id, 1);
+                    openQuickAdd(product);
                   }}
                   className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[#E3EAFF] text-[#0201FD] transition-colors duration-150 hover:bg-[#0201FD] hover:text-white active:scale-95 disabled:opacity-40"
                 >

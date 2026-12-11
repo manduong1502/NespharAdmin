@@ -49,6 +49,12 @@ export interface VolumePriceTier {
   label: string;
 }
 
+export interface ProductDeclarationDoc {
+  url: string;
+  name: string;
+  type: "image" | "pdf";
+}
+
 export interface AdminProduct {
   id: string;
   sku: string;
@@ -66,6 +72,7 @@ export interface AdminProduct {
   registrationNo: string;
   declarationDocUrl: string;
   declarationDocName: string;
+  declarationDocs?: ProductDeclarationDoc[];
   baseUnit: string;
   specification: string;
   costPrice: number;
@@ -199,6 +206,17 @@ export interface AdminCustomer {
   name: string;
   phone: string;
   email: string;
+  birthday?: string;
+  birthdayDisplay?: string;
+  birthdayReminderEnabled?: boolean;
+  birthdayReminderDays?: number;
+  birthdayNote?: string;
+  birthdayGreetedYear?: number;
+  daysUntilBirthday?: number | null;
+  nextBirthdayDate?: string | null;
+  isBirthdayToday?: boolean;
+  isBirthdayDue?: boolean;
+  greetedThisYear?: boolean;
   customerTier: CustomerTier;
   customDiscountPercent: number | null;
   businessName: string;

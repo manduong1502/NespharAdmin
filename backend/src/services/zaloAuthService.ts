@@ -1,6 +1,94 @@
+import crypto from "node:crypto";
+
 export interface ZaloVerifiedPhoneResult {
   phone: string;
   verifiedByZaloServer: boolean;
+}
+
+export interface ZaloVerifiedProfileResult {
+  zaloId: string;
+  name: string;
+  avatarUrl: string;
+  verifiedByZaloServer: boolean;
+}
+
+/**
+ * Verifies a Zalo Mini App `getAccessToken()` token via Zalo Official OpenAPI:
+ * GET https://graph.zalo.me/v2.0/me?fields=id,name,picture
+ * Includes `appsecret_proof` (HMAC-SHA256) when ZALO_APP_SECRET is configured.
+ */
+export async function verifyZaloAccessToken(
+  rawAccessToken?: string
+): Promise<ZaloVerifiedProfileResult | null> {
+  const accessToken = (rawAccessToken || "").trim();
+  if (!accessToken) return null;
+
+  const secretKey = (process.env.ZALO_APP_SECRET || "").trim();
+  const headers: Record<string, string> = {
+    access_token: accessToken,
+  };
+  if (secretKey) {
+    headers.appsecret_proof = crypto
+      .createHmac("sha256", secretKey)
+      .update(accessToken, "utf8")
+      .digest("hex");
+  }
+
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 6_000);
+  try {
+    const resp = await fetch("https://graph.zalo.me/v2.0/me?fields=id,name,picture", {
+      method: "GET",
+      signal: controller.signal,
+      headers,
+    });
+    const json = (await resp.json().catch(() => null)) as {
+      id?: string;
+      name?: string;
+      picture?: { data?: { url?: string } };
+      error?: number;
+    } | null;
+
+    if (json && (!json.error || json.error === 0) && json.id) {
+      return {
+        zaloId: String(json.id).trim(),
+        name: String(json.name || "").trim(),
+        avatarUrl: String(json.picture?.data?.url || "").trim(),
+        verifiedByZaloServer: true,
+      };
+    }
+
+    // Retry once without appsecret_proof if ZALO_APP_SECRET belongs to OA instead of Mini App
+    if (secretKey) {
+      const retryResp = await fetch(
+        "https://graph.zalo.me/v2.0/me?fields=id,name,picture",
+        {
+          method: "GET",
+          signal: controller.signal,
+          headers: { access_token: accessToken },
+        }
+      );
+      const retryJson = (await retryResp.json().catch(() => null)) as {
+        id?: string;
+        name?: string;
+        picture?: { data?: { url?: string } };
+        error?: number;
+      } | null;
+      if (retryJson && (!retryJson.error || retryJson.error === 0) && retryJson.id) {
+        return {
+          zaloId: String(retryJson.id).trim(),
+          name: String(retryJson.name || "").trim(),
+          avatarUrl: String(retryJson.picture?.data?.url || "").trim(),
+          verifiedByZaloServer: true,
+        };
+      }
+    }
+    return null;
+  } catch {
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 export function normalizeVnPhone(raw: string): string {

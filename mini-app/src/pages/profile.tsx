@@ -4,6 +4,7 @@ import { useAtom, useAtomValue } from "jotai";
 import {
   ArrowRight,
   Award,
+  Cake,
   CheckCircle2,
   ChevronRight,
   Clock,
@@ -12,11 +13,10 @@ import {
   Headset,
   Info,
   Layers,
-  LogIn,
-  LogOut,
+  Link2,
   MapPin,
   Package,
-  Phone,
+  RefreshCw,
   Share2,
   Shield,
   Star,
@@ -60,9 +60,8 @@ const ProfilePage: React.FC = () => {
     pinHomeShortcut,
     openSupportSheet,
     showToast,
-    loginWithZalo,
+    syncZaloDisplayProfile,
     linkZaloPhone,
-    logoutZalo,
   } = useAppActions();
 
   const [tierModalOpen, setTierModalOpen] = useState(false);
@@ -72,6 +71,7 @@ const ProfilePage: React.FC = () => {
   const [editModalOpen, setEditModalOpen] = useState(false);
   const [editName, setEditName] = useState(user.name);
   const [editPhone, setEditPhone] = useState(user.phone);
+  const [editBirthday, setEditBirthday] = useState(user.birthday || "");
   const [avatarFailed, setAvatarFailed] = useState(false);
 
   useEffect(() => {
@@ -99,10 +99,12 @@ const ProfilePage: React.FC = () => {
       .join("");
     const nextName = editName.trim();
     const nextPhone = editPhone.trim() || user.phone;
+    const nextBirthday = editBirthday.trim();
     setUser({
       name: nextName,
       phone: nextPhone,
-      avatarInitials: initials || "KH",
+      birthday: nextBirthday,
+      avatarInitials: initials || "TV",
     });
     try {
       await updateMiniAppProfileApi({
@@ -110,6 +112,7 @@ const ProfilePage: React.FC = () => {
         zaloId: zaloId || undefined,
         name: nextName,
         phone: nextPhone,
+        birthday: nextBirthday,
       });
     } catch {
       // local state kept
@@ -132,6 +135,7 @@ const ProfilePage: React.FC = () => {
               onClick={() => {
                 setEditName(user.name);
                 setEditPhone(user.phone);
+                setEditBirthday(user.birthday || "");
                 setEditModalOpen(true);
               }}
               className="flex h-8 w-8 items-center justify-center rounded-full bg-[#E3EAFF] text-[#0201FD] hover:bg-[#D6E2FF]"
@@ -181,12 +185,10 @@ const ProfilePage: React.FC = () => {
               <span className="text-[12px] font-semibold tracking-wider text-[#D6E2FF]">
                 THẺ THÀNH VIÊN NESPHAR
               </span>
-              {user.zaloLoggedIn && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-white/20 px-2 py-0.5 text-[10.5px] font-bold text-white">
-                  <CheckCircle2 size={11} />
-                  <span>Đã kết nối Zalo</span>
-                </span>
-              )}
+              <span className="inline-flex items-center gap-1 rounded-full bg-white/20 px-2 py-0.5 text-[10.5px] font-bold text-white">
+                <CheckCircle2 size={11} />
+                <span>Thành viên</span>
+              </span>
             </div>
             <BrandLogo size={36} variant="light-box" />
           </div>
@@ -210,25 +212,19 @@ const ProfilePage: React.FC = () => {
                 {user.name}
               </p>
 
-              {user.zaloLoggedIn ? (
-                user.phone ? (
-                  <p className="tabular-nums mt-0.5 text-[13.5px] text-[#D6E2FF]">
-                    SĐT Zalo: {user.phone}
-                  </p>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => void linkZaloPhone()}
-                    className="mt-1 inline-flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-0.5 text-[11.5px] font-semibold text-white hover:bg-white/25"
-                  >
-                    <Phone size={11} />
-                    <span>Liên kết SĐT nhận ưu đãi</span>
-                  </button>
-                )
-              ) : (
-                <p className="mt-0.5 text-[12.5px] text-[#D6E2FF]">
-                  Đăng nhập Zalo để tích điểm & lưu lịch sử đơn
+              {user.phoneLinked && user.phone ? (
+                <p className="tabular-nums mt-0.5 text-[13px] text-[#D6E2FF]">
+                  Tài khoản liên kết: {user.phone}
                 </p>
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => void linkZaloPhone()}
+                  className="mt-1 inline-flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-0.5 text-[11.5px] font-semibold text-white hover:bg-white/25"
+                >
+                  <Link2 size={11} />
+                  <span>Liên kết tài khoản</span>
+                </button>
               )}
 
               <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
@@ -240,24 +236,17 @@ const ProfilePage: React.FC = () => {
                   <Award size={13} className="text-[#D97706]" />
                   <span>{tierInfo.label}</span>
                 </button>
+                {user.birthday && (
+                  <span className="inline-flex items-center gap-1 rounded-full bg-white/15 px-2.5 py-0.5 text-[11px] font-semibold text-white">
+                    <Cake size={11} />
+                    <span>
+                      {user.birthday.split("-").reverse().join("/")}
+                    </span>
+                  </span>
+                )}
               </div>
             </div>
           </div>
-
-          {!user.zaloLoggedIn && (
-            <button
-              type="button"
-              onClick={() => void loginWithZalo()}
-              className="relative z-10 mt-3.5 flex w-full items-center justify-center gap-2 rounded-xl bg-white py-2.5 text-[13.5px] font-extrabold text-[#0201FD] transition-colors hover:bg-[#EDF2FF]"
-            >
-              <LogIn size={16} />
-              <span>
-                {user.welcomeBonusClaimed
-                  ? "Đăng nhập nhanh bằng Zalo"
-                  : "Đăng nhập bằng Zalo · Tặng +50 điểm"}
-              </span>
-            </button>
-          )}
 
           <div className="relative z-10 mt-3.5 flex items-center justify-between border-t border-white/15 pt-2.5">
             <button
@@ -269,14 +258,14 @@ const ProfilePage: React.FC = () => {
               <ArrowRight size={14} />
             </button>
 
-            {user.zaloLoggedIn && (
+            {!user.phoneLinked && (
               <button
                 type="button"
-                onClick={logoutZalo}
-                className="inline-flex items-center gap-1 rounded-lg bg-white/10 px-2 py-1 text-[11.5px] font-medium text-[#EDF2FF] hover:bg-white/20"
+                onClick={() => void linkZaloPhone()}
+                className="inline-flex items-center gap-1 rounded-lg bg-white/15 px-2.5 py-1 text-[11.5px] font-semibold text-white hover:bg-white/25"
               >
-                <LogOut size={12} />
-                <span>Đăng xuất</span>
+                <Link2 size={12} />
+                <span>Liên kết tài khoản</span>
               </button>
             )}
           </div>
@@ -596,31 +585,17 @@ const ProfilePage: React.FC = () => {
                   </span>
                 </div>
 
-                {!user.zaloLoggedIn ? (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setPointsModalOpen(false);
-                      void loginWithZalo();
-                    }}
-                    className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-xl bg-white py-2.5 text-[13px] font-extrabold text-[#0201FD]"
-                  >
-                    <LogIn size={15} />
-                    <span>Đăng nhập Zalo nhận ngay +50 điểm</span>
-                  </button>
-                ) : (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setPointsModalOpen(false);
-                      navigate("/cart");
-                    }}
-                    className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-xl bg-white py-2.5 text-[13px] font-extrabold text-[#0201FD]"
-                  >
-                    <span>Dùng điểm giảm giá tại Giỏ hàng</span>
-                    <ArrowRight size={14} />
-                  </button>
-                )}
+                <button
+                  type="button"
+                  onClick={() => {
+                    setPointsModalOpen(false);
+                    navigate("/cart");
+                  }}
+                  className="mt-3 flex w-full items-center justify-center gap-1.5 rounded-xl bg-white py-2.5 text-[13px] font-extrabold text-[#0201FD]"
+                >
+                  <span>Dùng điểm giảm giá tại Giỏ hàng</span>
+                  <ArrowRight size={14} />
+                </button>
               </div>
 
               {/* Earn & Redeem Rules */}
@@ -630,7 +605,7 @@ const ProfilePage: React.FC = () => {
                 </p>
                 <ul className="mt-1.5 space-y-1">
                   <li>
-                    • Đăng nhập thành viên Zalo lần đầu:{" "}
+                    • Kích hoạt thành viên mới lần đầu:{" "}
                     <strong className="text-[#0201FD]">+50 điểm</strong>
                   </li>
                   <li>
@@ -652,7 +627,7 @@ const ProfilePage: React.FC = () => {
                 </h3>
                 {loyaltyHistory.length === 0 ? (
                   <div className="mt-2 rounded-xl border border-dashed border-[#DCE1F0] px-4 py-6 text-center text-[12.5px] text-[#5A658A]">
-                    Chưa có giao dịch điểm thưởng. Đăng nhập Zalo và đặt đơn để bắt đầu tích lũy điểm!
+                    Chưa có giao dịch điểm thưởng. Đặt đơn hàng đầu tiên để bắt đầu tích lũy điểm!
                   </div>
                 ) : (
                   <div className="mt-2 divide-y divide-[#EDF0F8] rounded-xl border border-[#DCE1F0] bg-white">
@@ -814,6 +789,18 @@ const ProfilePage: React.FC = () => {
             </div>
 
             <div className="mt-3.5 space-y-3">
+              <button
+                type="button"
+                onClick={async () => {
+                  const synced = await syncZaloDisplayProfile();
+                  if (synced?.name) setEditName(synced.name);
+                }}
+                className="flex w-full items-center justify-center gap-1.5 rounded-xl border border-[#BACBFF] bg-[#EDF2FF] py-2 text-[12.5px] font-bold text-[#0201FD] hover:bg-[#E3EAFF]"
+              >
+                <RefreshCw size={13.5} />
+                <span>Lấy nhanh tên &amp; ảnh hiển thị từ hồ sơ Zalo</span>
+              </button>
+
               <div>
                 <label className="block text-[12.5px] font-medium text-[#121833]">
                   Họ và tên hiển thị
@@ -834,6 +821,17 @@ const ProfilePage: React.FC = () => {
                   type="tel"
                   value={editPhone}
                   onChange={(e) => setEditPhone(e.target.value)}
+                  className="mt-1 w-full rounded-xl border border-[#DCE1F0] bg-[#FAFBFF] px-3 py-2 text-[14px] text-[#121833]"
+                />
+              </div>
+              <div>
+                <label className="block text-[12.5px] font-medium text-[#121833]">
+                  Ngày sinh nhật (nhận ưu đãi sinh nhật hàng năm)
+                </label>
+                <input
+                  type="date"
+                  value={editBirthday}
+                  onChange={(e) => setEditBirthday(e.target.value)}
                   className="mt-1 w-full rounded-xl border border-[#DCE1F0] bg-[#FAFBFF] px-3 py-2 text-[14px] text-[#121833]"
                 />
               </div>

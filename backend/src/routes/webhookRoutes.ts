@@ -349,6 +349,7 @@ webhookRouter.post("/zalo-checkout/notify", webhookLimiter, (req, res) => {
 
   const zmpOrderId = String(data.orderId || "").trim();
   const method = String(data.method || "COD").trim();
+  const extraRef = parseExtradataOrderRef(data.extradata);
   const ts = nowIsoLocal();
 
   if (zmpOrderId) {
@@ -361,13 +362,32 @@ webhookRouter.post("/zalo-checkout/notify", webhookLimiter, (req, res) => {
          updated_at = excluded.updated_at`
     ).run(zmpOrderId, method, JSON.stringify(body), ts, ts);
 
-    db.prepare(
-      `UPDATE orders
-       SET zmp_method = ?,
-           zmp_result_code = COALESCE(zmp_result_code, 0),
-           updated_at = ?
-       WHERE zmp_order_id = ?`
-    ).run(method, ts, zmpOrderId);
+    const updatedByZmp = db
+      .prepare(
+        `UPDATE orders
+         SET zmp_method = ?,
+             zmp_result_code = COALESCE(zmp_result_code, 0),
+             updated_at = ?
+         WHERE zmp_order_id = ?`
+      )
+      .run(method, ts, zmpOrderId);
+
+    if (updatedByZmp.changes === 0 && (extraRef.myTransactionId || extraRef.orderCode)) {
+      db.prepare(
+        `UPDATE orders
+         SET zmp_order_id = ?,
+             zmp_method = ?,
+             zmp_result_code = COALESCE(zmp_result_code, 0),
+             updated_at = ?
+         WHERE id = ? OR code = ?`
+      ).run(
+        zmpOrderId,
+        method,
+        ts,
+        extraRef.myTransactionId || "",
+        extraRef.orderCode || ""
+      );
+    }
 
     logAudit({
       actorId: "zalo-checkout-notify",

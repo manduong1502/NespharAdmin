@@ -100,6 +100,7 @@ export interface BootstrapResponse {
     customerTier: CustomerTier;
     customDiscountPercent?: number | null;
     businessName?: string;
+    birthday?: string;
   } | null;
   addresses: Address[];
   orders: Order[];
@@ -167,9 +168,11 @@ export function updateMiniAppProfileApi(payload: {
   zaloId?: string;
   name?: string;
   phone?: string;
+  birthday?: string;
+  avatarUrl?: string;
   customerTier?: CustomerTier;
 }) {
-  return requestJson<{ ok: boolean; customerId?: string }>("/profile", {
+  return requestJson<{ ok: boolean; customerId?: string; birthday?: string }>("/profile", {
     method: "PUT",
     body: JSON.stringify(payload),
   });
@@ -294,6 +297,21 @@ export function syncZaloCheckoutResultApi(
     method: "POST",
     body: JSON.stringify(payload),
   });
+}
+
+export function fetchZaloOrderStatusApi(orderId: string, zmpOrderId?: string) {
+  const qs = zmpOrderId ? `?zmpOrderId=${encodeURIComponent(zmpOrderId)}` : "";
+  return requestJson<{
+    ok: boolean;
+    found: boolean;
+    hasWebhookEvent?: boolean;
+    orderId?: string;
+    orderCode?: string;
+    zmpOrderId?: string;
+    method?: string;
+    transId?: string;
+    resultCode?: number | null;
+  }>(`/orders/${encodeURIComponent(orderId)}/zalo-status${qs}`);
 }
 
 export function confirmOrderReceivedApi(orderId: string, customerId: string) {

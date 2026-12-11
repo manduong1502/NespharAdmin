@@ -42,6 +42,12 @@ export interface ProductTagInfo {
   description: string;
 }
 
+export interface ProductDeclarationDoc {
+  url: string;
+  name: string;
+  type: "image" | "pdf";
+}
+
 export interface Product {
   id: string;
   sku: string;
@@ -54,7 +60,8 @@ export interface Product {
   brand: string;
   origin: string;
   registrationNo: string; // Số ĐK công bố Bộ Y Tế
-  declarationDocUrl?: string; // Hồ sơ PDF công bố BYT từ Web Admin
+  declarationDocUrl?: string; // Hồ sơ PDF/Ảnh công bố BYT từ Web Admin
+  declarationDocs?: ProductDeclarationDoc[]; // Danh sách ảnh/PDF Giấy công bố SP cho khách xem trực tiếp
   baseUnit: string; // "Hộp" | "Chai" | "Lọ" | "Tuýp" | "Cái"
   specification: string; // Quy cách đóng gói
   retailPrice: number;

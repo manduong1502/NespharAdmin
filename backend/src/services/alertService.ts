@@ -190,7 +190,7 @@ export async function sendTestTelegramMessage(customCfg?: Partial<AlertConfig>) 
 }
 
 export function dispatchOperationalAlert(
-  event: "NEW_ORDER" | "NEW_TICKET" | "PAYMENT_CONFIRMED",
+  event: "NEW_ORDER" | "NEW_TICKET" | "PAYMENT_CONFIRMED" | "BIRTHDAY_REMINDER",
   lines: string[],
   webhookData: Record<string, unknown>
 ): void {

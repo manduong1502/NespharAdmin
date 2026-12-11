@@ -1,15 +1,18 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import {
+  Bell,
   Building2,
+  Cake,
+  CheckCircle2,
   Download,
   Edit3,
+  Gift,
   MessageSquare,
   Plus,
   Search,
   Send,
   Users,
-  Wallet,
 } from "lucide-react";
 import { apiRequest, downloadAdminCsv } from "../api/client";
 import { SlideDrawer } from "../components/OverlayPortal";
@@ -17,14 +20,16 @@ import { useAuth } from "../context/AuthContext";
 import { AdminCustomer, CustomerTier, StaffUser, SupportTicket } from "../types";
 import { formatDateTimeVi, formatVnd, TIER_META } from "../utils/format";
 
-type CrmView = "customers" | "tickets";
+type CrmView = "customers" | "birthdays" | "tickets";
 
 export const CustomersCrmPage: React.FC = () => {
   const { hasPermission, showToast } = useAuth();
   const [searchParams] = useSearchParams();
-  const [view, setView] = useState<CrmView>(
-    () => (searchParams.get("view") === "tickets" ? "tickets" : "customers")
-  );
+  const [view, setView] = useState<CrmView>(() => {
+    const v = searchParams.get("view");
+    if (v === "tickets" || v === "birthdays") return v;
+    return "customers";
+  });
   const [customers, setCustomers] = useState<AdminCustomer[]>([]);
   const [tickets, setTickets] = useState<SupportTicket[]>([]);
   const [staffList, setStaffList] = useState<StaffUser[]>([]);
@@ -36,9 +41,14 @@ export const CustomersCrmPage: React.FC = () => {
   useEffect(() => {
     const v = searchParams.get("view");
     const q = searchParams.get("q");
-    if (v === "tickets" || v === "customers") setView(v);
+    if (v === "tickets" || v === "customers" || v === "birthdays") setView(v);
     if (q !== null) setSearchQuery(q);
   }, [searchParams]);
+
+  const [birthdayFilter, setBirthdayFilter] = useState<"due" | "30days" | "all">("due");
+  const [greetTarget, setGreetTarget] = useState<AdminCustomer | null>(null);
+  const [greetBonusPoints, setGreetBonusPoints] = useState<number>(50);
+  const [greetMessage, setGreetMessage] = useState<string>("");
 
   const [ticketFilter, setTicketFilter] = useState<"all" | "open" | "replied">("all");
   const [replyDrafts, setReplyDrafts] = useState<Record<string, string>>({});
@@ -51,6 +61,10 @@ export const CustomersCrmPage: React.FC = () => {
     name: "",
     phone: "",
     email: "",
+    birthday: "",
+    birthdayReminderEnabled: true,
+    birthdayReminderDays: 7,
+    birthdayNote: "",
     customerTier: "retail" as CustomerTier,
     customDiscountPercent: "" as string | number,
     businessName: "",
@@ -116,6 +130,10 @@ export const CustomersCrmPage: React.FC = () => {
       name: "",
       phone: "",
       email: "",
+      birthday: "",
+      birthdayReminderEnabled: true,
+      birthdayReminderDays: 7,
+      birthdayNote: "",
       customerTier: "pharmacy",
       customDiscountPercent: "",
       businessName: "",
@@ -134,6 +152,12 @@ export const CustomersCrmPage: React.FC = () => {
       name: c.name,
       phone: c.phone,
       email: c.email,
+      birthday: c.birthday || "",
+      birthdayReminderEnabled:
+        c.birthdayReminderEnabled === undefined ? true : c.birthdayReminderEnabled,
+      birthdayReminderDays:
+        typeof c.birthdayReminderDays === "number" ? c.birthdayReminderDays : 7,
+      birthdayNote: c.birthdayNote || "",
       customerTier: c.customerTier,
       customDiscountPercent:
         c.customDiscountPercent !== null ? c.customDiscountPercent : "",
@@ -145,6 +169,43 @@ export const CustomersCrmPage: React.FC = () => {
       notes: c.notes,
     });
     setDrawerOpen(true);
+  };
+
+  const openGreetModal = (c: AdminCustomer) => {
+    const label = c.businessName || c.name;
+    setGreetTarget(c);
+    setGreetBonusPoints(50);
+    setGreetMessage(
+      `Dược Phẩm NESPHAR kính chúc ${label} sinh nhật thật nhiều sức khỏe, hạnh phúc và hồng phát! NESPHAR gửi tặng bạn điểm thưởng tri ân vào Ví thành viên.`
+    );
+  };
+
+  const handleSendBirthdayGreet = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!greetTarget) return;
+    setSaving(true);
+    try {
+      await apiRequest(`/customers/${greetTarget.id}/birthday-greet`, {
+        method: "POST",
+        body: JSON.stringify({
+          bonusPoints: greetBonusPoints,
+          message: greetMessage,
+          markGreeted: true,
+        }),
+      });
+      showToast(
+        `Đã gửi lời chúc mừng sinh nhật tới ${greetTarget.businessName || greetTarget.name}`
+      );
+      setGreetTarget(null);
+      await loadAll();
+    } catch (err) {
+      showToast(
+        err instanceof Error ? err.message : "Không thể gửi lời chúc sinh nhật",
+        "negative"
+      );
+    } finally {
+      setSaving(false);
+    }
   };
 
   const handleSaveCustomer = async (e: React.FormEvent) => {
@@ -205,14 +266,44 @@ export const CustomersCrmPage: React.FC = () => {
   const b2bPartnersCount = customers.filter((c) => c.customerTier !== "retail").length;
   const totalCrmSpent = customers.reduce((s, c) => s + c.totalSpent, 0);
 
+  const customersWithBirthday = useMemo(() => {
+    return [...customers]
+      .filter((c) => Boolean(c.birthday))
+      .sort(
+        (a, b) =>
+          (a.daysUntilBirthday ?? 999) - (b.daysUntilBirthday ?? 999)
+      );
+  }, [customers]);
+
+  const dueBirthdayCustomers = useMemo(
+    () =>
+      customersWithBirthday.filter(
+        (c) => Boolean(c.isBirthdayDue) && !c.greetedThisYear
+      ),
+    [customersWithBirthday]
+  );
+
+  const filteredBirthdayCustomers = useMemo(() => {
+    if (birthdayFilter === "due") {
+      return customersWithBirthday.filter((c) => Boolean(c.isBirthdayDue));
+    }
+    if (birthdayFilter === "30days") {
+      return customersWithBirthday.filter(
+        (c) =>
+          typeof c.daysUntilBirthday === "number" && c.daysUntilBirthday <= 30
+      );
+    }
+    return customersWithBirthday;
+  }, [customersWithBirthday, birthdayFilter]);
+
   return (
     <div className="space-y-5">
       {/* Header */}
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
-        <div className="flex items-baseline gap-2.5">
+        <div className="flex flex-wrap items-baseline gap-2.5">
           <h1 className="text-[22px] font-bold tracking-tight text-ink-primary">Khách hàng</h1>
           <span className="rounded-full bg-[#EEF0FD] px-2.5 py-0.5 text-[12px] font-semibold text-pharma-600 tabular-nums">
-            {customers.length} hồ sơ
+            {customers.length} hồ sơ · Doanh số {formatVnd(totalCrmSpent)}
           </span>
         </div>
 
@@ -306,18 +397,60 @@ export const CustomersCrmPage: React.FC = () => {
           </span>
         </button>
 
-        <div className="admin-card flex items-center justify-between p-4">
+        <button
+          type="button"
+          onClick={() => setView("birthdays")}
+          className={`admin-card anim-kpi-interactive flex items-center justify-between p-4 text-left ${
+            view === "birthdays" ? "border-[#E11D48] ring-1 ring-[#E11D48]/25" : ""
+          }`}
+        >
           <div className="min-w-0">
-            <div className="text-[12px] font-medium text-ink-muted">Tổng doanh số CRM</div>
-            <div className="mt-1 truncate text-[19px] font-bold text-ink-primary tabular-nums">
-              {formatVnd(totalCrmSpent)}
+            <div className="text-[12px] font-medium text-ink-muted">
+              Nhắc hẹn sinh nhật
+            </div>
+            <div className="mt-1 truncate text-[21px] font-bold text-[#BE123C] tabular-nums">
+              {dueBirthdayCustomers.length}{" "}
+              <span className="text-[12px] font-medium text-ink-muted">
+                / {customersWithBirthday.length} cài đặt
+              </span>
             </div>
           </div>
-          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#F2F4FB] text-ink-primary">
-            <Wallet className="h-[18px] w-[18px]" />
+          <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FFE4E6] text-[#BE123C]">
+            <Cake className="h-[18px] w-[18px]" />
           </span>
-        </div>
+        </button>
       </div>
+
+      {/* Upcoming Birthday Alert Banner */}
+      {dueBirthdayCustomers.length > 0 && view !== "birthdays" && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#FECDD3] bg-[#FFF1F2] px-4 py-3">
+          <div className="flex items-center gap-2.5 text-[13px] text-[#9F1239]">
+            <Cake className="h-4 w-4 shrink-0 text-[#E11D48]" />
+            <span>
+              Có <strong>{dueBirthdayCustomers.length} khách hàng</strong> đang đến kỳ nhắc hẹn sinh nhật (
+              {dueBirthdayCustomers
+                .slice(0, 3)
+                .map(
+                  (c) =>
+                    `${c.businessName || c.name} (${
+                      c.isBirthdayToday
+                        ? "Hôm nay!"
+                        : `còn ${c.daysUntilBirthday} ngày`
+                    })`
+                )
+                .join(", ")}
+              ).
+            </span>
+          </div>
+          <button
+            type="button"
+            onClick={() => setView("birthdays")}
+            className="rounded-xl bg-[#E11D48] px-3 py-1.5 text-[12.5px] font-semibold text-white hover:bg-[#BE123C]"
+          >
+            Xem &amp; gửi lời chúc ({dueBirthdayCustomers.length})
+          </button>
+        </div>
+      )}
 
       {/* Main White Card */}
       <div className="admin-card space-y-4 p-5">
@@ -329,6 +462,22 @@ export const CustomersCrmPage: React.FC = () => {
               className={`admin-tab-btn ${view === "customers" ? "admin-tab-active" : ""}`}
             >
               Danh sách khách hàng ({customers.length})
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setView("birthdays")}
+              className={`admin-tab-btn ${view === "birthdays" ? "admin-tab-active" : ""}`}
+            >
+              <span>Nhắc hẹn sinh nhật ({customersWithBirthday.length})</span>
+              {dueBirthdayCustomers.length > 0 && (
+                <span
+                  className="rounded-full px-1.5 py-0.5 text-[10.5px] font-bold tabular-nums"
+                  style={{ backgroundColor: "#FFE4E6", color: "#BE123C" }}
+                >
+                  {dueBirthdayCustomers.length}
+                </span>
+              )}
             </button>
 
             <button
@@ -436,6 +585,23 @@ export const CustomersCrmPage: React.FC = () => {
                                     {c.name}
                                   </div>
                                 )}
+                                {c.birthdayDisplay && (
+                                  <div className="mt-0.5 flex items-center gap-1 text-[11px]">
+                                    <Cake className="h-3 w-3 shrink-0 text-[#E11D48]" />
+                                    <span className="tabular-nums text-ink-secondary">
+                                      {c.birthdayDisplay.slice(0, 5)}
+                                    </span>
+                                    {c.isBirthdayToday ? (
+                                      <span className="rounded bg-[#FFE4E6] px-1.5 py-0.5 text-[10px] font-bold text-[#BE123C]">
+                                        Hôm nay!
+                                      </span>
+                                    ) : c.isBirthdayDue ? (
+                                      <span className="rounded bg-[#FFF6E5] px-1.5 py-0.5 text-[10px] font-semibold text-[#9A5B00]">
+                                        Còn {c.daysUntilBirthday} ngày
+                                      </span>
+                                    ) : null}
+                                  </div>
+                                )}
                               </div>
                             </div>
                           </td>
@@ -520,6 +686,175 @@ export const CustomersCrmPage: React.FC = () => {
                 </table>
               )}
             </div>
+          </div>
+        )}
+
+        {/* VIEW 1B: CUSTOMER BIRTHDAY REMINDERS */}
+        {view === "birthdays" && (
+          <div className="space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-2">
+                {[
+                  {
+                    id: "due" as const,
+                    label: `Đến hẹn nhắc (${
+                      customersWithBirthday.filter((c) => c.isBirthdayDue).length
+                    })`,
+                  },
+                  {
+                    id: "30days" as const,
+                    label: `Trong 30 ngày tới (${
+                      customersWithBirthday.filter(
+                        (c) =>
+                          typeof c.daysUntilBirthday === "number" &&
+                          c.daysUntilBirthday <= 30
+                      ).length
+                    })`,
+                  },
+                  {
+                    id: "all" as const,
+                    label: `Tất cả có ngày sinh (${customersWithBirthday.length})`,
+                  },
+                ].map((f) => (
+                  <button
+                    key={f.id}
+                    type="button"
+                    onClick={() => setBirthdayFilter(f.id)}
+                    className={`whitespace-nowrap rounded-lg border px-3 py-1.5 text-[12.5px] font-medium transition-colors ${
+                      birthdayFilter === f.id
+                        ? "border-[#E11D48] bg-[#FFF1F2] text-[#BE123C]"
+                        : "border-borderline bg-white text-ink-muted"
+                    }`}
+                  >
+                    {f.label}
+                  </button>
+                ))}
+              </div>
+
+              <div className="text-[12.5px] text-ink-muted">
+                Bấm <strong>Sửa</strong> ở từng khách hàng để cài ngày sinh &amp; số ngày nhắc trước
+              </div>
+            </div>
+
+            {filteredBirthdayCustomers.length === 0 ? (
+              <div className="rounded-2xl border border-dashed border-borderline bg-[#FAFBFE] px-4 py-10 text-center">
+                <Cake className="mx-auto h-8 w-8 text-[#E11D48]/60" />
+                <p className="mt-2 text-[14px] font-semibold text-ink-primary">
+                  {customersWithBirthday.length === 0
+                    ? "Chưa có khách hàng nào được cài đặt ngày sinh nhật"
+                    : "Không có khách hàng nào đến kỳ sinh nhật trong bộ lọc này"}
+                </p>
+                <p className="mt-1 text-[12.5px] text-ink-muted">
+                  Mở thông tin một khách hàng bất kỳ &rarr; nhập Ngày sinh &amp; chọn Nhắc trước (VD: 3 ngày, 7 ngày) để hệ thống tự động báo nhắc.
+                </p>
+                {customersWithBirthday.length === 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setView("customers")}
+                    className="mt-3 rounded-xl bg-pharma-600 px-4 py-2 text-[12.5px] font-semibold text-white hover:bg-pharma-700"
+                  >
+                    Chọn khách hàng để cài ngày sinh
+                  </button>
+                )}
+              </div>
+            ) : (
+              <div className="table-shell">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Khách hàng / Nhà thuốc</th>
+                      <th>Điện thoại</th>
+                      <th>Ngày sinh</th>
+                      <th>Đếm ngược &amp; Cài nhắc</th>
+                      <th>Ghi chú chăm sóc</th>
+                      <th>Trạng thái</th>
+                      <th className="text-right">Thao tác</th>
+                    </tr>
+                  </thead>
+                  <tbody className="anim-rows">
+                    {filteredBirthdayCustomers.map((c) => (
+                      <tr key={`bday-${c.id}`}>
+                        <td>
+                          <div className="font-semibold text-ink-primary">
+                            {c.businessName || c.name}
+                          </div>
+                          {c.businessName && (
+                            <div className="text-[11.5px] text-ink-muted">{c.name}</div>
+                          )}
+                        </td>
+                        <td className="whitespace-nowrap">
+                          <code className="text-[12.5px] font-medium text-pharma-600">
+                            {c.phone || "Chưa có"}
+                          </code>
+                        </td>
+                        <td className="whitespace-nowrap font-semibold text-ink-primary tabular-nums">
+                          {c.birthdayDisplay}
+                        </td>
+                        <td className="whitespace-nowrap">
+                          {c.isBirthdayToday ? (
+                            <span className="inline-flex items-center gap-1 rounded-full bg-[#FFE4E6] px-2.5 py-0.5 text-[11.5px] font-bold text-[#BE123C]">
+                              <Cake className="h-3.5 w-3.5" />
+                              <span>Sinh nhật hôm nay!</span>
+                            </span>
+                          ) : (
+                            <span
+                              className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11.5px] font-semibold tabular-nums ${
+                                c.isBirthdayDue
+                                  ? "bg-[#FFF6E5] text-[#9A5B00]"
+                                  : "bg-[#F3F5FB] text-ink-secondary"
+                              }`}
+                            >
+                              <Bell className="h-3 w-3" />
+                              <span>Còn {c.daysUntilBirthday} ngày</span>
+                            </span>
+                          )}
+                          <div className="mt-0.5 text-[11px] text-ink-muted">
+                            {c.birthdayReminderEnabled
+                              ? `Nhắc trước ${c.birthdayReminderDays ?? 7} ngày`
+                              : "Đang tắt nhắc"}
+                          </div>
+                        </td>
+                        <td className="max-w-[200px] truncate text-[12.5px] text-ink-secondary">
+                          {c.birthdayNote || "—"}
+                        </td>
+                        <td className="whitespace-nowrap">
+                          {c.greetedThisYear ? (
+                            <span className="inline-flex items-center gap-1 rounded-full bg-[#E8F8EE] px-2.5 py-0.5 text-[11.5px] font-semibold text-[#136C3E]">
+                              <CheckCircle2 className="h-3.5 w-3.5" />
+                              <span>Đã chúc mừng</span>
+                            </span>
+                          ) : (
+                            <span className="text-[12px] text-ink-muted">Chưa gửi</span>
+                          )}
+                        </td>
+                        <td className="whitespace-nowrap text-right">
+                          <div className="inline-flex items-center gap-1.5">
+                            {canManage && (
+                              <button
+                                type="button"
+                                onClick={() => openGreetModal(c)}
+                                className="inline-flex items-center gap-1 rounded-lg bg-[#FFF1F2] px-2.5 py-1 text-[12px] font-semibold text-[#BE123C] hover:bg-[#FFE4E6]"
+                              >
+                                <Gift className="h-3.5 w-3.5" />
+                                <span>Chúc mừng</span>
+                              </button>
+                            )}
+                            <button
+                              type="button"
+                              onClick={() => openEditCustomer(c)}
+                              className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[12px] font-medium text-pharma-600 hover:bg-[#EEF0FD]"
+                            >
+                              <Edit3 className="h-3.5 w-3.5" />
+                              <span>Cài nhắc</span>
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
           </div>
         )}
 
@@ -698,6 +1033,107 @@ export const CustomersCrmPage: React.FC = () => {
             </div>
           </div>
 
+          {/* Birthday & Annual Reminder Configuration Panel */}
+          <div className="rounded-2xl border border-[#FECDD3] bg-[#FFF8F9] p-4 space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2 text-[13px] font-semibold text-[#9F1239]">
+                <Cake className="h-4 w-4 text-[#E11D48]" />
+                <span>Ngày sinh &amp; Cài đặt nhắc hẹn sinh nhật</span>
+              </div>
+              <label className="inline-flex cursor-pointer items-center gap-2 text-[12.5px] font-semibold text-[#9F1239]">
+                <input
+                  type="checkbox"
+                  checked={custForm.birthdayReminderEnabled}
+                  onChange={(e) =>
+                    setCustForm({
+                      ...custForm,
+                      birthdayReminderEnabled: e.target.checked,
+                    })
+                  }
+                />
+                <span>Bật nhắc hẹn hàng năm</span>
+              </label>
+            </div>
+
+            <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+              <div>
+                <label className="block text-[12.5px] font-medium text-ink-secondary">
+                  Ngày sinh nhật
+                </label>
+                <input
+                  type="date"
+                  value={custForm.birthday}
+                  onChange={(e) =>
+                    setCustForm({ ...custForm, birthday: e.target.value })
+                  }
+                  className="mt-1 h-9 w-full bg-white px-3 tabular-nums"
+                />
+              </div>
+
+              <div>
+                <label className="block text-[12.5px] font-medium text-ink-secondary">
+                  Thời điểm nhắc hẹn trước
+                </label>
+                <select
+                  value={custForm.birthdayReminderDays}
+                  disabled={!custForm.birthdayReminderEnabled}
+                  onChange={(e) =>
+                    setCustForm({
+                      ...custForm,
+                      birthdayReminderDays: Number(e.target.value),
+                    })
+                  }
+                  className="mt-1 h-9 w-full bg-white pl-3 disabled:opacity-50"
+                >
+                  <option value={0}>Nhắc đúng ngày sinh nhật</option>
+                  <option value={1}>Nhắc trước 1 ngày</option>
+                  <option value={3}>Nhắc trước 3 ngày</option>
+                  <option value={7}>Nhắc trước 7 ngày (1 tuần)</option>
+                  <option value={14}>Nhắc trước 14 ngày (2 tuần)</option>
+                  <option value={30}>Nhắc trước 30 ngày (1 tháng)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-[12.5px] font-medium text-ink-secondary">
+                Ghi chú quà tặng / kịch bản chăm sóc sinh nhật
+              </label>
+              <input
+                type="text"
+                value={custForm.birthdayNote}
+                onChange={(e) =>
+                  setCustForm({ ...custForm, birthdayNote: e.target.value })
+                }
+                placeholder="VD: Gọi chúc mừng chủ nhà thuốc, tặng +50 điểm hoặc quà tri ân..."
+                className="mt-1 h-9 w-full bg-white px-3"
+              />
+            </div>
+
+            {editingCustomer && editingCustomer.birthday && canManage && (
+              <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[#FECDD3]/70 pt-2.5 text-[12px]">
+                <span className="text-[#9F1239]">
+                  {editingCustomer.isBirthdayToday
+                    ? "🎂 Hôm nay là sinh nhật của khách hàng!"
+                    : typeof editingCustomer.daysUntilBirthday === "number"
+                      ? `Còn ${editingCustomer.daysUntilBirthday} ngày nữa tới sinh nhật (${editingCustomer.birthdayDisplay})`
+                      : ""}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setDrawerOpen(false);
+                    openGreetModal(editingCustomer);
+                  }}
+                  className="inline-flex items-center gap-1 rounded-lg bg-[#E11D48] px-3 py-1.5 text-[12px] font-semibold text-white hover:bg-[#BE123C]"
+                >
+                  <Gift className="h-3.5 w-3.5" />
+                  <span>Gửi lời chúc &amp; Tặng điểm ngay</span>
+                </button>
+              </div>
+            )}
+          </div>
+
           <div className="admin-subtle-panel space-y-3 p-4">
             <div className="text-[13px] font-semibold text-ink-primary">
               Hạng khách hàng & Hồ sơ nhà thuốc
@@ -861,6 +1297,89 @@ export const CustomersCrmPage: React.FC = () => {
           )}
         </form>
       </SlideDrawer>
+
+      {/* BIRTHDAY GREETING & BONUS POINTS MODAL */}
+      {greetTarget && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          onClick={() => setGreetTarget(null)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4"
+        >
+          <form
+            onSubmit={handleSendBirthdayGreet}
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-md rounded-2xl bg-white p-5 shadow-xl space-y-4"
+          >
+            <div className="flex items-center gap-2.5">
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#FFE4E6] text-[#BE123C]">
+                <Cake className="h-5 w-5" />
+              </span>
+              <div>
+                <h3 className="text-[16px] font-bold text-ink-primary">
+                  Chúc mừng sinh nhật khách hàng
+                </h3>
+                <p className="text-[12.5px] text-ink-muted">
+                  {greetTarget.businessName || greetTarget.name} · Sinh nhật:{" "}
+                  {greetTarget.birthdayDisplay}
+                </p>
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-[12.5px] font-medium text-ink-secondary">
+                Quà tặng điểm thưởng cộng vào Ví Mini App (1 điểm = 1.000đ)
+              </label>
+              <div className="mt-1.5 flex flex-wrap gap-2">
+                {[0, 20, 50, 100, 200].map((pts) => (
+                  <button
+                    key={pts}
+                    type="button"
+                    onClick={() => setGreetBonusPoints(pts)}
+                    className={`rounded-lg border px-3 py-1.5 text-[12.5px] font-semibold tabular-nums ${
+                      greetBonusPoints === pts
+                        ? "border-[#E11D48] bg-[#FFF1F2] text-[#BE123C]"
+                        : "border-borderline bg-white text-ink-secondary"
+                    }`}
+                  >
+                    {pts === 0 ? "Chỉ gửi lời chúc" : `+${pts} điểm`}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-[12.5px] font-medium text-ink-secondary">
+                Nội dung lời chúc hiển thị trên Thông báo Mini App của khách
+              </label>
+              <textarea
+                rows={3}
+                required
+                value={greetMessage}
+                onChange={(e) => setGreetMessage(e.target.value)}
+                className="mt-1 w-full p-2.5 text-[13px]"
+              />
+            </div>
+
+            <div className="flex justify-end gap-2 pt-1">
+              <button
+                type="button"
+                onClick={() => setGreetTarget(null)}
+                className="h-9 rounded-xl border border-borderline bg-white px-4 text-[13px] font-medium text-ink-secondary"
+              >
+                Hủy
+              </button>
+              <button
+                type="submit"
+                disabled={saving}
+                className="h-9 rounded-xl bg-[#E11D48] px-4 text-[13px] font-semibold text-white hover:bg-[#BE123C] disabled:opacity-60"
+              >
+                {saving ? "Đang gửi..." : "Gửi lời chúc & Đánh dấu hoàn tất"}
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
     </div>
   );
 };

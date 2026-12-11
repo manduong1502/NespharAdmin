@@ -7,7 +7,6 @@ import {
   CheckCircle2,
   ChevronRight,
   LayoutGrid,
-  LogIn,
   Phone,
   Search,
   ShieldCheck,
@@ -49,7 +48,6 @@ const HomePage: React.FC = () => {
   const banners = useAtomValue(bannersAtom);
   const articles = useAtomValue(articlesAtom);
   const companyInfo = useAtomValue(companyInfoAtom);
-  const { loginWithZalo } = useAppActions();
 
   const [scrolled, setScrolled] = useState(false);
   const [bannerIdx, setBannerIdx] = useState(0);
@@ -249,97 +247,62 @@ const HomePage: React.FC = () => {
           </div>
         )}
 
-        {/* Overlapping Member Loyalty & Zalo Login Card */}
+        {/* Overlapping Member Loyalty Wallet Card */}
         <div className={`relative z-20 px-3.5 ${currentBanner ? "-mt-7" : "pt-3.5"}`}>
-          {user.zaloLoggedIn ? (
-            <button
-              type="button"
-              onClick={() => navigate("/profile?openPoints=1")}
-              className="flex w-full items-center justify-between rounded-2xl border border-[#DCE1F0] bg-white px-3.5 py-3 text-left transition-colors hover:border-[#7D9BFF]"
-            >
-              <div className="flex min-w-0 items-center gap-3">
-                {user.avatarUrl && !avatarFailed ? (
-                  <img
-                    src={user.avatarUrl}
-                    alt={user.name}
-                    onError={() => setAvatarFailed(true)}
-                    className="h-11 w-11 shrink-0 rounded-full border border-[#BACBFF] object-cover"
+          <button
+            type="button"
+            onClick={() => navigate("/profile?openPoints=1")}
+            className="flex w-full items-center justify-between rounded-2xl border border-[#DCE1F0] bg-white px-3.5 py-3 text-left transition-colors hover:border-[#7D9BFF]"
+          >
+            <div className="flex min-w-0 items-center gap-3">
+              {user.avatarUrl && !avatarFailed ? (
+                <img
+                  src={user.avatarUrl}
+                  alt={user.name}
+                  onError={() => setAvatarFailed(true)}
+                  className="h-11 w-11 shrink-0 rounded-full border border-[#BACBFF] object-cover"
+                />
+              ) : (
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#0201FD] text-[15px] font-extrabold text-white">
+                  {user.avatarInitials}
+                </div>
+              )}
+              <div className="min-w-0">
+                <div className="flex items-center gap-1.5">
+                  <span className="truncate text-[16px] font-bold text-[#121833]">
+                    {user.name}
+                  </span>
+                  <CheckCircle2
+                    size={15}
+                    className="shrink-0 text-[#0201FD]"
+                    aria-label="Thành viên NESPHAR"
                   />
-                ) : (
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#0201FD] text-[15px] font-extrabold text-white">
-                    {user.avatarInitials}
+                </div>
+                <div className="mt-0.5 inline-flex items-center gap-1 text-[13px] font-semibold text-[#323C5E]">
+                  <Award size={14} className="text-[#D97706]" />
+                  <span>{tierInfo.shortLabel}</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="flex shrink-0 items-center gap-1.5 pl-2">
+              <div className="text-right">
+                <div className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#4B5678]">
+                  <Wallet size={12.5} className="text-[#0201FD]" />
+                  <span>Ví tích điểm</span>
+                </div>
+                <div className="tabular-nums text-[16px] font-extrabold text-[#0201FD]">
+                  {user.loyaltyPoints} điểm
+                </div>
+                {user.loyaltyPoints > 0 && (
+                  <div className="tabular-nums text-[11.5px] font-semibold text-[#4B5678]">
+                    ≈ {formatVnd(user.loyaltyPoints * 1000)}
                   </div>
                 )}
-                <div className="min-w-0">
-                  <div className="flex items-center gap-1.5">
-                    <span className="truncate text-[16px] font-bold text-[#121833]">
-                      {user.name}
-                    </span>
-                    <CheckCircle2
-                      size={15}
-                      className="shrink-0 text-[#0201FD]"
-                      aria-label="Đã kết nối Zalo"
-                    />
-                  </div>
-                  <div className="mt-0.5 inline-flex items-center gap-1 text-[13px] font-semibold text-[#323C5E]">
-                    <Award size={14} className="text-[#D97706]" />
-                    <span>{tierInfo.shortLabel}</span>
-                  </div>
-                </div>
               </div>
-
-              <div className="flex shrink-0 items-center gap-1.5 pl-2">
-                <div className="text-right">
-                  <div className="inline-flex items-center gap-1 text-[12px] font-semibold text-[#4B5678]">
-                    <Wallet size={12.5} className="text-[#0201FD]" />
-                    <span>Ví tích điểm</span>
-                  </div>
-                  <div className="tabular-nums text-[16px] font-extrabold text-[#0201FD]">
-                    {user.loyaltyPoints} điểm
-                  </div>
-                  {user.loyaltyPoints > 0 && (
-                    <div className="tabular-nums text-[11.5px] font-semibold text-[#4B5678]">
-                      ≈ {formatVnd(user.loyaltyPoints * 1000)}
-                    </div>
-                  )}
-                </div>
-                <ChevronRight size={17} className="text-[#4B5678]" />
-              </div>
-            </button>
-          ) : (
-            <div className="flex w-full items-center justify-between gap-2 rounded-2xl border border-[#BACBFF] bg-white px-3 py-3">
-              <button
-                type="button"
-                onClick={() => navigate("/profile")}
-                className="flex min-w-0 flex-1 items-center gap-2 text-left"
-              >
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#EDF2FF] text-[13px] font-extrabold text-[#0201FD]">
-                  Zalo
-                </div>
-                <div className="min-w-0">
-                  <div className="truncate text-[14.5px] font-bold text-[#121833]">
-                    Đăng nhập thành viên
-                  </div>
-                  <div className="mt-0.5 truncate text-[12px] font-medium text-[#323C5E]">
-                    Tặng{" "}
-                    <strong className="font-bold text-[#0201FD]">
-                      +50 điểm
-                    </strong>{" "}
-                    (= 50.000đ)
-                  </div>
-                </div>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => void loginWithZalo()}
-                className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-[#0201FD] px-2.5 py-2 text-[12.5px] font-bold text-white transition-colors hover:bg-[#0200CC]"
-              >
-                <LogIn size={14} />
-                <span>Đăng nhập</span>
-              </button>
+              <ChevronRight size={17} className="text-[#4B5678]" />
             </div>
-          )}
+          </button>
         </div>
       </section>
 

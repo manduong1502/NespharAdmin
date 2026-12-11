@@ -328,6 +328,7 @@ export function initSchema(): void {
     ["is_prescription", "INTEGER NOT NULL DEFAULT 0"],
     ["promo_badge", "TEXT NOT NULL DEFAULT ''"],
     ["volume_tiers_json", "TEXT NOT NULL DEFAULT '[]'"],
+    ["declaration_docs_json", "TEXT NOT NULL DEFAULT '[]'"],
   ];
   for (const [colName, colDef] of migrations) {
     if (!prodCols.has(colName)) {
@@ -344,6 +345,11 @@ export function initSchema(): void {
     ["avatar_url", "TEXT NOT NULL DEFAULT ''"],
     ["zalo_logged_in", "INTEGER NOT NULL DEFAULT 0"],
     ["welcome_bonus_claimed", "INTEGER NOT NULL DEFAULT 0"],
+    ["birthday", "TEXT NOT NULL DEFAULT ''"],
+    ["birthday_reminder_enabled", "INTEGER NOT NULL DEFAULT 1"],
+    ["birthday_reminder_days", "INTEGER NOT NULL DEFAULT 7"],
+    ["birthday_note", "TEXT NOT NULL DEFAULT ''"],
+    ["birthday_greeted_year", "INTEGER NOT NULL DEFAULT 0"],
   ];
   for (const [colName, colDef] of custMigrations) {
     if (!custCols.has(colName)) {
@@ -470,6 +476,105 @@ export function todayDateOnly(): string {
   const d = new Date();
   const pad = (n: number) => String(n).padStart(2, "0");
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
+export function normalizeBirthdayIso(raw: unknown): string {
+  const s = String(raw ?? "").trim();
+  if (!s) return "";
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) {
+    return s;
+  }
+  const mDmy = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+  if (mDmy) {
+    return `${mDmy[3]}-${mDmy[2].padStart(2, "0")}-${mDmy[1].padStart(2, "0")}`;
+  }
+  const mDm = s.match(/^(\d{1,2})[\/\-](\d{1,2})$/);
+  if (mDm) {
+    return `1990-${mDm[2].padStart(2, "0")}-${mDm[1].padStart(2, "0")}`;
+  }
+  return "";
+}
+
+export interface CustomerBirthdayMeta {
+  birthday: string;
+  birthdayDisplay: string;
+  daysUntilBirthday: number | null;
+  nextBirthdayDate: string | null;
+  isBirthdayToday: boolean;
+  isBirthdayDue: boolean;
+  greetedThisYear: boolean;
+}
+
+export function computeBirthdayMeta(params: {
+  birthday: string;
+  reminderEnabled: boolean;
+  reminderDays: number;
+  greetedYear: number;
+}): CustomerBirthdayMeta {
+  const iso = normalizeBirthdayIso(params.birthday);
+  if (!iso) {
+    return {
+      birthday: "",
+      birthdayDisplay: "",
+      daysUntilBirthday: null,
+      nextBirthdayDate: null,
+      isBirthdayToday: false,
+      isBirthdayDue: false,
+      greetedThisYear: false,
+    };
+  }
+
+  const [yStr, mStr, dStr] = iso.split("-");
+  const month = Number(mStr);
+  const day = Number(dStr);
+  if (!month || !day || month < 1 || month > 12 || day < 1 || day > 31) {
+    return {
+      birthday: "",
+      birthdayDisplay: "",
+      daysUntilBirthday: null,
+      nextBirthdayDate: null,
+      isBirthdayToday: false,
+      isBirthdayDue: false,
+      greetedThisYear: false,
+    };
+  }
+
+  const now = new Date();
+  const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const currentYear = todayStart.getFullYear();
+
+  const buildValidDate = (yr: number, mo: number, da: number) => {
+    const isLeap = (yr % 4 === 0 && yr % 100 !== 0) || yr % 400 === 0;
+    const safeDay = mo === 2 && da === 29 && !isLeap ? 28 : da;
+    return new Date(yr, mo - 1, safeDay);
+  };
+
+  let nextDate = buildValidDate(currentYear, month, day);
+  if (nextDate.getTime() < todayStart.getTime()) {
+    nextDate = buildValidDate(currentYear + 1, month, day);
+  }
+
+  const diffDays = Math.round(
+    (nextDate.getTime() - todayStart.getTime()) / (24 * 60 * 60 * 1000)
+  );
+  const pad = (n: number) => String(n).padStart(2, "0");
+  const nextIso = `${nextDate.getFullYear()}-${pad(nextDate.getMonth() + 1)}-${pad(
+    nextDate.getDate()
+  )}`;
+  const birthdayDisplay = `${pad(day)}/${pad(month)}/${yStr}`;
+  const targetCelebrateYear = nextDate.getFullYear();
+  const greetedThisYear = Number(params.greetedYear || 0) >= targetCelebrateYear;
+  const lead = Math.max(0, Number(params.reminderDays ?? 7));
+
+  return {
+    birthday: iso,
+    birthdayDisplay,
+    daysUntilBirthday: diffDays,
+    nextBirthdayDate: nextIso,
+    isBirthdayToday: diffDays === 0,
+    isBirthdayDue: Boolean(params.reminderEnabled) && diffDays <= lead,
+    greetedThisYear,
+  };
 }
 
 export function logAudit(params: {

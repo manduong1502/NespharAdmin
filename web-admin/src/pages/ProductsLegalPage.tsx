@@ -28,6 +28,7 @@ import { useAuth } from "../context/AuthContext";
 import {
   AdminProduct,
   CustomerTier,
+  ProductDeclarationDoc,
   ProductUnitOption,
   VolumePriceTier,
 } from "../types";
@@ -118,6 +119,7 @@ export const ProductsLegalPage: React.FC = () => {
     registrationNo: "",
     declarationDocUrl: "",
     declarationDocName: "",
+    declarationDocs: [] as ProductDeclarationDoc[],
     baseUnit: "Hộp",
     specification: "",
     costPrice: 100000,
@@ -125,6 +127,7 @@ export const ProductsLegalPage: React.FC = () => {
     originalPrice: 220000,
     minStockAlert: 20,
     imageUrl: "/uploads/media/prod-liver.jpg",
+    gallery: ["/uploads/media/prod-liver.jpg"] as string[],
     isVisible: true,
     isNew: false,
     isBestSeller: false,
@@ -159,6 +162,7 @@ export const ProductsLegalPage: React.FC = () => {
       registrationNo: "",
       declarationDocUrl: "",
       declarationDocName: "",
+      declarationDocs: [],
       baseUnit: "Hộp",
       specification: "Hộp 30 viên",
       costPrice: 95000,
@@ -166,6 +170,7 @@ export const ProductsLegalPage: React.FC = () => {
       originalPrice: 210000,
       minStockAlert: 20,
       imageUrl: "/uploads/media/prod-liver.jpg",
+      gallery: ["/uploads/media/prod-liver.jpg"],
       isVisible: true,
       isNew: true,
       isBestSeller: false,
@@ -263,6 +268,21 @@ export const ProductsLegalPage: React.FC = () => {
 
   const openEditDrawer = (p: AdminProduct) => {
     setEditingId(p.id);
+    const mergedGallery = Array.from(
+      new Set([p.imageUrl, ...(p.gallery || [])].filter(Boolean))
+    );
+    const initialDocs: ProductDeclarationDoc[] =
+      p.declarationDocs && p.declarationDocs.length > 0
+        ? p.declarationDocs
+        : p.declarationDocUrl
+          ? [
+              {
+                url: p.declarationDocUrl,
+                name: p.declarationDocName || "Giấy công bố SP",
+                type: /\.pdf($|\?)/i.test(p.declarationDocUrl) ? "pdf" : "image",
+              },
+            ]
+          : [];
     setForm({
       sku: p.sku,
       name: p.name,
@@ -278,13 +298,15 @@ export const ProductsLegalPage: React.FC = () => {
       registrationNo: p.registrationNo,
       declarationDocUrl: p.declarationDocUrl,
       declarationDocName: p.declarationDocName,
+      declarationDocs: initialDocs,
       baseUnit: p.baseUnit,
       specification: p.specification,
       costPrice: p.costPrice,
       retailPrice: p.retailPrice,
       originalPrice: p.originalPrice,
       minStockAlert: p.minStockAlert,
-      imageUrl: p.imageUrl,
+      imageUrl: mergedGallery[0] || p.imageUrl,
+      gallery: mergedGallery.length > 0 ? mergedGallery : [p.imageUrl],
       isVisible: p.isVisible,
       isNew: p.isNew,
       isBestSeller: p.isBestSeller,
@@ -363,13 +385,30 @@ export const ProductsLegalPage: React.FC = () => {
   };
 
   const handleUploadImage = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
+    const files = Array.from(e.target.files || []);
+    e.target.value = "";
+    if (files.length === 0) return;
     setUploadingMedia(true);
     try {
-      const res = await uploadAdminFile(file, "media");
-      setForm((prev) => ({ ...prev, imageUrl: res.url }));
-      showToast(`Đã tải ảnh: ${res.originalName}`);
+      const uploadedUrls: string[] = [];
+      for (const file of files) {
+        const res = await uploadAdminFile(file, "media");
+        uploadedUrls.push(res.url);
+      }
+      setForm((prev) => {
+        const existing = (prev.gallery || []).filter(
+          (u) => u && u !== "/uploads/media/prod-liver.jpg"
+        );
+        const nextGallery = Array.from(new Set([...existing, ...uploadedUrls]));
+        const finalGallery =
+          nextGallery.length > 0 ? nextGallery : uploadedUrls;
+        return {
+          ...prev,
+          imageUrl: finalGallery[0] || prev.imageUrl,
+          gallery: finalGallery,
+        };
+      });
+      showToast(`Đã tải lên ${uploadedUrls.length} hình ảnh sản phẩm`);
     } catch (err) {
       showToast(err instanceof Error ? err.message : "Tải ảnh thất bại", "negative");
     } finally {
@@ -377,23 +416,95 @@ export const ProductsLegalPage: React.FC = () => {
     }
   };
 
+  const handleSetPrimaryImage = (targetUrl: string) => {
+    setForm((prev) => {
+      const rest = (prev.gallery || []).filter((u) => u !== targetUrl);
+      const nextGallery = [targetUrl, ...rest];
+      return {
+        ...prev,
+        imageUrl: targetUrl,
+        gallery: nextGallery,
+      };
+    });
+  };
+
+  const handleRemoveGalleryImage = (targetUrl: string) => {
+    setForm((prev) => {
+      const nextGallery = (prev.gallery || []).filter((u) => u !== targetUrl);
+      if (nextGallery.length === 0) {
+        showToast("Sản phẩm cần có ít nhất 1 hình ảnh đại diện", "negative");
+        return prev;
+      }
+      return {
+        ...prev,
+        imageUrl: nextGallery[0],
+        gallery: nextGallery,
+      };
+    });
+  };
+
   const handleUploadDeclarationDoc = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
+    const files = Array.from(e.target.files || []);
+    e.target.value = "";
+    if (files.length === 0) return;
     setUploadingDoc(true);
     try {
-      const res = await uploadAdminFile(file, "docs");
-      setForm((prev) => ({
-        ...prev,
-        declarationDocUrl: res.url,
-        declarationDocName: res.originalName,
-      }));
-      showToast(`Đã tải hồ sơ: ${res.originalName}`);
+      const addedDocs: ProductDeclarationDoc[] = [];
+      for (const file of files) {
+        const res = await uploadAdminFile(file, "docs");
+        const isPdf = /\.pdf$/i.test(file.name) || /\.pdf($|\?)/i.test(res.url);
+        addedDocs.push({
+          url: res.url,
+          name: res.originalName,
+          type: isPdf ? "pdf" : "image",
+        });
+      }
+      setForm((prev) => {
+        const nextDocs = [...(prev.declarationDocs || []), ...addedDocs];
+        return {
+          ...prev,
+          declarationDocs: nextDocs,
+          declarationDocUrl: nextDocs[0]?.url || "",
+          declarationDocName: nextDocs[0]?.name || "",
+        };
+      });
+      showToast(`Đã tải ${addedDocs.length} tệp Giấy công bố sản phẩm`);
     } catch (err) {
       showToast(err instanceof Error ? err.message : "Tải tệp hồ sơ thất bại", "negative");
     } finally {
       setUploadingDoc(false);
     }
+  };
+
+  const handleRemoveDeclarationDoc = (idxToRemove: number) => {
+    setForm((prev) => {
+      const nextDocs = (prev.declarationDocs || []).filter((_, i) => i !== idxToRemove);
+      return {
+        ...prev,
+        declarationDocs: nextDocs,
+        declarationDocUrl: nextDocs[0]?.url || "",
+        declarationDocName: nextDocs[0]?.name || "",
+      };
+    });
+  };
+
+  const handleAppendDocImagesToGallery = () => {
+    const docImgUrls = (form.declarationDocs || [])
+      .filter((d) => d.type === "image")
+      .map((d) => d.url);
+    if (docImgUrls.length === 0) {
+      showToast("Chưa có ảnh chụp Giấy công bố (JPG/PNG) để chèn vào album ảnh", "negative");
+      return;
+    }
+    setForm((prev) => {
+      const nextGallery = Array.from(new Set([...(prev.gallery || []), ...docImgUrls]));
+      return {
+        ...prev,
+        imageUrl: nextGallery[0] || prev.imageUrl,
+        gallery: nextGallery,
+      };
+    });
+    showToast(`Đã đính kèm ${docImgUrls.length} ảnh Giấy công bố vào cuối album ảnh SP`);
   };
 
   const toggleAllowedTier = (tier: CustomerTier) => {
@@ -970,9 +1081,25 @@ export const ProductsLegalPage: React.FC = () => {
 
           {/* Legal & BYT Declaration Section */}
           <div className="admin-subtle-panel space-y-3 p-4">
-            <div className="text-[13px] font-semibold text-ink-primary">
-              Hồ sơ pháp lý & Số đăng ký
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div className="text-[13px] font-semibold text-ink-primary">
+                Hồ sơ pháp lý &amp; Giấy công bố SP (Khách xem trực tiếp trên App)
+              </div>
+              <label className="inline-flex h-8 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border border-pharma-600/30 bg-white px-3 text-[12px] font-semibold text-pharma-700 hover:bg-[#EEF0FD]">
+                <Upload className="h-3.5 w-3.5" />
+                <span>
+                  {uploadingDoc ? "Đang tải..." : "+ Tải ảnh / PDF Giấy công bố"}
+                </span>
+                <input
+                  type="file"
+                  accept=".pdf,image/*"
+                  multiple
+                  onChange={handleUploadDeclarationDoc}
+                  className="hidden"
+                />
+              </label>
             </div>
+
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div>
                 <label className="block text-[12.5px] font-medium text-ink-secondary">
@@ -989,44 +1116,78 @@ export const ProductsLegalPage: React.FC = () => {
               </div>
               <div>
                 <label className="block text-[12.5px] font-medium text-ink-secondary">
-                  Tệp PDF công bố
+                  Khuyến cáo hiển thị trên App
                 </label>
-                <div className="mt-1 flex items-center gap-2">
-                  <label className="inline-flex h-9 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border border-borderline bg-white px-3 text-[12.5px] font-medium text-ink-secondary hover:bg-[#EEF0FD]">
-                    <Upload className="h-3.5 w-3.5" />
-                    <span>{uploadingDoc ? "Đang tải..." : "Tải PDF"}</span>
-                    <input
-                      type="file"
-                      accept=".pdf,image/*"
-                      onChange={handleUploadDeclarationDoc}
-                      className="hidden"
-                    />
-                  </label>
-                  {form.declarationDocUrl && (
-                    <a
-                      href={form.declarationDocUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="truncate text-[12px] font-medium text-pharma-600 hover:underline"
-                    >
-                      {form.declarationDocName || "Xem hồ sơ"}
-                    </a>
-                  )}
-                </div>
+                <input
+                  type="text"
+                  value={form.disclaimer}
+                  onChange={(e) => setForm({ ...form, disclaimer: e.target.value })}
+                  className="mt-1 h-9 w-full px-3"
+                />
               </div>
             </div>
 
-            <div>
-              <label className="block text-[12.5px] font-medium text-ink-secondary">
-                Khuyến cáo hiển thị trên App
-              </label>
-              <input
-                type="text"
-                value={form.disclaimer}
-                onChange={(e) => setForm({ ...form, disclaimer: e.target.value })}
-                className="mt-1 h-9 w-full px-3"
-              />
-            </div>
+            {form.declarationDocs && form.declarationDocs.length > 0 ? (
+              <div className="space-y-2 pt-1">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <span className="text-[12px] font-medium text-ink-secondary">
+                    Đã đính kèm {form.declarationDocs.length} trang/tệp Giấy công bố:
+                  </span>
+                  {form.declarationDocs.some((d) => d.type === "image") && (
+                    <button
+                      type="button"
+                      onClick={handleAppendDocImagesToGallery}
+                      className="text-[12px] font-semibold text-pharma-600 hover:underline"
+                    >
+                      + Ghép ảnh công bố vào cuối Album ảnh SP
+                    </button>
+                  )}
+                </div>
+                <div className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                  {form.declarationDocs.map((doc, idx) => (
+                    <div
+                      key={`${doc.url}-${idx}`}
+                      className="flex items-center justify-between gap-2 rounded-xl border border-borderline bg-white px-2.5 py-2"
+                    >
+                      <div className="flex min-w-0 items-center gap-2">
+                        {doc.type === "image" ? (
+                          <CatalogThumb src={doc.url} alt={doc.name} sizeClass="h-9 w-9" />
+                        ) : (
+                          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#EEF0FD] text-pharma-600">
+                            <FileText className="h-4 w-4" />
+                          </span>
+                        )}
+                        <div className="min-w-0">
+                          <a
+                            href={doc.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="block truncate text-[12px] font-semibold text-pharma-600 hover:underline"
+                          >
+                            {doc.name || `Giấy công bố #${idx + 1}`}
+                          </a>
+                          <span className="text-[10.5px] text-ink-muted">
+                            {doc.type === "pdf" ? "Tệp PDF" : "Ảnh chụp (xem trực tiếp trên App)"}
+                          </span>
+                        </div>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => handleRemoveDeclarationDoc(idx)}
+                        className="rounded-lg p-1 text-ink-muted hover:bg-[#FFECEB] hover:text-[#B42318]"
+                        aria-label="Xóa tệp công bố"
+                      >
+                        <Trash2 className="h-3.5 w-3.5" />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            ) : (
+              <p className="text-[11.5px] text-ink-muted">
+                Mẹo: Có thể chọn tải lên 1–3 ảnh chụp Giấy tiếp nhận đăng ký bản công bố SP (JPG/PNG) hoặc tệp PDF để khách hàng bấm xem ngay trên Mini App.
+              </p>
+            )}
           </div>
 
           {/* Pricing & Packaging */}
@@ -1187,7 +1348,7 @@ export const ProductsLegalPage: React.FC = () => {
             ))}
           </div>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div className="space-y-4">
             <div>
               <label className="block text-[13px] font-medium text-ink-secondary">
                 Quy cách đóng gói
@@ -1199,22 +1360,83 @@ export const ProductsLegalPage: React.FC = () => {
                 className="mt-1 h-9 w-full px-3"
               />
             </div>
-            <div>
-              <label className="block text-[13px] font-medium text-ink-secondary">
-                Ảnh đại diện
-              </label>
-              <div className="mt-1 flex items-center gap-3">
-                <CatalogThumb src={form.imageUrl} alt="Xem trước" sizeClass="h-9 w-9" />
-                <label className="inline-flex h-9 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border border-borderline bg-white px-3 text-[12.5px] font-medium text-ink-secondary hover:bg-[#EEF0FD]">
+
+            <div className="admin-card space-y-3 p-3.5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <div className="text-[13px] font-semibold text-ink-primary">
+                    Thư viện hình ảnh sản phẩm ({(form.gallery || []).length} ảnh)
+                  </div>
+                  <p className="text-[11.5px] text-ink-muted">
+                    Giữ Ctrl / Shift (hoặc chọn nhiều ảnh trên điện thoại) để tải lên 2–6 hình cùng lúc
+                  </p>
+                </div>
+                <label className="inline-flex h-9 cursor-pointer items-center gap-1.5 whitespace-nowrap rounded-lg border border-pharma-600/30 bg-[#EEF0FD] px-3 text-[12.5px] font-semibold text-pharma-700 hover:bg-[#E2E6FC]">
                   <Upload className="h-3.5 w-3.5" />
-                  <span>{uploadingMedia ? "Đang tải..." : "Đổi ảnh"}</span>
+                  <span>{uploadingMedia ? "Đang tải..." : "+ Tải thêm ảnh (chọn nhiều)"}</span>
                   <input
                     type="file"
                     accept="image/*"
+                    multiple
                     onChange={handleUploadImage}
                     className="hidden"
                   />
                 </label>
+              </div>
+
+              <div className="grid grid-cols-3 gap-2.5 sm:grid-cols-5">
+                {(form.gallery && form.gallery.length > 0
+                  ? form.gallery
+                  : [form.imageUrl]
+                ).map((imgUrl, idx) => {
+                  const isPrimary = idx === 0;
+                  return (
+                    <div
+                      key={`${imgUrl}-${idx}`}
+                      className={`group relative flex flex-col items-center rounded-xl border p-1.5 ${
+                        isPrimary
+                          ? "border-pharma-600 bg-[#EEF0FD]/50 ring-1 ring-pharma-600/20"
+                          : "border-borderline bg-white"
+                      }`}
+                    >
+                      <div className="relative aspect-square w-full overflow-hidden rounded-lg bg-[#F8F9FC]">
+                        <img
+                          src={imgUrl}
+                          alt={`Ảnh ${idx + 1}`}
+                          className="h-full w-full object-contain p-1"
+                        />
+                        {isPrimary && (
+                          <span className="absolute left-1 top-1 rounded bg-pharma-600 px-1.5 py-0.5 text-[9.5px] font-bold text-white">
+                            Ảnh chính
+                          </span>
+                        )}
+                        {(form.gallery || []).length > 1 && (
+                          <button
+                            type="button"
+                            onClick={() => handleRemoveGalleryImage(imgUrl)}
+                            className="absolute right-1 top-1 flex h-5 w-5 items-center justify-center rounded-full bg-black/65 text-[11px] font-bold text-white hover:bg-[#B42318]"
+                            title="Xóa ảnh này"
+                          >
+                            ×
+                          </button>
+                        )}
+                      </div>
+                      {!isPrimary ? (
+                        <button
+                          type="button"
+                          onClick={() => handleSetPrimaryImage(imgUrl)}
+                          className="mt-1 text-[10.5px] font-semibold text-pharma-600 hover:underline"
+                        >
+                          Đặt ảnh chính
+                        </button>
+                      ) : (
+                        <span className="mt-1 text-[10.5px] font-medium text-ink-muted">
+                          Ảnh #{idx + 1}
+                        </span>
+                      )}
+                    </div>
+                  );
+                })}
               </div>
             </div>
           </div>

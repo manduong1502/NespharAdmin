@@ -4,7 +4,6 @@ import { useAtom, useAtomValue } from "jotai";
 import {
   ChevronLeft,
   ChevronRight,
-  LogIn,
   Minus,
   Plus,
   ShoppingBag,
@@ -33,7 +32,7 @@ const CartPage: React.FC = () => {
   const user = useAtomValue(userProfileAtom);
   const vouchers = useAtomValue(vouchersAtom);
   const summary = useAtomValue(cartSummaryAtom);
-  const { showToast, loginWithZalo } = useAppActions();
+  const { showToast } = useAppActions();
 
   const [voucherDrawerOpen, setVoucherDrawerOpen] = useState(false);
   const [manualCode, setManualCode] = useState("");
@@ -278,58 +277,34 @@ const CartPage: React.FC = () => {
             <ChevronRight size={18} className="text-[#4B5678]" />
           </button>
 
-          {/* Zalo Login & Loyalty Points Redemption Card */}
+          {/* Loyalty Points Redemption Card */}
           <div className="rounded-xl border border-[#DCE1F0] bg-white px-3.5 py-3">
-            {user.zaloLoggedIn ? (
-              <div className="flex items-center justify-between gap-2.5">
-                <div className="flex items-center gap-2.5">
-                  <Wallet size={19} className="shrink-0 text-[#0201FD]" />
-                  <div>
-                    <p className="text-[14.5px] font-bold text-[#121833]">
-                      Dùng điểm tích lũy ({user.loyaltyPoints} điểm)
-                    </p>
-                    <p className="text-[13px] font-medium text-[#323C5E]">
-                      {summary.maxRedeemablePoints > 0
-                        ? `Đổi ${summary.maxRedeemablePoints} điểm giảm ngay ${formatVnd(
-                            summary.maxRedeemablePoints * 1000
-                          )}`
-                        : "Đặt hàng để tích thêm điểm thưởng (10.000đ = +1 điểm)"}
-                    </p>
-                  </div>
+            <div className="flex items-center justify-between gap-2.5">
+              <div className="flex items-center gap-2.5">
+                <Wallet size={19} className="shrink-0 text-[#0201FD]" />
+                <div>
+                  <p className="text-[14.5px] font-bold text-[#121833]">
+                    Dùng điểm tích lũy ({user.loyaltyPoints} điểm)
+                  </p>
+                  <p className="text-[13px] font-medium text-[#323C5E]">
+                    {summary.maxRedeemablePoints > 0
+                      ? `Đổi ${summary.maxRedeemablePoints} điểm giảm ngay ${formatVnd(
+                          summary.maxRedeemablePoints * 1000
+                        )}`
+                      : "Đặt hàng để tích thêm điểm thưởng (10.000đ = +1 điểm)"}
+                  </p>
                 </div>
-                {summary.maxRedeemablePoints > 0 && (
-                  <input
-                    type="checkbox"
-                    aria-label="Sử dụng điểm tích lũy"
-                    checked={usePoints}
-                    onChange={(e) => setUsePoints(e.target.checked)}
-                    className="h-5 w-5 shrink-0 accent-[#0201FD]"
-                  />
-                )}
               </div>
-            ) : (
-              <div className="flex items-center justify-between gap-2.5">
-                <div className="flex min-w-0 items-center gap-2.5">
-                  <Wallet size={19} className="shrink-0 text-[#0201FD]" />
-                  <div className="min-w-0">
-                    <p className="text-[14px] font-bold text-[#121833]">
-                      Đăng nhập Zalo nhận +50 điểm (= 50.000đ)
-                    </p>
-                    <p className="truncate text-[12.5px] font-medium text-[#323C5E]">
-                      Và tích thêm +{summary.estimatedEarnedPoints} điểm cho đơn này
-                    </p>
-                  </div>
-                </div>
-                <button
-                  type="button"
-                  onClick={() => void loginWithZalo()}
-                  className="inline-flex shrink-0 items-center gap-1 rounded-lg bg-[#0201FD] px-2.5 py-1.5 text-[12.5px] font-bold text-white"
-                >
-                  <LogIn size={13} />
-                  <span>Đăng nhập</span>
-                </button>
-              </div>
-            )}
+              {summary.maxRedeemablePoints > 0 && (
+                <input
+                  type="checkbox"
+                  aria-label="Sử dụng điểm tích lũy"
+                  checked={usePoints}
+                  onChange={(e) => setUsePoints(e.target.checked)}
+                  className="h-5 w-5 shrink-0 accent-[#0201FD]"
+                />
+              )}
+            </div>
           </div>
 
           {/* Price Breakdown */}

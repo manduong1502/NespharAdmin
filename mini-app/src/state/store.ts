@@ -61,6 +61,7 @@ export interface UserProfile {
   customerTier: CustomerTier;
   customDiscountPercent?: number | null;
   businessName?: string;
+  birthday?: string;
 }
 
 function resolveInitialCustomerId(): string {
@@ -74,15 +75,16 @@ function resolveInitialCustomerId(): string {
 }
 
 export const GUEST_USER_PROFILE: UserProfile = {
-  name: "Khách hàng Zalo",
+  name: "Thành viên NESPHAR",
   phone: "",
   phoneLinked: false,
-  zaloLoggedIn: false,
+  zaloLoggedIn: true,
   welcomeBonusClaimed: false,
   avatarUrl: "",
-  avatarInitials: "KH",
+  avatarInitials: "TV",
   loyaltyPoints: 0,
   customerTier: "retail",
+  birthday: "",
 };
 
 const baseCustomerIdAtom = atom<string>(resolveInitialCustomerId());
@@ -330,6 +332,7 @@ export const notificationsAtom = atom(
 export const toastMessageAtom = atom<string | null>(null);
 export const supportModalOpenAtom = atom<boolean>(false);
 export const supportDefaultTopicAtom = atom<"tu-van" | "bao-gia-si" | "gop-y">("tu-van");
+export const quickAddProductAtom = atom<Product | null>(null);
 
 export interface PendingCheckoutSession {
   localOrderId: string;
